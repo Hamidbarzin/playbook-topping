@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متد NAS™ - قانون اساسی تاپینگ کوریر</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a1a2e;
+            line-height: 1.8;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 12px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.1em;
+            font-weight: 300;
+            opacity: 0.95;
+            position: relative;
+        }
+        
+        .trademark {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        /* Content */
+        .content {
+            padding: 30px;
+        }
+        
+        /* NAS Badges */
+        .nas-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            flex: 1;
+            min-width: 220px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .badge:nth-child(1) {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .badge:nth-child(2) {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .badge:nth-child(3) {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+        
+        .badge:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .badge-letter {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+        
+        .badge-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .badge-desc {
+            font-size: 0.9em;
+            opacity: 0.95;
+        }
+        
+        /* Section */
+        .section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-right: 5px solid #667eea;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3em;
+        }
+        
+        /* Definition Box */
+        .definition-box {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #667eea;
+        }
+        
+        .definition-box h3 {
+            font-size: 1.4em;
+            color: #1e3c72;
+            margin-bottom: 12px;
+        }
+        
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        th, td {
+            padding: 14px;
+            text-align: right;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            font-weight: 600;
+            font-size: 1em;
+        }
+        
+        tbody tr {
+            transition: background 0.3s;
+        }
+        
+        tbody tr:hover {
+            background: #f0f4ff;
+        }
+        
+        /* Story Box */
+        .story-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #ff6b6b;
+            position: relative;
+        }
+        
+        .story-box::before {
+            content: '📖';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2.5em;
+            opacity: 0.3;
+        }
+        
+        .story-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #c92a2a;
+            margin-bottom: 12px;
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 18px 0;
+            border: 2px solid #667eea;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            font-size: 1em;
+        }
+        
+        .checklist-item::before {
+            content: '✓';
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .kpi-value {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #667eea;
+            margin: 8px 0;
+        }
+        
+        .kpi-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        /* Quote */
+        .quote {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px 35px;
+            border-radius: 15px;
+            font-size: 1.15em;
+            font-style: italic;
+            text-align: center;
+            margin: 25px 0;
+            border-right: 5px solid #667eea;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: '"';
+            position: absolute;
+            top: -18px;
+            right: 18px;
+            font-size: 5em;
+            color: rgba(102, 126, 234, 0.2);
+            font-family: Georgia, serif;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .copyright {
+            font-size: 1em;
+            margin-bottom: 12px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: #764ba2;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nas-badges {
+                flex-direction: column;
+            }
+            
+            .badge {
+                min-width: 100%;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .section {
+                padding: 20px;
+                margin: 25px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>متد NAS™</h1>
+            <div class="subtitle">قانون اساسی تاپینگ کوریر</div>
+            <div class="subtitle">انقلاب در لجستیک مدرن</div>
+            <div class="trademark">© 2025 Topping Courier Inc. All Rights Reserved</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            
+            <!-- NAS Badges -->
+            <div class="nas-badges">
+                <div class="badge">
+                    <div class="badge-letter">N</div>
+                    <div class="badge-title">Network</div>
+                    <div class="badge-desc">شبکه‌سازی جهانی - قلب تپنده لجستیک</div>
+                </div>
+                <div class="badge">
+                    <div class="badge-letter">A</div>
+                    <div class="badge-title">AI</div>
+                    <div class="badge-desc">هوش مصنوعی - مغز تصمیم‌گیری</div>
+                </div>
+                <div class="badge">
+                    <div class="badge-letter">S</div>
+                    <div class="badge-title">Secure & Swift</div>
+                    <div class="badge-desc">تحویل امن و سریع - سپر و شمشیر</div>
+                </div>
+            </div>
+            
+            <!-- Definition -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">📜</div>
+                    تعریف رسمی
+                </h2>
+                <div class="definition-box">
+                    <h3>متد NAS™ چیست؟</h3>
+                    <p><strong>NAS Method™</strong> (Network, AI, Secure & Swift) یک چارچوب عملیاتی اختصاصی و دارایی فکری شرکت تاپینگ کوریر است که در تاریخ <strong>۲۹ اکتبر ۲۰۲۵</strong> ابداع شد.</p>
+                    <br>
+                    <p>این متد، <strong>DNA عملیاتی</strong> تاپینگ کوریر را تعریف می‌کند و تمامی تصمیمات استراتژیک، عملیاتی و منابع انسانی باید بر اساس سه اصل NAS اتخاذ شوند.</p>
+                </div>
+                
+                <h3 style="font-size: 1.5em; margin: 30px 0 20px; color: #1e3c72;">کاربردهای رسمی:</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>حوزه</th>
+                                <th>نحوه استفاده</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>عملیات روزانه</strong></td>
+                                <td>چک‌لیست ۳ سؤالی NAS برای هر تصمیم</td>
+                            </tr>
+                            <tr>
+                                <td><strong>منابع انسانی</strong></td>
+                                <td>معیار استخدام، آموزش و ارزیابی عملکرد</td>
+                            </tr>
+                            <tr>
+                                <td><strong>استراتژی</strong></td>
+                                <td>اولویت‌بندی پروژه‌ها و سرمایه‌گذاری‌ها</td>
+                            </tr>
+                            <tr>
+                                <td><strong>شراکت‌ها</strong></td>
+                                <td>انتخاب شرکا و تأمین‌کنندگان</td>
+                            </tr>
+                            <tr>
+                                <td><strong>گزارش‌دهی</strong></td>
+                                <td>KPIهای فصلی و سالانه به هیئت‌مدیره</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Introduction -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">🎯</div>
+                    چرا متد NAS؟
+                </h2>
+                <p style="font-size: 1.15em; line-height: 2;">در دنیای پرسرعت امروز، صنعت لجستیک با چالش‌های بحرانی روبروست: شبکه‌های پراکنده، تصمیم‌گیری کُند، امنیت پایین، و عدم مقیاس‌پذیری. پس از <strong>۵ سال تجربه</strong> در لجستیک بین‌المللی و مطالعه تحقیقات برتر (MIT Sloan، McKinsey، ScienceDirect)، متد NAS را طراحی کردم.</p>
+                
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">کاهش هزینه</div>
+                        <div class="kpi-value">20%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">افزایش سرعت</div>
+                        <div class="kpi-value">30%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">رضایت مشتری</div>
+                        <div class="kpi-value">95%</div>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    متد NAS، نه یک نظریه، بلکه یک سیستم عملی برای تحول لجستیک است.
+                </div>
+            </div>
+            
+            <!-- Principle 1: Network -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">🌐</div>
+                    اصل اول: Network (شبکه‌سازی)
+                </h2>
+                <p style="font-size: 1.15em; margin-bottom: 25px;">شبکه‌سازی در NAS، یعنی ساخت اکوسیستم پویا از گره‌های جغرافیایی، شرکای استراتژیک و مسیرهای بهینه که رشد ارگانیک و مقیاس‌پذیری را تضمین می‌کند.</p>
+                
+                <h3 style="font-size: 1.4em; margin: 25px 0 15px; color: #1e3c72;">عناصر کلیدی:</h3>
+                <div class="checklist">
+                    <div class="checklist-item">گره‌های جغرافیایی: هر شهر = یک گره با کد منحصربه‌فرد</div>
+                    <div class="checklist-item">شرکای استراتژیک: ایرلاین‌ها و LSPها برای پوشش جهانی</div>
+                    <div class="checklist-item">مسیرهای بهینه: AI برای کوتاه‌ترین/ارزان‌ترین مسیر</div>
+                </div>
+                
+                <div class="story-box">
+                    <div class="story-title">داستان واقعی: گره ۰۰۱</div>
+                    <p><strong>زمستان ۲۰۲۳ — اولین محموله بین‌المللی</strong></p>
+                    <p style="margin-top: 15px;">مشتری: استارتاپ فناوری در تورنتو<br>درخواست: ارسال ۵۰ کیلو قطعات الکترونیکی به دبی</p>
+                    <p style="margin-top: 15px;"><strong>راه‌حل NAS:</strong> شراکت مستقیم با Air Canada Cargo + ردیابی زنده AI + پروتکل ۱۲مرحله‌ای</p>
+                    <p style="margin-top: 15px; font-size: 1.2em; font-weight: 700; color: #c92a2a;">نتیجه: تحویل در ۲۲ ساعت (به جای ۵-۷ روز)</p>
+                    <p style="margin-top: 10px;">آن استارتاپ امروز شریک ماهانه ماست — ۵۰ محموله در ماه.</p>
+                </div>
+                
+                <h3 style="font-size: 1.4em; margin: 30px 0 15px; color: #1e3c72;">نتایج ملموس:</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شاخص</th>
+                                <th>قبل از NAS</th>
+                                <th>بعد از NAS</th>
+                                <th>بهبود</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>تعداد گره‌ها</td>
+                                <td>۱ (تورنتو)</td>
+                                <td>۱۲ گره فعال</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۱۱۰۰٪</td>
+                            </tr>
+                            <tr>
+                                <td>زمان تحویل متوسط</td>
+                                <td>۵ روز</td>
+                                <td>۲.۳ روز</td>
+                                <td style="color: #51cf66; font-weight: 700;">-۵۴٪</td>
+                            </tr>
+                            <tr>
+                                <td>پوشش جغرافیایی</td>
+                                <td>GTA</td>
+                                <td>۱۹۵ کشور</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۱۹۴۰۰٪</td>
+                            </tr>
+                            <tr>
+                                <td>نرخ رشد مشتری</td>
+                                <td>۵٪/ماه</td>
+                                <td>۲۰٪/ماه</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۳۰۰٪</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="quote">
+                    سؤال چک: آیا این کار شبکه جهانی ما را بزرگ‌تر یا قوی‌تر می‌کند؟
+                </div>
+            </div>
+            
+            <!-- Principle 2: AI -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">🤖</div>
+                    اصل دوم: AI (هوش مصنوعی)
+                </h2>
+                <p style="font-size: 1.15em; margin-bottom: 25px;">AI در NAS، یعنی استفاده از یادگیری ماشین، داده‌کاوی و اتوماسیون در تمامی فرآیندهای تصمیم‌گیری — از مسیریابی تا قیمت‌گذاری تا پشتیبانی مشتری.</p>
+                
+                <h3 style="font-size: 1.4em; margin: 25px 0 15px; color: #1e3c72;">کاربردهای AI:</h3>
+                <div class="checklist">
+                    <div class="checklist-item">پیش‌بینی تقاضا: تحلیل داده‌های تاریخی + الگوهای فصلی</div>
+                    <div class="checklist-item">بهینه‌سازی مسیر: الگوریتم‌های ردیابی ترافیک زنده</div>
+                    <div class="checklist-item">قیمت‌گذاری دینامیک: تحلیل تقاضا، رقبا، زمان و مقصد</div>
+                    <div class="checklist-item">اتوماسیون فرآیندها: ربات‌های نرم‌افزاری برای کارهای تکراری</div>
+                    <div class="checklist-item">پشتیبانی هوشمند: چت‌بات ۲۴/۷</div>
+                </div>
+                
+                <div class="story-box">
+                    <div class="story-title">داستان واقعی: AI نجات‌دهنده</div>
+                    <p><strong>تابستان ۲۰۲۴ — بحران ترافیک تورنتو</strong></p>
+                    <p style="margin-top: 15px;">موقعیت: ۵۰ محموله باید تا ساعت ۵ عصر تحویل شود<br>مشکل: تصادف در Highway 401 → ترافیک ۳ ساعته</p>
+                    <p style="margin-top: 15px;"><strong>راه‌حل AI:</strong> سیستم AI ترافیک را ۲۰ دقیقه قبل شناسایی کرد و خودکار مسیرهای جایگزین ارسال کرد</p>
+                    <p style="margin-top: 15px; font-size: 1.2em; font-weight: 700; color: #c92a2a;">نتیجه: ۴۸ از ۵۰ محموله on-time تحویل شدند</p>
+                    <p style="margin-top: 10px;">بدون AI: تمام محموله‌ها دیر می‌رسیدند → از دست دادن ۵ مشتری</p>
+                </div>
+                
+                <h3 style="font-size: 1.4em; margin: 30px 0 15px; color: #1e3c72;">نتایج ملموس:</h3>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">دقت ETA</div>
+                        <div class="kpi-value">92%</div>
+                        <div style="color: #51cf66; margin-top: 10px;">+۴۲٪ بهبود</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">زمان پاسخ</div>
+                        <div class="kpi-value">2 دقیقه</div>
+                        <div style="color: #51cf66; margin-top: 10px;">-۹۹٪ کاهش</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">کاهش هزینه</div>
+                        <div class="kpi-value">15%</div>
+                        <div style="color: #51cf66; margin-top: 10px;">صرفه‌جویی</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">خطای انسانی</div>
+                        <div class="kpi-value">0.5%</div>
+                        <div style="color: #51cf66; margin-top: 10px;">-۹۰٪ کاهش</div>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    قانون: هر ۳۰ روز، یک فرآیند تکراری به AI واگذار شود
+                </div>
+            </div>
+            
+            <!-- Principle 3: Secure & Swift -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">🛡️</div>
+                    اصل سوم: Secure & Swift (امن و سریع)
+                </h2>
+                <p style="font-size: 1.15em; margin-bottom: 25px;">Secure & Swift در NAS، یعنی ترکیب امنیت مطلق با سرعت حداکثری — تحویلی که هم ایمن است و هم سریع (زیر ۲۴ ساعت برای بین‌المللی).</p>
+                
+                <h3 style="font-size: 1.4em; margin: 25px 0 15px; color: #1e3c72;">دو ستون اصل S:</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 25px 0;">
+                    <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); padding: 30px; border-radius: 15px; border-right: 5px solid #51cf66;">
+                        <h4 style="font-size: 1.5em; margin-bottom: 15px; color: #1e3c72;">🛡️ Secure (سپر)</h4>
+                        <p style="font-weight: 600; margin-bottom: 10px;">پروتکل ۱۲مرحله‌ای ترخیص</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0;">✓ بررسی اولیه مدارک (۳ بار)</li>
+                            <li style="padding: 8px 0;">✓ بیمه اختصاصی</li>
+                            <li style="padding: 8px 0;">✓ ردیابی GPS زنده ۲۴/۷</li>
+                            <li style="padding: 8px 0;">✓ بسته‌بندی استاندارد</li>
+                            <li style="padding: 8px 0;">✓ امضای دیجیتال</li>
+                            <li style="padding: 8px 0;">✓ گزارش فوری</li>
+                        </ul>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 30px; border-radius: 15px; border-right: 5px solid #ff6b6b;">
+                        <h4 style="font-size: 1.5em; margin-bottom: 15px; color: #1e3c72;">⚔️ Swift (شمشیر)</h4>
+                        <p style="font-weight: 600; margin-bottom: 10px;">سرعت حداکثری</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0;">✓ ۷۰٪ محموله‌ها هوایی</li>
+                            <li style="padding: 8px 0;">✓ ETA زیر ۲۴ ساعت</li>
+                            <li style="padding: 8px 0;">✓ Last-Mile < ۴ ساعت</li>
+                            <li style="padding: 8px 0;">✓ Door-to-Door در ۱۹۵ کشور</li>
+                            <li style="padding: 8px 0;">✓ بدون واسطه</li>
+                            <li style="padding: 8px 0;">✓ شراکت مستقیم ایرلاین</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 style="font-size: 1.4em; margin: 30px 0 15px; color: #1e3c72;">نتایج ملموس:</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شاخص</th>
+                                <th>قبل از S</th>
+                                <th>بعد از S</th>
+                                <th>بهبود</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>نرخ گم‌شدن</td>
+                                <td>۲٪</td>
+                                <td>۰٪</td>
+                                <td style="color: #51cf66; font-weight: 700;">-۱۰۰٪</td>
+                            </tr>
+                            <tr>
+                                <td>نرخ آسیب</td>
+                                <td>۵٪</td>
+                                <td>۰.۵٪</td>
+                                <td style="color: #51cf66; font-weight: 700;">-۹۰٪</td>
+                            </tr>
+                            <tr>
+                                <td>تحویل زیر ۲۴ ساعت</td>
+                                <td>۶۰٪</td>
+                                <td>۹۴٪</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۵۷٪</td>
+                            </tr>
+                            <tr>
+                                <td>رضایت مشتری</td>
+                                <td>۷۵٪</td>
+                                <td>۹۵٪</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۲۷٪</td>
+                            </tr>
+                            <tr>
+                                <td>تکرار سفارش</td>
+                                <td>۳۰٪</td>
+                                <td>۶۵٪</td>
+                                <td style="color: #51cf66; font-weight: 700;">+۱۱۷٪</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="quote">
+                    سؤال چک: آیا این تحویل امن است و زیر ۲۴ ساعت؟
+                </div>
+            </div>
+            
+            <!-- Obligations -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">⚖️</div>
+                    الزامات و پیامدهای عدم رعایت
+                </h2>
+                
+                <h3 style="font-size: 1.4em; margin: 25px 0 15px; color: #1e3c72;">الزامات:</h3>
+                <div class="checklist">
+                    <div class="checklist-item">تمام مدیران موظفند تصمیمات را با ۳ اصل NAS تطبیق دهند</div>
+                    <div class="checklist-item">تمام کارکنان باید در آموزش NAS شرکت کنند (۸ ساعت سالانه)</div>
+                    <div class="checklist-item">تمام پروژه‌ها باید قبل از تصویب، چک‌لیست NAS را طی کنند</div>
+                    <div class="checklist-item">داشبورد NAS باید هفتگی بررسی و به‌روزرسانی شود</div>
+                </div>
+                
+                <h3 style="font-size: 1.4em; margin: 25px 0 15px; color: #c92a2a;">پیامدها:</h3>
+                <div style="background: #ffe0e0; padding: 25px; border-radius: 12px; border-right: 5px solid #c92a2a;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 10px 0; font-size: 1.1em;">❌ تصمیم بدون تطبیق با NAS = رد خودکار</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">❌ پروژه بدون KPI مربوط به NAS = تعلیق</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">❌ عدم شرکت در آموزش = اخطار کتبی</li>
+                        <li style="padding: 10px 0; font-size: 1.1em;">❌ نقض پروتکل امنیتی = جریمه + بررسی مجدد</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Checklist -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">✅</div>
+                    چک‌لیست طلایی NAS
+                </h2>
+                <p style="font-size: 1.15em; margin-bottom: 25px;">قبل از هر تصمیم بزرگ (استخدام، قرارداد، سرمایه‌گذاری)، این ۳ سؤال را پاسخ دهید:</p>
+                
+                <div style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%); padding: 40px; border-radius: 15px; margin: 25px 0;">
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0; border-right: 5px solid #4facfe;">
+                        <h4 style="font-size: 1.3em; color: #1e3c72; margin-bottom: 10px;">❓ سؤال N (Network)</h4>
+                        <p style="font-size: 1.1em;">آیا این کار شبکه جهانی را بزرگ‌تر یا قوی‌تر می‌کند؟</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0; border-right: 5px solid #fa709a;">
+                        <h4 style="font-size: 1.3em; color: #1e3c72; margin-bottom: 10px;">❓ سؤال A (AI)</h4>
+                        <p style="font-size: 1.1em;">آیا AI در این تصمیم نقش دارد؟</p>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 10px; margin: 15px 0; border-right: 5px solid #30cfd0;">
+                        <h4 style="font-size: 1.3em; color: #1e3c72; margin-bottom: 10px;">❓ سؤال S (Secure & Swift)</h4>
+                        <p style="font-size: 1.1em;">آیا این کار امن است و سریع؟</p>
+                    </div>
+                </div>
+                
+                <div style="background: #1e3c72; color: white; padding: 30px; border-radius: 15px; text-align: center; font-size: 1.3em; margin-top: 30px;">
+                    <strong>قانون طلایی:</strong> همه ۳ تا "بله" → اجرا | حتی ۱ تا "نه" → رد یا اصلاح
+                </div>
+            </div>
+            
+            <!-- Conclusion -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">🎯</div>
+                    نتیجه‌گیری
+                </h2>
+                <p style="font-size: 1.2em; line-height: 2;">متد NAS، بیش از یک مدل، یک <strong>فلسفه زندگی شرکت</strong> است: شبکه‌سازی برای رشد، AI برای هوشمندی، و Secure & Swift برای اعتماد. در تاپینگ کوریر، این متد:</p>
+                
+                <div class="kpi-grid" style="margin: 30px 0;">
+                    <div class="kpi-card">
+                        <div class="kpi-label">کاهش هزینه</div>
+                        <div class="kpi-value">20%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">رشد شبکه</div>
+                        <div class="kpi-value">12 گره</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">دقت AI</div>
+                        <div class="kpi-value">92%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">رضایت مشتری</div>
+                        <div class="kpi-value">95%</div>
+                    </div>
+                </div>
+                
+                <div class="quote">
+                    با NAS، ما نه فقط یک شرکت لجستیک، بلکه یک شبکه هوشمند جهانی هستیم که امن و سریع حرکت می‌کند.
+                </div>
+                
+                <h3 style="font-size: 1.6em; margin: 40px 0 20px; color: #1e3c72; text-align: center;">هدف نهایی: تاپینگ ۲۰۳۰</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+                    <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 30px; border-radius: 15px; text-align: center; color: white;">
+                        <div style="font-size: 3em; font-weight: 800;">100</div>
+                        <div style="font-size: 1.2em; margin-top: 10px;">گره فعال در جهان</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); padding: 30px; border-radius: 15px; text-align: center; color: white;">
+                        <div style="font-size: 3em; font-weight: 800;">195</div>
+                        <div style="font-size: 1.2em; margin-top: 10px;">کشور پوشش‌دهی</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); padding: 30px; border-radius: 15px; text-align: center; color: white;">
+                        <div style="font-size: 3em; font-weight: 800;">10K</div>
+                        <div style="font-size: 1.2em; margin-top: 10px;">تحویل روزانه</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- References -->
+            <div class="section">
+                <h2 class="section-title">
+                    <div class="section-icon">📚</div>
+                    منابع علمی
+                </h2>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;"><strong>MIT Sloan (2024):</strong> AI in Logistics - کاهش ۱۵٪ هزینه با هوش مصنوعی</li>
+                        <li style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;"><strong>McKinsey & Company (2024):</strong> AI-driven Supply Chain - بهبود ۳۵٪ موجودی</li>
+                        <li style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;"><strong>ScienceDirect (2019):</strong> Courier Network Design - افزایش ۳۰٪ کارایی</li>
+                        <li style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;"><strong>Inbound Logistics (2025):</strong> AI Applications in Supply Chain</li>
+                        <li style="padding: 12px 0; border-bottom: 1px solid #e0e0e0;"><strong>Oracle (2024):</strong> Predictive Maintenance with AI</li>
+                        <li style="padding: 12px 0;"><strong>Swift Courier (2024):</strong> Secure Delivery Methods</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Signature Page -->
+            <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-right: none;">
+                <h2 style="font-size: 2.5em; text-align: center; margin-bottom: 30px;">صفحه امضا و تصویب</h2>
+                <p style="font-size: 1.2em; text-align: center; margin-bottom: 40px;">این سند در تاریخ <strong>۲۹ اکتبر ۲۰۲۵</strong> به تصویب هیئت‌مدیره تاپینگ کوریر رسید و از همان تاریخ <strong>لازم‌الاجرا</strong> است.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin: 50px 0;">
+                    <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; text-align: center; backdrop-filter: blur(10px);">
+                        <div style="border-bottom: 2px solid white; padding-bottom: 40px; margin-bottom: 15px;"></div>
+                        <div style="font-size: 1.2em; font-weight: 600;">بنیان‌گذار و مدیرعامل</div>
+                        <div style="margin-top: 10px; opacity: 0.9;">[نام شما]</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; text-align: center; backdrop-filter: blur(10px);">
+                        <div style="border-bottom: 2px solid white; padding-bottom: 40px; margin-bottom: 15px;"></div>
+                        <div style="font-size: 1.2em; font-weight: 600;">مدیر عملیات (COO)</div>
+                        <div style="margin-top: 10px; opacity: 0.9;">[نام COO]</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.15); padding: 30px; border-radius: 15px; text-align: center; backdrop-filter: blur(10px);">
+                        <div style="border-bottom: 2px solid white; padding-bottom: 40px; margin-bottom: 15px;"></div>
+                        <div style="font-size: 1.2em; font-weight: 600;">مدیر مالی (CFO)</div>
+                        <div style="margin-top: 10px; opacity: 0.9;">[نام CFO]</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="copyright">
+                © 2025 Topping Courier Inc. | NAS Method™ is a registered trademark<br>
+                All Rights Reserved. Unauthorized use is prohibited.
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">وبسایت تاپینگ</a>
+                <a href="#" class="footer-link">تماس با ما</a>
+                <a href="#" class="footer-link">پیاده‌سازی NAS</a>
+                <a href="#" class="footer-link">دانلود PDF</a>
+            </div>
+            <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p style="font-size: 1.1em; opacity: 0.9;">برای مشاوره پیاده‌سازی متد NAS در سازمان خود، با ما تماس بگیرید</p>
+                <p style="margin-top: 10px; font-size: 1.2em; font-weight: 600;">info@toppingcourier.com | +1 (XXX) XXX-XXXX</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.section, .badge').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

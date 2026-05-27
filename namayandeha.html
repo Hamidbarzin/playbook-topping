@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدل نمایندگی هوشمند Topping Courier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      direction: rtl;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .section h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .nas-method {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .nas-item {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .nas-item:hover {
+      transform: scale(1.05);
+    }
+
+    .nas-item .letter {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .contact-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .contact-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: right;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      direction: rtl;
+    }
+
+    .submit-btn {
+      background: #ff6b6b;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #ee5a24;
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Proposal Section Styles */
+    .proposal-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .proposal-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .proposal-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .intro-box, .idea-section, .example-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .intro-box h4, .idea-section h4, .example-section h4, .benefits-table h4, .phases-section h4, .special-offer h4 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .process-steps h5 {
+      margin: 1rem 0;
+      color: #fff;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .step-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: #ff6b6b;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      line-height: 30px;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefits-table {
+      margin: 2rem 0;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .phases-section {
+      margin: 2rem 0;
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .phase-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .phase-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .phase-card h5 {
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .duration {
+      color: #ff6b6b;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .phase-card ul {
+      margin-top: 1rem;
+      padding-right: 1rem;
+    }
+
+    .phase-card li {
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .example-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: 10px;
+      border-right: 4px solid #ff6b6b;
+    }
+
+    .highlight {
+      background: rgba(255, 107, 107, 0.2);
+      padding: 0.5rem;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    .special-offer {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .offer-item {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1rem;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: transform 0.3s ease;
+    }
+
+    .offer-item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .section {
+        padding: 1.5rem;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .phases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .table-container {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>📦 مدل نمایندگی هوشمند Topping Courier</h1>
+      <p>فرصت طلایی برای کسب درآمد بدون سرمایه‌گذاری اولیه</p>
+      <a href="#contact" class="cta-button">همین حالا عضو شوید</a>
+    </div>
+
+    <div class="section">
+      <h2>✅ خلاصه ایده</h2>
+      <p>
+        فروشگاه‌های محلی در هر نقطه از دنیا می‌توانند با نصب اپلیکیشن Topping Courier به‌عنوان نمایندگی ما فعالیت کنند، بدون نیاز به دانش تخصصی در امور پستی و لجستیکی.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>🧠 مزایا و ویژگی‌ها</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🎯 بدون نیاز به تخصص</h3>
+          <p>عدم نیاز به تجربه قبلی در زمینه دلیوری</p>
+        </div>
+        <div class="feature-card">
+          <h3>🤖 سیستم خودکار</h3>
+          <p>ثبت سفارش، قیمت‌گذاری، رهگیری و چاپ لیبل</p>
+        </div>
+        <div class="feature-card">
+          <h3>💰 درآمد تضمینی</h3>
+          <p>پورسانت برای هر سفارش موفق</p>
+        </div>
+        <div class="feature-card">
+          <h3>🏪 نمایندگی رسمی</h3>
+          <p>بدون نیاز به سرمایه‌گذاری اولیه سنگین</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛠 پایه بر اساس متد NAS™</h2>
+      <div class="nas-method">
+        <div class="nas-item">
+          <span class="letter">N</span>
+          <strong>شبکه‌سازی جهانی</strong>
+          <p>گسترش گره‌های محلی</p>
+        </div>
+        <div class="nas-item">
+          <span class="letter">A</span>
+          <strong>هوش مصنوعی</strong>
+          <p>خودکارسازی فرایندها</p>
+        </div>
+        <div class="nas-item">
+          <span class="letter">S</span>
+          <strong>تحویل امن و سریع</strong>
+          <p>Secure & Swift</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🌍 چشم‌انداز جهانی</h2>
+      <p>
+        این مدل نمایندگی می‌تواند در تمام قاره‌ها پیاده‌سازی شود. هدف: تبدیل هر مغازه یا فروشگاه محلی به یک گره از شبکه جهانی تاپینگ کوریر.
+      </p>
+    </div>
+
+    <div class="section proposal-section">
+      <h2>🟩 پروپوزال همکاری بازاریابی</h2>
+      <div class="proposal-header">
+        <h3>نماینده فروش/دریافت‌کننده بسته در Topping Courier</h3>
+        <p class="subtitle">پیشنهاد همکاری در پروژه‌ی گسترش شبکه محلی تاپینگ کوریر با سود فوری + امتیاز نمایندگی آینده</p>
+      </div>
+
+      <div class="intro-box">
+        <h4>👋 مقدمه</h4>
+        <p>
+          ما در شرکت بین‌المللی Topping Courier، یک پروژه هوشمند، ساده و سودآور را طراحی کرده‌ایم که هدف آن ایجاد یک شبکه جهانی از نمایندگی‌های محلی برای تحویل و دریافت بسته‌هاست.
+        </p>
+        <p>
+          ما به دنبال افراد یا فروشگاه‌هایی هستیم که در مرحله اول به‌صورت آزمایشی با ما همکاری کنند و در صورت رضایت، به‌عنوان نماینده رسمی ما در منطقه فعالیت خود را گسترش دهند.
+        </p>
+      </div>
+
+      <div class="idea-section">
+        <h4>💡 ایده اصلی</h4>
+        <p>ما تمام زیرساخت‌های فنی و لجستیکی را در اختیار داریم (راننده، سیستم، لیبل، رهگیری، اپلیکیشن و…).</p>
+        
+        <div class="process-steps">
+          <h5>✅ تنها کاری که شما انجام می‌دهید:</h5>
+          <div class="steps-grid">
+            <div class="step-item">
+              <span class="step-number">1</span>
+              <p>مشتری بسته خود را به شما تحویل می‌دهد</p>
+            </div>
+            <div class="step-item">
+              <span class="step-number">2</span>
+              <p>شما اطلاعات آن را در اپلیکیشن ما ثبت می‌کنید</p>
+            </div>
+            <div class="step-item">
+              <span class="step-number">3</span>
+              <p>راننده ما بسته را از شما تحویل می‌گیرد</p>
+            </div>
+            <div class="step-item">
+              <span class="step-number">4</span>
+              <p>شما پورسانت فوری دریافت می‌کنید</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="benefits-table">
+        <h4>🔥 چرا این فرصت خاص است؟</h4>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>مزیت</th>
+                <th>توضیح</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>بدون سرمایه‌گذاری اولیه</strong></td>
+                <td>فقط با یک موبایل و فروشگاه/مکان کوچک، می‌توانید شروع کنید</td>
+              </tr>
+              <tr>
+                <td><strong>درآمد مستقیم از هر سفارش</strong></td>
+                <td>10٪ تا 20٪ پورسانت برای هر بسته دریافتی</td>
+              </tr>
+              <tr>
+                <td><strong>بدون نیاز به دانش پستی</strong></td>
+                <td>همه‌چیز از طریق اپلیکیشن یا پنل ساده انجام می‌شود</td>
+              </tr>
+              <tr>
+                <td><strong>ارتقاء به نماینده رسمی</strong></td>
+                <td>در صورت عملکرد خوب، نمایندگی منطقه‌ای به نام شما ثبت می‌شود</td>
+              </tr>
+              <tr>
+                <td><strong>قابلیت فروش یا انتقال امتیاز</strong></td>
+                <td>پس از رسمیت، می‌توانید امتیاز نمایندگی را بفروشید یا شریک بگیرید</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="phases-section">
+        <h4>📈 مرحله‌بندی همکاری</h4>
+        <div class="phases-grid">
+          <div class="phase-card">
+            <h5>مرحله اول: همکاری آزمایشی</h5>
+            <span class="duration">(1-2 ماه)</span>
+            <ul>
+              <li>بدون قرارداد رسمی</li>
+              <li>شروع آسان برای تست بازار</li>
+            </ul>
+          </div>
+          <div class="phase-card">
+            <h5>مرحله دوم: نمایندگی رسمی</h5>
+            <span class="duration">(قرارداد سالانه)</span>
+            <ul>
+              <li>ثبت به عنوان نماینده انحصاری منطقه</li>
+              <li>صدور مجوز رسمی نمایندگی با لوگو و برند</li>
+              <li>قابلیت خرید/فروش امتیاز نمایندگی</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-section">
+        <h4>🧠 مثال واقعی</h4>
+        <div class="example-card">
+          <p>
+            <strong>«مهدی»</strong> صاحب یک سوپرمارکت کوچک در ریچموندهیل است. او فقط روزانه 5 بسته از مشتریانش دریافت می‌کند.
+          </p>
+          <p>
+            ما با راننده‌مان بسته‌ها را تحویل می‌گیریم و برای هر سفارش، به مهدی 3 تا 5 دلار پرداخت می‌کنیم.
+          </p>
+          <p class="highlight">
+            در پایان ماه، او بدون هیچ سرمایه‌ای بیش از <strong>400 دلار سود خالص</strong> داشته و حالا نمایندگی رسمی شده است.
+          </p>
+        </div>
+      </div>
+
+      <div class="special-offer">
+        <h4>🎁 پیشنهاد ویژه فقط برای این ماه</h4>
+        <div class="offer-grid">
+          <div class="offer-item">✅ همکاری تستی با پشتیبانی کامل</div>
+          <div class="offer-item">✅ بدون هزینه ورودی</div>
+          <div class="offer-item">✅ دریافت پنل اختصاصی + آموزش رایگان</div>
+          <div class="offer-item">✅ اولویت اعطای نمایندگی رسمی در منطقه شما</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section contact-section" id="contact">
+      <h2>📞 تماس با ما</h2>
+      <p>برای عضویت در شبکه نمایندگی ما، فرم زیر را تکمیل کنید:</p>
+      <div class="contact-form">
+        <div class="form-group">
+          <input type="text" placeholder="نام و نام خانوادگی" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="شماره تماس" required>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="آدرس فروشگاه" required>
+        </div>
+        <div class="form-group">
+          <textarea placeholder="توضیحات اضافی" rows="4"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">ارسال درخواست</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📈 نتیجه نهایی</h2>
+      <p>
+        افزایش وفاداری مشتریان، جذب نیروهای محلی بدون پیچیدگی، گسترش سریع بازار با حداقل هزینه و ایجاد یک شبکه جهانی فعال و هوشمند.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

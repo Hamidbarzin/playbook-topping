@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topping Courier – NAS Toronto Pilot Plan (EN/FA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@600;800;900&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    function toggleLanguage(lang) {
+      document.querySelectorAll('.en, .fa').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.' + lang).forEach(el => el.style.display = 'block');
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector('[data-lang="' + lang + '"]').classList.add('active');
+      localStorage.setItem('preferredLanguage_toronto_pilot', lang);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const preferred = localStorage.getItem('preferredLanguage_toronto_pilot') || 'en';
+      toggleLanguage(preferred);
+    });
+  </script>
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --bg-2:#0f0f14;
+      --gold:#d4af37;
+      --gold-soft:#e2c766;
+      --muted:#bfbfbf;
+      --text:#f2f2f2;
+      --accent:linear-gradient(90deg, #b88a1b, #e7d089, #b88a1b);
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; background:radial-gradient(80% 120% at 20% 10%, #12121a 0%, var(--bg) 40%),
+                              radial-gradient(60% 90% at 120% -10%, #17171f 0%, var(--bg) 50%);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.7; letter-spacing:.2px;
+    }
+    .hero{position:relative; padding:56px 24px 28px; text-align:center; border-bottom:1px solid rgba(212,175,55,.2);
+      background:radial-gradient(1200px 400px at 50% -60%, rgba(212,175,55,.15), transparent 60%),
+                 linear-gradient(180deg, rgba(255,255,255,.02), transparent 30%);
+    }
+    .brand{font-family:Cinzel, serif; font-weight:900; letter-spacing:.6px;}
+    .gold-text{background:var(--accent); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .subtitle{color:var(--muted); max-width:1000px; margin:10px auto 0;}
+    .toolbar{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin:22px auto 0;}
+    .chip{color:#0b0b0f; background:var(--gold-soft); border:none; padding:10px 14px; border-radius:999px; font-weight:600; text-decoration:none; transition:transform .15s ease;}
+    .chip:hover{transform:translateY(-2px);}
+    .wrap{max-width:1200px; margin:0 auto; padding:30px 18px 80px;}
+    .bi{display:grid; gap:18px;}
+    @media(min-width:980px){ .bi{grid-template-columns:1fr 1fr;} }
+    .card{background:var(--bg-2); border:1px solid rgba(212,175,55,.18); border-radius:var(--radius); padding:22px 20px; box-shadow:var(--shadow);}
+    .section-title{font-family:Cinzel, serif; font-weight:800; font-size:24px; letter-spacing:.4px; margin:0 0 10px;}
+    .rule{display:block; height:3px; background:var(--accent); border-radius:6px; margin-top:8px; opacity:.9;}
+    h3{font-weight:800; margin:16px 0 8px;}
+    p{margin:10px 0;}
+    ul{margin:10px 0 10px 22px;}
+    li{margin:6px 0;}
+    .fa{direction:rtl; font-family:Vazirmatn, Tahoma, sans-serif;}
+    .fa ul{margin:10px 22px 10px 0;}
+    .callout{border:1px solid rgba(226,199,102,.45); background:linear-gradient(180deg, rgba(226,199,102,.08), rgba(226,199,102,.03)); padding:14px 16px; border-radius:14px;}
+    .grid{display:grid; gap:12px;}
+    @media(min-width:760px){ .grid-2{grid-template-columns:1fr 1fr;} .grid-3{grid-template-columns:1fr 1fr 1fr;} }
+    .kpi{display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border:1px dashed rgba(212,175,55,.35); border-radius:12px;}
+    .lang-switch {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      background: rgba(15, 15, 20, 0.9);
+      padding: 8px 12px;
+      border-radius: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      backdrop-filter: blur(5px);
+    }
+    .lang-btn { background: none; border: 1px solid var(--gold); color: var(--gold-soft); padding: 6px 15px; border-radius: 15px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+    .lang-btn:hover { background: rgba(212, 175, 55, 0.1); }
+    .lang-btn.active { background: var(--gold); color: #0b0b0f; }
+    footer{color:#b9b9b9; text-align:center; padding:30px 20px 60px;}
+    .small{font-size:13px; color:#a9a9a9;}
+    html{scroll-behavior:smooth;}
+  </style>
+</head>
+<body>
+  <div class="lang-switch">
+    <button class="lang-btn active" data-lang="en" onclick="toggleLanguage('en')">EN</button>
+    <button class="lang-btn" data-lang="fa" onclick="toggleLanguage('fa')">فارسی</button>
+  </div>
+
+  <header class="hero">
+    <h1 class="brand"><span class="gold-text">Topping Courier</span> — NAS Toronto Pilot Plan</h1>
+    <p class="subtitle">AI‑Powered Local Logistics | <span class="gold-text">Network · AI · Secure & Swift</span> | Toronto (GTA)</p>
+    <div class="toolbar">
+      <a class="chip" href="#exec">Executive / خلاصه</a>
+      <a class="chip" href="#nas">Mission & NAS / مأموریت و NAS</a>
+      <a class="chip" href="#market">Market / بازار</a>
+      <a class="chip" href="#comp">Competition / رقبا</a>
+      <a class="chip" href="#engine">NAS Engine / موتور NAS</a>
+      <a class="chip" href="#model">Model / مدل درآمدی</a>
+      <a class="chip" href="#finance">Financials / مالی</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1. Executive Summary -->
+    <div id="exec" class="bi">
+      <section class="card en">
+        <h2 class="section-title">1) Executive Summary <span class="rule"></span></h2>
+        <p><strong>Topping Courier Inc.</strong> launches the <strong>NAS Method™</strong> pilot in <strong>Toronto (GTA)</strong>, focusing on AI‑first, secure, and swift last‑mile delivery for B2B and e‑commerce clients. The pilot establishes operational excellence, brand presence, and unit economics for future scale across Canada.</p>
+        <div class="grid grid-3">
+          <div class="callout"><b class="gold-text">Pilot Hub</b><br/>Toronto (GTA)</div>
+          <div class="callout"><b class="gold-text">Method</b><br/>NAS = Network · AI · Secure & Swift</div>
+          <div class="callout"><b class="gold-text">Focus</b><br/>2–4h local • same‑day</div>
+        </div>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۱) خلاصه اجرایی <span class="rule"></span></h2>
+        <p><strong>تاپینگ کوریر</strong> نسخه آزمایشی <strong>متد NAS™</strong> را در <strong>تورنتو (GTA)</strong> اجرا می‌کند؛ تمرکز بر تحویل محلی سریع، امن و AI‑محور برای مشتریان B2B و فروشگاه‌های آنلاین. این پایلوت، مبنای استاندارد عملیاتی و اقتصاد واحد برای توسعه در کانادا را می‌سازد.</p>
+        <div class="grid grid-3">
+          <div class="callout"><b class="gold-text">هاب پایلوت</b><br/>تورنتو (GTA)</div>
+          <div class="callout"><b class="gold-text">روش</b><br/>NAS = شبکه · هوش مصنوعی · امن و سریع</div>
+          <div class="callout"><b class="gold-text">تمرکز</b><br/>۲–۴ ساعت محلی • همان‌روز</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Mission & NAS DNA -->
+    <div id="nas" class="bi">
+      <section class="card en">
+        <h2 class="section-title">2) Mission & NAS DNA <span class="rule"></span></h2>
+        <h3>Mission</h3>
+        <p>Build Toronto’s most reliable AI‑powered delivery network with transparent SLAs and proactive communications.</p>
+        <h3>NAS DNA</h3>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>Network</b>: local partners & drivers • hub & spoke ops.<br/>
+            <b>Secure</b>: insured parcels • digital POD • data encryption.
+          </div>
+          <div class="callout">
+            <b>AI</b>: dispatch automation • predictive ETA • KPI alerts.<br/>
+            <b>Swift</b>: 2–4h urban • same‑day & next‑day.
+          </div>
+        </div>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۲) مأموریت و DNA NAS <span class="rule"></span></h2>
+        <h3>مأموریت</h3>
+        <p>ایجاد قابل‌اعتمادترین شبکه تحویل AI‑محور تورنتو با SLA شفاف و ارتباطات پیش‌دستانه.</p>
+        <h3>DNA NAS</h3>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>Network</b>: شرکای محلی و رانندگان • هاب و اسپوک.<br/>
+            <b>Secure</b>: بیمه مرسوله • رسید دیجیتال • رمزنگاری داده.
+          </div>
+          <div class="callout">
+            <b>AI</b>: اتوماسیون دیسپاچ • ETA پیش‌بینی‌شده • هشدار KPI.<br/>
+            <b>Swift</b>: ۲–۴ ساعت شهری • همان‌روز و روزبعد.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Market (GTA only) -->
+    <div id="market" class="bi">
+      <section class="card en">
+        <h2 class="section-title">3) GTA Market Snapshot <span class="rule"></span></h2>
+        <ul>
+          <li>E‑commerce growth → higher last‑mile demand.</li>
+          <li>Rising expectations for same‑day and real‑time tracking.</li>
+          <li>SMBs need bilingual service and transparent pricing.</li>
+          <li>Controlled‑temp & secure documents are niche upsides.</li>
+        </ul>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۳) نمای بازار GTA <span class="rule"></span></h2>
+        <ul>
+          <li>رشد تجارت الکترونیک → افزایش تقاضای لاست‑مایل.</li>
+          <li>انتظارات رو به رشد برای همان‌روز و ردیابی لحظه‌ای.</li>
+          <li>نیاز کسب‌وکارهای کوچک/متوسط به خدمات دوزبانه و قیمت شفاف.</li>
+          <li>خدمات کنترل دما و اسناد محرمانه مزیت‌های خاص هستند.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 4. Competition -->
+    <div id="comp" class="bi">
+      <section class="card en">
+        <h2 class="section-title">4) Competitive Landscape (GTA) <span class="rule"></span></h2>
+        <ul>
+          <li><b>FedEx</b>: national network, slower for ad‑hoc local.</li>
+          <li><b>Purolator</b>: strong Canada presence, standard SLAs.</li>
+          <li><b>Stallion Express</b>: e‑commerce oriented pricing, limited AI.</li>
+        </ul>
+        <div class="callout">
+          <b class="gold-text">Our GTA Advantage</b>
+          <ul>
+            <li>Localized dispatch & dynamic pricing.</li>
+            <li>Clear SLAs • proactive notifications • bilingual support.</li>
+            <li>AI‑routed 2–4h delivery windows for urban zones.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۴) فضای رقابتی (GTA) <span class="rule"></span></h2>
+        <ul>
+          <li><b>FedEx</b>: شبکه ملی؛ کندتر برای سفارش‌های فوریتی محلی.</li>
+          <li><b>Purolator</b>: حضور قوی کانادا؛ SLA استاندارد.</li>
+          <li><b>Stallion Express</b>: تمرکز بر تجارت الکترونیک؛ AI محدود.</li>
+        </ul>
+        <div class="callout">
+          <b class="gold-text">مزیت ما در GTA</b>
+          <ul>
+            <li>دیسپاچ محلی و قیمت‌گذاری پویا.</li>
+            <li>SLA شفاف • اعلان‌های پیش‌دستانه • دوزبانه.</li>
+            <li>تحویل ۲–۴ ساعته با مسیر‌یابی AI در زون‌های شهری.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. NAS Engine -->
+    <div id="engine" class="bi">
+      <section class="card en">
+        <h2 class="section-title">5) The NAS Engine (Pilot v1) <span class="rule"></span></h2>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>Dispatch AI</b>: real‑time allocation & routing.<br/>
+            <b>Predictive ETA</b>: ~95% accuracy.<br/>
+            <b>Smart Pricing</b>: SLA/zone/peaks.
+          </div>
+          <div class="callout">
+            <b>KPI Intelligence</b>: SLA & margin alerts.<br/>
+            <b>CRM/Webhooks</b>: Shopify, Woo, WMS.<br/>
+            <b>Security</b>: data encryption • digital POD.
+          </div>
+        </div>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۵) موتور NAS (نسخه پایلوت) <span class="rule"></span></h2>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>Dispatch AI</b>: تخصیص و مسیر‌دهی لحظه‌ای.<br/>
+            <b>ETA پیش‌بینی‌شده</b>: دقت ~۹۵٪.<br/>
+            <b>قیمت‌گذاری هوشمند</b>: بر اساس SLA/زون/پیک.
+          </div>
+          <div class="callout">
+            <b>هوش KPI</b>: هشدار SLA و حاشیه سود.<br/>
+            <b>اتصال CRM</b>: Shopify، Woo، WMS.<br/>
+            <b>امنیت</b>: رمزنگاری داده • رسید دیجیتال.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. Model -->
+    <div id="model" class="bi">
+      <section class="card en">
+        <h2 class="section-title">6) Business & Revenue Model (Pilot) <span class="rule"></span></h2>
+        <ul>
+          <li>Local & Express Deliveries (2–4h, same‑day).</li>
+          <li>B2B subscriptions for recurring SMBs.</li>
+          <li>Revenue streams: delivery fees, subscription, API access.</li>
+          <li>Rep model: <b>70% rep / 30% brand</b> (branding, platform, training).</li>
+        </ul>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۶) مدل کسب‌وکار و درآمد (پایلوت) <span class="rule"></span></h2>
+        <ul>
+          <li>ارسال‌های محلی و اکسپرس (۲–۴ ساعت، همان‌روز).</li>
+          <li>اشتراک B2B برای سفارش‌های تکراری کسب‌وکارها.</li>
+          <li>جریان‌های درآمد: کارمزد ارسال، اشتراک، دسترسی API.</li>
+          <li>مدل نماینده: <b>۷۰٪ نماینده / ۳۰٪ برند</b> (برند، پلتفرم، آموزش).</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 7. Financials (Pilot) -->
+    <div id="finance" class="bi">
+      <section class="card en">
+        <h2 class="section-title">7) Financial Snapshot (First 6–12 Months) <span class="rule"></span></h2>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>Targets</b>
+            <ul>
+              <li>Monthly orders: 300–600 → stretch 1,000</li>
+              <li>Gross margin: ~40%</li>
+              <li>CAC payback: ≤ 2 months</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <b>Illustrative Split</b>
+            <ul>
+              <li>GMV: CAD 30k–60k / mo (stretch 100k)</li>
+              <li>Rep (70%): CAD 21k–42k</li>
+              <li>Brand (30%): CAD 9k–18k</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="card fa" style="display: none;">
+        <h2 class="section-title">۷) نما مالی (۶–۱۲ ماه اول) <span class="rule"></span></h2>
+        <div class="grid grid-2">
+          <div class="callout">
+            <b>اهداف</b>
+            <ul>
+              <li>تعداد ماهانه سفارش: ۳۰۰–۶۰۰ → سقف ۱۰۰۰</li>
+              <li>حاشیه سود ناخالص: حدود ۴۰٪</li>
+              <li>بازگشت CAC: ≤ ۲ ماه</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <b>تقسیم نمونه‌ای</b>
+            <ul>
+              <li>ارزش کل فروش: ۳۰–۶۰ هزار دلار کانادا / ماه (سقف ۱۰۰هزار)</li>
+              <li>نماینده (۷۰٪): ۲۱–۴۲ هزار دلار</li>
+              <li>برند (۳۰٪): ۹–۱۸ هزار دلار</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>
+    <div>© <span class="gold-text">Topping Courier Inc.</span> · NAS Toronto Pilot Edition — 2025</div>
+    <div class="small">Black & Gold — Bilingual (EN/FA)</div>
+  </footer>
+</body>
+</html>
