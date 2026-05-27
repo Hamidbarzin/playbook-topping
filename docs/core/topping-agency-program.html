@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سیستم نمایندگی انحصاری NAS™ - Topping Courier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1530 50%, #0f0f1a 100%);
+      color: #fff;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(10,10,15,0.9) 100%),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%230a0a0f;stop-opacity:0.3"/></linearGradient></defs><path d="M0,300 Q300,150 600,300 T1200,300 L1200,600 L0,600 Z" fill="url(%23g)"/></svg>');
+      padding: 80px 20px 100px;
+      text-align: center;
+      position: relative;
+      border-bottom: 3px solid #d4af37;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      color: #d4af37;
+      text-shadow: 0 0 30px rgba(212,175,55,0.6);
+      margin-bottom: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .hero .subtitle {
+      font-size: clamp(16px, 3vw, 22px);
+      color: #e6c968;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .hero .tagline {
+      font-size: clamp(14px, 2.5vw, 18px);
+      color: #aaa;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .cta-btn {
+      padding: 15px 35px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Vazirmatn', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-primary {
+      background: linear-gradient(135deg, #d4af37 0%, #f0d461 100%);
+      color: #0a0a0f;
+      box-shadow: 0 5px 20px rgba(212,175,55,0.4);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(212,175,55,0.6);
+    }
+
+    .cta-secondary {
+      background: rgba(212,175,55,0.1);
+      color: #d4af37;
+      border: 2px solid #d4af37;
+    }
+
+    .cta-secondary:hover {
+      background: rgba(212,175,55,0.2);
+      transform: translateY(-3px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section {
+      background: rgba(20,20,30,0.5);
+      padding: 50px;
+      margin-bottom: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      border: 1px solid rgba(212,175,55,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .section-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      color: #d4af37;
+      font-size: clamp(24px, 4vw, 32px);
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(212,175,55,0.3);
+      font-weight: 700;
+    }
+
+    h3 {
+      color: #e6c968;
+      font-size: clamp(18px, 3vw, 24px);
+      margin: 30px 0 15px;
+      font-weight: 600;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .level-card {
+      background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, rgba(20,20,30,0.8) 100%);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid rgba(212,175,55,0.3);
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card:hover {
+      transform: translateY(-8px);
+      border-color: #d4af37;
+      box-shadow: 0 15px 40px rgba(212,175,55,0.3);
+    }
+
+    .level-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: linear-gradient(135deg, #d4af37 0%, #f0d461 100%);
+      color: #0a0a0f;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .level-card h4 {
+      color: #d4af37;
+      font-size: 22px;
+      margin: 30px 0 15px;
+      font-weight: 700;
+    }
+
+    .level-card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .level-card li {
+      padding: 8px 0 8px 25px;
+      position: relative;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .level-card li::before {
+      content: '◆';
+      position: absolute;
+      right: 0;
+      color: #d4af37;
+      font-size: 10px;
+    }
+
+    .commission-box {
+      background: rgba(100,200,100,0.1);
+      border: 2px solid #64c864;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .commission-box strong {
+      color: #64c864;
+      font-size: 24px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .requirement-item {
+      background: rgba(30,30,40,0.6);
+      padding: 25px;
+      border-radius: 12px;
+      border-left: 4px solid #d4af37;
+      transition: all 0.3s;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .requirement-item:hover {
+      background: rgba(212,175,55,0.1);
+      transform: translateX(-5px);
+    }
+
+    .requirement-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .requirement-item h4 {
+      color: #d4af37;
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .requirement-item p {
+      color: #bbb;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .network-diagram {
+      background: rgba(212,175,55,0.03);
+      padding: 40px;
+      border-radius: 15px;
+      margin: 30px 0;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .network-level {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .network-node {
+      background: linear-gradient(135deg, #d4af37 0%, #f0d461 100%);
+      color: #0a0a0f;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+    }
+
+    .network-connector {
+      width: 2px;
+      height: 30px;
+      background: linear-gradient(to bottom, #d4af37, transparent);
+      margin: 0 auto;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, rgba(100,150,255,0.1) 0%, rgba(100,150,255,0.05) 100%);
+      border-left: 4px solid #6496ff;
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 12px;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, rgba(255,100,100,0.1) 0%, rgba(255,100,100,0.05) 100%);
+      border-left: 4px solid #ff6464;
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 12px;
+    }
+
+    .success-box {
+      background: linear-gradient(135deg, rgba(100,255,100,0.1) 0%, rgba(100,255,100,0.05) 100%);
+      border-left: 4px solid #64ff64;
+      padding: 25px;
+      margin: 25px 0;
+      border-radius: 12px;
+    }
+
+    .ai-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .ai-feature {
+      text-align: center;
+      padding: 25px;
+      background: rgba(212,175,55,0.05);
+      border-radius: 15px;
+      transition: all 0.3s;
+    }
+
+    .ai-feature:hover {
+      background: rgba(212,175,55,0.1);
+      transform: scale(1.05);
+    }
+
+    .ai-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .ai-feature h4 {
+      color: #d4af37;
+      font-size: 16px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .ai-feature p {
+      color: #999;
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      background: rgba(212,175,55,0.03);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th {
+      background: rgba(212,175,55,0.2);
+      color: #fff;
+      padding: 15px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background: rgba(212,175,55,0.05);
+    }
+
+    .apply-section {
+      background: linear-gradient(135deg, rgba(212,175,55,0.15) 0%, rgba(20,20,30,0.9) 100%);
+      padding: 60px;
+      border-radius: 20px;
+      text-align: center;
+      margin-top: 50px;
+      border: 2px solid #d4af37;
+    }
+
+    .apply-section h2 {
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 25px;
+      background: rgba(212,175,55,0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .stat-number {
+      font-size: 36px;
+      color: #d4af37;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #666;
+      font-size: 13px;
+      border-top: 1px solid rgba(212,175,55,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 50px 15px 70px;
+      }
+      
+      .section {
+        padding: 30px 20px;
+      }
+      
+      .container {
+        padding: 40px 15px;
+      }
+
+      .network-diagram {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="hero">
+    <h1>🌐 سیستم نمایندگی انحصاری NAS™</h1>
+    <div class="subtitle">شبکه‌سازی هوشمند با هوش مصنوعی 100٪</div>
+    <p class="tagline">
+      با متد NAS™ بخشی از یک شبکه جهانی با قدرت هوش مصنوعی شوید. سیستمی که نمایندگان انحصاری می‌توانند زیرمجموعه بسازند و درآمد خود را چندین برابر کنند.
+    </p>
+    <div class="cta-buttons">
+      <a href="#levels" class="cta-btn cta-primary">🎯 سطوح نمایندگی</a>
+      <a href="#requirements" class="cta-btn cta-secondary">📋 شرایط همکاری</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="section" id="levels">
+      <div class="section-content">
+        <h2>🏆 سطوح نمایندگی و شبکه‌سازی</h2>
+        
+        <div class="network-diagram">
+          <h3 style="text-align: center; color: #d4af37; margin-bottom: 30px;">ساختار شبکه NAS™</h3>
+          <div class="network-level">
+            <div class="network-node">🏢 دفتر مرکزی تورنتو</div>
+          </div>
+          <div class="network-connector"></div>
+          <div class="network-level">
+            <div class="network-node">👑 نماینده انحصاری کشور</div>
+          </div>
+          <div class="network-connector"></div>
+          <div class="network-level">
+            <div class="network-node">🌟 هاب استانی 1</div>
+            <div class="network-node">🌟 هاب استانی 2</div>
+            <div class="network-node">🌟 هاب استانی 3</div>
+          </div>
+          <div class="network-connector"></div>
+          <div class="network-level">
+            <div class="network-node">🎯 نماینده محلی</div>
+            <div class="network-node">🎯 نماینده محلی</div>
+            <div class="network-node">🎯 نماینده محلی</div>
+            <div class="network-node">🎯 نماینده محلی</div>
+          </div>
+        </div>
+
+        <div class="levels-grid">
+          <div class="level-card">
+            <div class="level-badge">سطح 1</div>
+            <h4>👑 نماینده انحصاری کشور</h4>
+            <ul>
+              <li>انحصار کامل در یک کشور</li>
+              <li>مدیریت تمام هاب‌ها و نمایندگان</li>
+              <li>دسترسی کامل به AI Dashboard</li>
+              <li>حق ایجاد 10 هاب استانی</li>
+              <li>برند اختصاصی محلی</li>
+              <li>پشتیبانی اختصاصی 24/7</li>
+            </ul>
+            <div class="commission-box">
+              <strong>35-40%</strong>
+              <span>از کل درآمد شبکه</span>
+            </div>
+          </div>
+
+          <div class="level-card">
+            <div class="level-badge">سطح 2</div>
+            <h4>🌟 هاب استانی/منطقه‌ای</h4>
+            <ul>
+              <li>انحصار در یک استان/منطقه</li>
+              <li>مدیریت نمایندگان محلی</li>
+              <li>ابزارهای AI برای مدیریت</li>
+              <li>حق ایجاد 15 نماینده محلی</li>
+              <li>دریافت درآمد از شبکه پایین‌دست</li>
+              <li>آموزش و پشتیبانی تیم</li>
+            </ul>
+            <div class="commission-box">
+              <strong>25-30%</strong>
+              <span>از درآمد منطقه + 5% از زیرمجموعه</span>
+            </div>
+          </div>
+
+          <div class="level-card">
+            <div class="level-badge">سطح 3</div>
+            <h4>🎯 نماینده محلی (شروع از صفر!)</h4>
+            <ul>
+              <li>فعالیت در یک شهر/منطقه محلی</li>
+              <li>فقط نیاز به کامپیوتر + لیبل‌زن</li>
+              <li>دسترسی کامل به پنل AI</li>
+              <li>حق ایجاد 20 نماینده فروش</li>
+              <li>کمیسیون از فروش مستقیم</li>
+              <li>فضای 20 کارتون کافی است</li>
+            </ul>
+            <div class="commission-box">
+              <strong>15-20%</strong>
+              <span>از فروش مستقیم + 3% از نمایندگان فروش</span>
+            </div>
+          </div>
+
+          <div class="level-card">
+            <div class="level-badge">سطح 4</div>
+            <h4>💼 نماینده فروش</h4>
+            <ul>
+              <li>معرفی مشتری و فروش</li>
+              <li>بدون نیاز به سرمایه اولیه</li>
+              <li>آموزش رایگان محصول</li>
+              <li>دریافت کمیسیون فوری</li>
+              <li>دسترسی به مواد بازاریابی</li>
+              <li>رشد به سطوح بالاتر</li>
+            </ul>
+            <div class="commission-box">
+              <strong>8-12%</strong>
+              <span>کمیسیون از هر فروش</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-content">
+        <h2>🤖 قدرت هوش مصنوعی 100%</h2>
+        <p style="color: #ccc; font-size: 16px; margin-bottom: 30px;">
+          تمام عملیات شما با هوش مصنوعی پیشرفته مدیریت می‌شود. از قیمت‌گذاری خودکار تا مسیریابی بهینه، همه چیز هوشمند است.
+        </p>
+
+        <div class="ai-features">
+          <div class="ai-feature">
+            <span class="ai-icon">🎯</span>
+            <h4>قیمت‌گذاری هوشمند</h4>
+            <p>محاسبه خودکار بهترین قیمت بر اساس مقصد، وزن و بازار</p>
+          </div>
+
+          <div class="ai-feature">
+            <span class="ai-icon">🗺️</span>
+            <h4>مسیریابی بهینه</h4>
+            <p>پیدا کردن سریع‌ترین و ارزان‌ترین مسیر حمل</p>
+          </div>
+
+          <div class="ai-feature">
+            <span class="ai-icon">📊</span>
+            <h4>پیش‌بینی تقاضا</h4>
+            <p>تحلیل و پیش‌بینی نیاز بازار برای برنامه‌ریزی بهتر</p>
+          </div>
+
+          <div class="ai-feature">
+            <span class="ai-icon">💬</span>
+            <h4>چت‌بات 24/7</h4>
+            <p>پاسخگویی خودکار به سوالات مشتریان</p>
+          </div>
+
+          <div class="ai-feature">
+            <span class="ai-icon">📈</span>
+            <h4>گزارش‌های لحظه‌ای</h4>
+            <p>تحلیل عملکرد و درآمد به صورت Real-time</p>
+          </div>
+
+          <div class="ai-feature">
+            <span class="ai-icon">🎓</span>
+            <h4>آموزش خودکار</h4>
+            <p>مسیرهای یادگیری شخصی‌سازی شده برای هر نماینده</p>
+          </div>
+        </div>
+
+        <div class="success-box">
+          <strong>✨ نکته کلیدی:</strong> سیستم AI ما به صورت خودکار بهترین فرصت‌های فروش را به نمایندگان پیشنهاد می‌دهد و مسیر موفقیت را هموار می‌کند.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requirements">
+      <div class="section-content">
+        <h2>📋 شرایط و الزامات نمایندگی انحصاری</h2>
+
+        <h3>🎯 شرایط نماینده انحصاری کشور</h3>
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <span class="requirement-icon">💰</span>
+            <h4>سرمایه اولیه</h4>
+            <p>حداقل 100,000 دلار برای راه‌اندازی و توسعه شبکه</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🏢</span>
+            <h4>دفتر مرکزی</h4>
+            <p>دفتر رسمی با حداقل 5 کارمند تمام‌وقت</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">📜</span>
+            <h4>مجوزهای قانونی</h4>
+            <p>ثبت شرکت + مجوز فعالیت لجستیک در کشور</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🎓</span>
+            <h4>تجربه حرفه‌ای</h4>
+            <p>حداقل 5 سال سابقه در حمل‌ونقل یا لجستیک</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🌐</span>
+            <h4>زیرساخت فنی</h4>
+            <p>سیستم‌های IT و ارتباطات پیشرفته</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🤝</span>
+            <h4>تعهد بلندمدت</h4>
+            <p>قرارداد حداقل 5 ساله با تعهد توسعه شبکه</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>ℹ️ اطلاعات مهم:</strong> نماینده انحصاری باید ظرف 12 ماه اول حداقل 3 هاب استانی راه‌اندازی کند و ظرف 24 ماه شبکه را به 10 هاب برساند.
+        </div>
+
+        <h3>🌟 شرایط هاب استانی/منطقه‌ای</h3>
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <span class="requirement-icon">💰</span>
+            <h4>سرمایه اولیه</h4>
+            <p>حداقل 30,000 دلار</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🏪</span>
+            <h4>دفتر/انبار</h4>
+            <p>حداقل 100 متر فضای اداری + انبار</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">👥</span>
+            <h4>تیم عملیاتی</h4>
+            <p>حداقل 3 نفر پرسنل تمام‌وقت</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🎓</span>
+            <h4>تجربه</h4>
+            <p>حداقل 2 سال تجربه کاری مرتبط</p>
+          </div>
+        </div>
+
+        <h3>🎯 شرایط نماینده محلی</h3>
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <span class="requirement-icon">💻</span>
+            <h4>تجهیزات اولیه</h4>
+            <p>یک کامپیوتر + لیبل‌زن (پرینتر برچسب)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">📦</span>
+            <h4>فضای انبارش</h4>
+            <p>فضایی برای حداقل 20 کارتون (می‌تواند منزل باشد)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🌐</span>
+            <h4>اینترنت پرسرعت</h4>
+            <p>اتصال پایدار برای کار با سیستم AI</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">📱</span>
+            <h4>ابزار ارتباطی</h4>
+            <p>گوشی هوشمند + خط تلفن برای مشتریان</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🎓</span>
+            <h4>آموزش NAS</h4>
+            <p>گذراندن دوره‌های آنلاین (رایگان)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🚗</span>
+            <h4>دسترسی حمل</h4>
+            <p>وسیله نقلیه یا قرارداد با پیک (اختیاری)</p>
+          </div>
+        </div>
+
+        <div class="success-box">
+          <strong>✨ مزیت نماینده محلی:</strong> بدون نیاز به سرمایه بالا، فقط با یک کامپیوتر و لیبل‌زن می‌توانید شروع کنید! سیستم AI تاپینگ تمام مراحل را برای شما ساده می‌کند.
+        </div>
+
+        <h3>💼 شرایط نماینده فروش (بدون سرمایه)</h3>
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <span class="requirement-icon">📱</span>
+            <h4>فقط یک موبایل</h4>
+            <p>هیچ سرمایه‌ای لازم نیست، فقط گوشی هوشمند</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🎯</span>
+            <h4>مهارت فروش</h4>
+            <p>توانایی معرفی محصول و ارتباط با مشتریان</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">🎓</span>
+            <h4>آموزش رایگان</h4>
+            <p>گذراندن دوره‌های آموزشی آنلاین</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">⏰</span>
+            <h4>زمان انعطاف‌پذیر</h4>
+            <p>می‌توانید پاره‌وقت یا تمام‌وقت فعالیت کنید</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-content">
+        <h2>💰 ساختار کمیسیون و درآمد</h2>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>سطح نمایندگی</th>
+              <th>کمیسیون مستقیم</th>
+              <th>کمیسیون از زیرمجموعه</th>
+              <th>درآمد احتمالی ماهانه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>نماینده انحصاری کشور</strong></td>
+              <td>35-40%</td>
+              <td>5-10% از تمام شبکه</td>
+              <td>$50,000 - $500,000+</td>
+            </tr>
+            <tr>
+              <td><strong>هاب استانی</strong></td>
+              <td>25-30%</td>
+              <td>5% از نمایندگان محلی</td>
+              <td>$10,000 - $100,000</td>
+            </tr>
+            <tr>
+              <td><strong>نماینده محلی</strong></td>
+              <td>15-20%</td>
+              <td>3% از نمایندگان فروش</td>
+              <td>$3,000 - $30,000</td>
+            </tr>
+            <tr>
+              <td><strong>نماینده فروش</strong></td>
+              <td>8-12%</td>
+              <td>-</td>
+              <td>$500 - $10,000</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warning-box">
+          <strong>⚠️ توجه:</strong> درآمدها بسته به حجم فروش، منطقه جغرافیایی و تلاش فردی متفاوت است. اعداد فوق برآوردهای واقع‌بینانه بر اساس عملکرد نمایندگان فعلی است.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-content">
+        <h2>📊 آمار و ارقام شبکه NAS™</h2>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">کشور فعال</span>
+          </div>
+          
+          <div class="stat-item">
+            <span class="stat-number">2000+</span>
+            <span class="stat-label">نماینده فعال</span>
+          </div>
+          
+          <div class="stat-item">
+            <span class="stat-number">100K+</span>
+            <span class="stat-label">محموله ماهانه</span>
+          </div>
+          
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">رضایت مشتری</span>
+          </div>
+          
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">پشتیبانی AI</span>
+          </div>
+          
+          <div class="stat-item">
+            <span class="stat-number">5 روز</span>
+            <span class="stat-label">متوسط زمان تحویل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-content">
+        <h2>🎓 فرآیند آموزش و راه‌اندازی</h2>
+        
+        <div class="requirements-grid">
+          <div class="requirement-item">
+            <span class="requirement-icon">1️⃣</span>
+            <h4>ثبت‌نام اولیه</h4>
+            <p>تکمیل فرم درخواست و بررسی صلاحیت (1-2 روز)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">2️⃣</span>
+            <h4>مصاحبه و ارزیابی</h4>
+            <p>جلسه آنلاین با تیم توسعه شبکه (1 ساعت)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">3️⃣</span>
+            <h4>دوره آموزشی</h4>
+            <p>دوره‌های آنلاین 10-20 ساعته (1 هفته)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">4️⃣</span>
+            <h4>امضای قرارداد</h4>
+            <p>بررسی و امضای قرارداد نمایندگی (2-3 روز)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">5️⃣</span>
+            <h4>راه‌اندازی سیستم</h4>
+            <p>نصب و آموزش نرم‌افزار AI (2-3 روز)</p>
+          </div>
+
+          <div class="requirement-item">
+            <span class="requirement-icon">6️⃣</span>
+            <h4>شروع فعالیت</h4>
+            <p>آغاز عملیات با پشتیبانی کامل تیم</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>ℹ️ مدت زمان کل:</strong> از ثبت‌نام تا شروع فعالیت معمولاً 2-3 هفته طول می‌کشد. برای نمایندگان فروش این مدت فقط 3-5 روز است!
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-content">
+        <h2>❓ سوالات متداول</h2>
+        
+        <div style="background: rgba(212,175,55,0.03); padding: 25px; border-radius: 12px; margin: 20px 0;">
+          <h3 style="color: #d4af37; margin-top: 0;">آیا می‌توانم از خانه شروع کنم؟</h3>
+          <p style="color: #ccc; margin-bottom: 0;">بله! نمایندگان محلی می‌توانند با فضای کوچک در منزل شروع کنند. فقط به یک اتاق برای 20 کارتون نیاز دارید.</p>
+        </div>
+
+        <div style="background: rgba(212,175,55,0.03); padding: 25px; border-radius: 12px; margin: 20px 0;">
+          <h3 style="color: #d4af37; margin-top: 0;">چه مدت طول می‌کشد تا سودآور شوم؟</h3>
+          <p style="color: #ccc; margin-bottom: 0;">بسته به سطح نمایندگی، معمولاً 2-6 ماه. نمایندگان فروش از همان ماه اول کمیسیون دریافت می‌کنند.</p>
+        </div>
+
+        <div style="background: rgba(212,175,55,0.03); padding: 25px; border-radius: 12px; margin: 20px 0;">
+          <h3 style="color: #d4af37; margin-top: 0;">آیا قرارداد انحصاری است؟</h3>
+          <p style="color: #ccc; margin-bottom: 0;">بله، در سطوح بالاتر (کشور و استانی) انحصار جغرافیایی دارید. در سطوح پایین‌تر می‌توانید با شرکت‌های دیگر نیز کار کنید.</p>
+        </div>
+
+        <div style="background: rgba(212,175,55,0.03); padding: 25px; border-radius: 12px; margin: 20px 0;">
+          <h3 style="color: #d4af37; margin-top: 0;">پشتیبانی فنی چگونه است؟</h3>
+          <p style="color: #ccc; margin-bottom: 0;">تیم پشتیبانی 24/7 در دسترس است. همچنین سیستم AI به صورت خودکار بسیاری از مشکلات را حل می‌کند.</p>
+        </div>
+
+        <div style="background: rgba(212,175,55,0.03); padding: 25px; border-radius: 12px; margin: 20px 0;">
+          <h3 style="color: #d4af37; margin-top: 0;">آیا می‌توانم سطح نمایندگی خود را ارتقا دهم؟</h3>
+          <p style="color: #ccc; margin-bottom: 0;">قطعاً! بسیاری از نمایندگان فروش به نماینده محلی و سپس به هاب استانی ارتقا پیدا کرده‌اند.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="apply-section">
+      <h2>🚀 آماده پیوستن به شبکه NAS™ هستید؟</h2>
+      <p style="color: #ccc; font-size: 18px; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+        فرصت منحصر به فرد برای ساخت کسب‌وکار خود با پشتیبانی کامل هوش مصنوعی و شبکه جهانی تاپینگ کوریر
+      </p>
+      
+      <div class="cta-buttons">
+        <a href="#" class="cta-btn cta-primary">📝 درخواست نمایندگی</a>
+        <a href="#" class="cta-btn cta-secondary">📞 تماس با ما</a>
+      </div>
+
+      <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(212,175,55,0.2);">
+        <p style="color: #999; font-size: 14px;">
+          📧 ایمیل: agency@toppingcourier.com<br>
+          📱 تلگرام: @ToppingNAS<br>
+          🌐 وب‌سایت: www.toppingcourier.com/nas
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2024 Topping Courier - Network Agency System (NAS™). All rights reserved.</p>
+    <p style="margin-top: 10px; color: #555;">Powered by AI & Built for Success</p>
+  </footer>
+</body>
+</html>

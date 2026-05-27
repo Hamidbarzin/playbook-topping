@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>استراتژی مدیریت ظرفیت و اتصال خودکار به Lyft — Topping Courier</title>
+<style>
+:root{--bg:#0b1220;--card:#111a2e;--text:#e5e7eb;--muted:#a3a3a3;--accent:#38bdf8;--accent2:#34d399;--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Vazirmatn","Noto Sans Arabic",sans-serif;background:radial-gradient(900px 600px at 15% 0%, rgba(56,189,248,.18), transparent 60%),radial-gradient(900px 600px at 90% 10%, rgba(52,211,153,.12), transparent 55%),linear-gradient(180deg,#070b13,var(--bg));color:var(--text);line-height:1.9}
+.wrap{max-width:980px;margin:0 auto;padding:26px 16px 70px}
+.hero{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(52,211,153,.10))}
+h1{margin:0 0 6px;font-size:24px}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px;margin-top:16px}
+@media(min-width:980px){.grid{grid-template-columns:320px 1fr;gap:18px}.toc{position:sticky;top:16px;height:fit-content}}
+.card{background:rgba(17,26,46,.78);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{margin:0 0 10px;font-size:16px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+h3{margin:14px 0 6px;font-size:14px}
+ul,ol{margin:8px 0 0;padding:0 18px 0 0}
+li{margin:6px 0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.callout{margin-top:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.20)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;margin-left:6px;background:rgba(0,0,0,.18);white-space:nowrap}
+.ok{color:var(--accent2)}
+table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(15,23,42,.55)}
+th,td{padding:10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{background:rgba(0,0,0,.22);text-align:right;color:#dbeafe}
+tr:last-child td{border-bottom:none}
+.footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>📦 استراتژی مدیریت ظرفیت و اتصال خودکار به Lyft — <span style="color:var(--accent2)">Topping Courier</span></h1>
+    <p class="sub">نسخه مدیریتی برای ارائه به مدیر لجستیک (شفاف، اجرایی، قابل تصمیم‌گیری).</p>
+  </header>
+
+  <div class="grid">
+    <aside class="card toc">
+      <h2>فهرست</h2>
+      <ul>
+        <li><a href="#goal">۱) هدف</a></li>
+        <li><a href="#problem">۲) مسئله</a></li>
+        <li><a href="#solution">۳) راه‌حل پیشنهادی</a></li>
+        <li><a href="#paths">۴) مسیرهای اجرایی</a></li>
+        <li><a href="#compare">۵) مقایسه مدیریتی</a></li>
+        <li><a href="#routing">۶) منطق مسیریابی</a></li>
+        <li><a href="#payment">۷) پرداخت و کنترل مالی</a></li>
+        <li><a href="#roadmap">۸) رودمپ ۳ هفته‌ای</a></li>
+        <li><a href="#outcome">۹) خروجی نهایی</a></li>
+      </ul>
+      <div class="callout">
+        <div style="font-size:12px;color:var(--muted)">اصل مدیریتی:</div>
+        <div><b>اول راننده داخلی</b>، سپس <b>Lyft به‌عنوان پشتیبان خودکار</b> برای جلوگیری از رد شدن سفارش.</div>
+      </div>
+    </aside>
+
+    <main class="card">
+      <section id="goal">
+        <h2>۱) 🎯 هدف</h2>
+        <ul>
+          <li>اولویت با راننده‌های اختصاصی؛ در زمان شلوغی (Overflow) ارسال خودکار به Lyft.</li>
+          <li>پرداخت خودکار، رهگیری کامل، گزارش‌گیری برای کنترل مدیریتی.</li>
+        </ul>
+      </section>
+
+      <section id="problem">
+        <h2>۲) 🔹 مسئله</h2>
+        <ul>
+          <li>در ساعات پیک، ظرفیت داخلی پر می‌شود.</li>
+          <li>بدون سیستم پشتیبان: سفارش از دست می‌رود یا SLA خراب می‌شود.</li>
+        </ul>
+      </section>
+
+      <section id="solution">
+        <h2>۳) ✅ راه‌حل پیشنهادی</h2>
+        <div class="callout">
+          <ul>
+            <li><span class="tag ok">Priority 1</span> Driver داخلی</li>
+            <li><span class="tag ok">Overflow</span> اگر ظرفیت پر بود → Lyft (Auto)</li>
+            <li><span class="tag ok">Fallback</span> اگر Lyft نبود → Uber/گزینه جایگزین (اختیاری)</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="paths">
+        <h2>۴) 🛣️ مسیرهای اجرایی</h2>
+        <h3>مسیر A: Onfleet (پیشنهادی برای شروع)</h3>
+        <ul>
+          <li>Setup سریع (۱–۲ روز) + داشبورد حرفه‌ای</li>
+          <li>اتصال به Lyft + Uber Direct + DoorDash</li>
+          <li>قوانین Auto-routing آماده</li>
+        </ul>
+        <div class="callout"><b>هزینه:</b> اشتراک ماهانه + هزینه هر ارسال Lyft</div>
+
+        <h3>مسیر B: Lyft API مستقیم (بعد از رشد حجم)</h3>
+        <ul>
+          <li>بدون هزینه اشتراک ماهانه</li>
+          <li>زمان راه‌اندازی طولانی‌تر + توسعه فنی بیشتر</li>
+        </ul>
+      </section>
+
+      <section id="compare">
+        <h2>۵) ⚖️ مقایسه مدیریتی</h2>
+        <table>
+          <thead><tr><th>فاکتور</th><th>Onfleet</th><th>Lyft مستقیم</th></tr></thead>
+          <tbody>
+            <tr><td>زمان راه‌اندازی</td><td>سریع</td><td>طولانی</td></tr>
+            <tr><td>داشبورد/Tracking</td><td>حرفه‌ای</td><td>پایه</td></tr>
+            <tr><td>چندپلتفرمی</td><td>✅</td><td>❌</td></tr>
+            <tr><td>مناسب برای شروع</td><td>⭐ عالی</td><td>نه</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="routing">
+        <h2>۶) 🔁 منطق مسیریابی خودکار</h2>
+        <div class="callout">
+          <ol>
+            <li>اگر Driver داخلی available → Assign داخلی</li>
+            <li>اگر Busy → Send to Lyft</li>
+            <li>اگر Lyft unavailable → Uber (اختیاری)</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="payment">
+        <h2>۷) 💳 پرداخت و کنترل مالی</h2>
+        <ul>
+          <li>Auto-pay از کارت شرکت</li>
+          <li>Invoice ماهانه/هفتگی + خروجی CSV برای حسابداری</li>
+          <li>گزارش تفکیکی: داخلی / Lyft / Uber</li>
+        </ul>
+      </section>
+
+      <section id="roadmap">
+        <h2>۸) 🛠 رودمپ ۳ هفته‌ای</h2>
+        <h3>هفته ۱</h3>
+        <ul><li>ثبت‌نام + تنظیم سازمان + اضافه کردن راننده‌ها و Service Area</li></ul>
+        <h3>هفته ۲</h3>
+        <ul><li>اتصال Lyft + تنظیم قوانین Auto-routing + تست سفارش</li></ul>
+        <h3>هفته ۳</h3>
+        <ul><li>اتصال به وب‌اپ + اجرای واقعی + مانیتور هزینه و SLA</li></ul>
+      </section>
+
+      <section id="outcome">
+        <h2>۹) 🏁 خروجی نهایی</h2>
+        <div class="callout">
+          <ul>
+            <li>هیچ سفارش رد نمی‌شود</li>
+            <li>کیفیت و SLA حفظ می‌شود</li>
+            <li>رشد بدون خرید ناوگان (Asset-light)</li>
+            <li>کنترل مدیریتی کامل روی هزینه و عملکرد</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="footer">Topping Courier — Hybrid Dispatch Strategy (Manager Brief)</div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

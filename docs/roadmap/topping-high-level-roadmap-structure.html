@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Topping Courier | نقشه‌راه کلان + ساختار کلی (برای گم نشدن هدف)</title>
+<style>
+:root{
+  --bg:#0b0f1a;
+  --panel:#11162a;
+  --card:#161c38;
+  --text:#f5f5f5;
+  --muted:#cfd6ff;
+  --gold:#ffd36a;
+  --border:#ffffff22;
+  --accent:#9aa4ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(135deg, var(--bg) 0%, #070a12 60%, #0b0f1a 100%);
+  color:var(--text);
+  font-family:Tahoma, Arial, sans-serif;
+  line-height:2;
+}
+.container{
+  max-width:1200px;
+  margin:36px auto;
+  padding:28px;
+  background:var(--panel);
+  border:1px solid #ffffff1a;
+  border-radius:22px;
+  box-shadow:0 20px 70px rgba(0,0,0,.55);
+}
+.header{
+  padding:22px;
+  border-radius:18px;
+  background:radial-gradient(1200px 420px at 20% 0%, #2a2f5a 0%, var(--panel) 55%, var(--panel) 100%);
+  border:1px solid var(--border);
+}
+h1{
+  margin:0;
+  color:var(--gold);
+  font-size:28px;
+  text-align:center;
+}
+.subtitle{
+  margin-top:10px;
+  text-align:center;
+  color:var(--accent);
+  font-size:15px;
+}
+.badgeRow{
+  margin-top:16px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.badge{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#0e1430;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+.section{
+  margin-top:18px;
+  padding:22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.section h2{
+  margin:0 0 12px 0;
+  color:var(--gold);
+  font-size:18px;
+}
+.section h3{
+  margin:16px 0 10px 0;
+  color:var(--gold);
+  font-size:15px;
+}
+p{margin:0 0 12px 0; color:var(--text);}
+.note{
+  margin:12px 0 0 0;
+  padding:14px 16px;
+  border-right:4px solid var(--gold);
+  border-radius:14px;
+  background:#0e1430;
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media (max-width: 900px){
+  .grid{grid-template-columns:1fr;}
+}
+.card{
+  padding:18px;
+  border-radius:16px;
+  background:#0f1533;
+  border:1px solid var(--border);
+}
+.card h3{
+  margin:0 0 10px 0;
+  color:var(--gold);
+  font-size:15px;
+}
+ul{
+  margin:0;
+  padding-right:22px;
+  color:var(--text);
+}
+li{margin:6px 0;}
+.flow{
+  margin-top:12px;
+  background:#0e1430;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  overflow:auto;
+  color:var(--muted);
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size:13px;
+  line-height:1.8;
+  white-space:pre;
+}
+.kpi{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:14px;
+  border:1px solid var(--border);
+  margin-top:10px;
+}
+.kpi th{
+  background:var(--gold);
+  color:#111;
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+}
+.kpi td{
+  padding:10px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--text);
+}
+.footer{
+  margin-top:20px;
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+  background:#0b0f1a;
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.small{font-size:13px; color:var(--muted);}
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>نقشه‌راه کلان + ساختار کلی تاپینگ (برای گم نشدن هدف)</h1>
+      <div class="subtitle">NAS Method | Zone → Node → City → Country → International</div>
+      <div class="badgeRow">
+        <div class="badge">Office مجازی (بدون ساختمان)</div>
+        <div class="badge">نیروی محلی + مدیریت مرکزی</div>
+        <div class="badge">گزارش هفتگی KPI</div>
+        <div class="badge">مقیاس‌پذیری جهانی</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۱) مأموریت اصلی (هدف که نباید گم شود)</h2>
+      <p>
+        ساخت یک <strong>شبکه لجستیکی مورچه‌ایِ دیجیتال</strong> که در هر شهر <strong>Same-Day محلی</strong> ارائه می‌دهد،
+        شهرها و کشورها را با <strong>پل‌های بین‌شهری/بین‌المللی</strong> به هم متصل می‌کند، و در نهایت
+        یک زیرساخت داده‌ای برای <strong>تجارت و واردات/صادرات</strong> ایجاد می‌نماید.
+      </p>
+      <div class="note">
+        اصل طلایی: <strong>اول عمق، بعد وسعت</strong> — هیچ مرحله‌ای بدون «KPI سبز» وارد مرحله بعد نمی‌شود.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۲) ساختار قدرت و گزارش‌دهی (High-Level)</h2>
+      <p class="small">
+        این ساختار برای مدیریت جهانی بدون دفتر فیزیکی طراحی شده است: هر سطح تیم خودش را می‌سازد و پاسخگو است؛
+        HQ فقط جهت می‌دهد، استاندارد می‌گذارد و کنترل KPI انجام می‌دهد.
+      </p>
+
+      <div class="flow">YOU (Founder / Leader)
+│
+└── President (Global)
+    │
+    ├── Cabinet (Ops / Network / Tech / Growth)
+    │
+    └── Country Presidents
+         │
+         └── City Governors
+              │
+              └── Zone Leads (Nodes)
+                   │
+                   └── Local Drivers (Residents)</div>
+
+      <div class="note">
+        قاعده: <strong>تو اجرا نمی‌کنی، حاکمیت می‌کنی.</strong> گزارش‌ها باید فیلتر شود و فقط «استثناها» به تو برسد.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۳) نقشه‌راه مرحله‌ای (Roadmap)</h2>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Phase 1 — قفل کردن یک زون</h3>
+          <ul>
+            <li>یک منطقه → یک نود</li>
+            <li>راننده‌های محلی همان زون</li>
+            <li>SLA واقعی + سود واقعی</li>
+            <li>ثبت و مستندسازی تجربه</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phase 2 — قفل کردن یک شهر</h3>
+          <ul>
+            <li>چند زون فعال با KPI مستقل</li>
+            <li>Governor شهری + گزارش هفتگی</li>
+            <li>Playbook قابل تکرار</li>
+            <li>ثبات کیفیت قبل از رشد</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phase 3 — اتصال بین‌شهری</h3>
+          <ul>
+            <li>City A ↔ City B</li>
+            <li>Relay / Linehaul (بدون رشد عجولانه)</li>
+            <li>زمان‌بندی ثابت + کنترل SLA</li>
+            <li>ساخت «پل» قبل از فتح کشور</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phase 4 — یک کشور کامل</h3>
+          <ul>
+            <li>President کشور + تیم خودش</li>
+            <li>شهرهای کلیدی با مدل زون/نود</li>
+            <li>Same-Day شهری + Intercity</li>
+            <li>گزارش KPI منظم و قابل پیگیری</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phase 5 — یک کریدور بین‌المللی</h3>
+          <ul>
+            <li>Country A → Country B</li>
+            <li>Gateway مشخص (Airport/Customs Partner)</li>
+            <li>اتصال به نودهای مقصد</li>
+            <li>Track & Control یکپارچه</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Phase 6 — تکثیر جهانی</h3>
+          <ul>
+            <li>Office مجازی در هر کشور</li>
+            <li>نیروی بومی + استاندارد مرکزی</li>
+            <li>شبکه پایدار بدون حضور مستقیم Founder</li>
+            <li>داده و هوش تجاری برای Trade Layer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note">
+        توصیه مدیریتی: «یک Corridor بساز، بعد تکثیر کن» — توسعه چند مسیر همزمان، هدف را گم می‌کند.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>۴) ۵ قانون طلایی برای گم نشدن هدف</h2>
+      <ul>
+        <li><strong>اول عمق، بعد وسعت:</strong> تا نود/شهر سودده و پایدار نشود، مرحله بعد ممنوع.</li>
+        <li><strong>KPI Gate:</strong> عبور از هر فاز فقط با KPI سبز (SLA، سود، کیفیت).</li>
+        <li><strong>سیستم مهم‌تر از افراد:</strong> جایگزینی‌پذیری نقش‌ها در طراحی لحاظ شود.</li>
+        <li><strong>تفکیک اختیار:</strong> Zone/City/Country اختیار اجرایی دارند؛ HQ حاکمیت و استاندارد دارد.</li>
+        <li><strong>گزارش هفتگی عملیاتی:</strong> عدد + دلیل + اقدام هفته بعد (نه گزارش تزئینی).</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>۵) تعریف موفقیت (برای خود Founder)</h2>
+      <p>موفقیت فقط «زیاد شدن شهرها» نیست؛ موفقیت یعنی:</p>
+      <ul>
+        <li>هر نود مستقل کار کند و قابل تکثیر باشد</li>
+        <li>هر شهر بدون دخالت Founder بچرخد</li>
+        <li>هر کشور گزارش KPI تمیز و قابل اقدام بدهد</li>
+        <li>شبکه بدون حضور مستقیم Founder پایدار بماند</li>
+      </ul>
+
+      <div class="note">
+        یادآوری: این سند «قطب‌نما» است، نه جزئیات عملیاتی. هر زمان مسیر شلوغ شد، به این صفحه برگرد.
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Topping Courier</strong> — NAS Method © 2026</div>
+      <div class="small">Document: High-Level Structure & Roadmap | Version: 1.0</div>
+    </div>
+
+  </div>
+</body>
+</html>

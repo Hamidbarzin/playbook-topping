@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topping Courier — Smart B2B Pricing | قیمت‌گذاری هوشمند B2B</title>
+  <meta name="description" content="Topping Courier — Black & Gold NAS Edition. Bilingual FA/EN landing page with tiered B2B pricing, welcome offers, comparisons, testimonials, NAS highlights, and CTAs.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Vazirmatn:wght@400;700;900&display=swap');
+    :root {
+      --bg1:#0b0b0d; --bg2:#151517;
+      --gold:#d4af37; --gold2:#f4e4a6;
+      --text:#f5f5f5; --muted:#bdbdbf; --line:#2a2a33;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Vazirmatn','Inter',system-ui,sans-serif;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text); line-height:1.8; overflow-x:hidden;
+    }
+    .container{max-width:1200px;margin:auto;padding:0 16px}
+    header{
+      position:sticky; top:0; z-index:100;
+      background:rgba(12,12,12,.85); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(212,175,55,.28);
+    }
+    .head{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+    .logo{height:56px;filter:drop-shadow(0 0 10px var(--gold2));transition:.3s}
+    .logo:hover{filter:drop-shadow(0 0 18px var(--gold2))}
+    .lang{display:flex;gap:8px}
+    .lang button{
+      background:transparent; color:var(--gold2);
+      border:1px solid rgba(212,175,55,.5);
+      border-radius:10px; padding:6px 10px; cursor:pointer; font-weight:800
+    }
+    .lang button.active{background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#000; border-color:transparent}
+    .hero{
+      text-align:center; padding:96px 16px 70px;
+      background:radial-gradient(900px 420px at 50% -5%, rgba(212,175,55,.12), transparent 60%);
+    }
+    .hero h1{
+      font-size:48px; font-weight:900;
+      background:linear-gradient(135deg,var(--gold2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin:0 0 10px 0;
+    }
+    .hero p{color:var(--muted); margin:0}
+    .cta{margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      border:none; cursor:pointer; padding:12px 28px; border-radius:12px; font-weight:800; transition:.25s;
+      background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#000; box-shadow:0 0 22px rgba(212,175,55,.35);
+    }
+    .btn.secondary{background:#1f1f26;color:var(--text);border:1px solid var(--line)}
+    .btn:hover{transform:translateY(-2px); box-shadow:0 0 32px rgba(212,175,55,.55)}
+    .section{padding:72px 0}
+    .section h2{
+      text-align:center; font-size:34px; font-weight:900; margin:0 0 10px 0;
+      background:linear-gradient(135deg,var(--gold2),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .subtitle{text-align:center; color:var(--muted); margin-bottom:26px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .stat{background:rgba(255,255,255,.04); border:1px solid rgba(212,175,55,.25); border-radius:18px; padding:22px; text-align:center; transition:.25s}
+    .stat:hover{transform:translateY(-4px); background:rgba(255,255,255,.07)}
+    .stat .n{font-size:30px;font-weight:900;color:var(--gold)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .card{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:18px;padding:22px;text-align:center;transition:.25s}
+    .card:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}
+    .card h3{margin:4px 0 8px 0;color:var(--gold2)}
+    .price{font-weight:900;font-size:38px;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .note{color:var(--muted);font-size:14px}
+    /* welcome offers */
+    .offers .card{text-align:right}
+    .badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.5);color:var(--gold2);padding:4px 10px;border-radius:999px;font-size:11px;margin-bottom:6px}
+    /* table */
+    .table-wrap{overflow:auto;border-radius:16px;border:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;min-width:760px;background:rgba(255,255,255,.03)}
+    th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+    thead th{background:rgba(212,175,55,.10);color:var(--gold)}
+    tr:hover{background:rgba(255,255,255,.04)}
+    /* testimonials */
+    .testi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .quote{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:18px;padding:18px}
+    .quote p{margin:0 0 8px 0}
+    .quote .who{color:var(--muted);font-size:13px}
+    /* NAS highlights */
+    .high{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .hi{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.25);border-radius:18px;padding:18px;text-align:center}
+    .hi .icon{font-size:22px;margin-bottom:6px}
+    /* CTA */
+    .cta-box{background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(255,255,255,.06));border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:28px;text-align:center;box-shadow:0 0 28px rgba(212,175,55,.18)}
+    .cta-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+    footer{text-align:center;border-top:1px solid rgba(212,175,55,.25);color:#c9c9cb;padding:26px 10px}
+    .en{display:none}.fa{display:block}
+    body.en-mode .en{display:block} body.en-mode .fa{display:none}
+    body.en-mode{direction:ltr}
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <header>
+    <div class="container head">
+      <img class="logo" src="Topping-Courier-PNG_070319.png" alt="Topping Courier Logo">
+      <div class="lang">
+        <button id="faBtn" class="active">FA</button>
+        <button id="enBtn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="fa">قیمت‌گذاری هوشمند B2B — NAS Method™</h1>
+      <h1 class="en">Smart B2B Pricing — Powered by NAS Method™</h1>
+      <p class="fa">با افزایش حجم سفارش، هزینه کمتر و سود بیشتر تجربه کنید</p>
+      <p class="en">The more you ship, the less you pay — built for GTA businesses.</p>
+      <div class="cta">
+        <a href="#pricing" class="btn"><span class="fa">مشاهده پلن‌ها</span><span class="en">View Plans</span></a>
+        <a href="#contact" class="btn secondary"><span class="fa">مشاوره رایگان</span><span class="en">Free Consultation</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <h2 class="fa">📈 آمار کلیدی</h2><h2 class="en">📈 Key Stats</h2>
+      <p class="subtitle fa">صرفه‌جویی بالا، تحویل سریع و SLA دقیق برای کسب‌وکارهای GTA</p>
+      <p class="subtitle en">High savings, fast delivery, and precise SLA for GTA brands</p>
+      <div class="stats">
+        <div class="stat"><div class="n">60%</div><div class="fa">صرفه‌جویی هزینه</div><div class="en">Cost Saving</div></div>
+        <div class="stat"><div class="n">2.5h</div><div class="fa">میانگین زمان تحویل</div><div class="en">Avg Delivery Time</div></div>
+        <div class="stat"><div class="n">98%</div><div class="fa">تحویل به‌موقع</div><div class="en">On-time Rate</div></div>
+        <div class="stat"><div class="n">24/7</div><div class="fa">پشتیبانی</div><div class="en">Support</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2 class="fa">💰 پلن‌های قیمت‌گذاری</h2><h2 class="en">💰 Pricing Plans</h2>
+      <p class="subtitle fa">پلن‌ها بر اساس حجم سفارش روزانه</p>
+      <p class="subtitle en">Plans based on daily order volume</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Bronze</span>
+          <h3>1–2 <span class="fa">سفارش/روز</span><span class="en">orders/day</span></h3>
+          <div class="price">12 CAD</div>
+          <div class="note fa">زون ثابت • 4–6 ساعت</div><div class="note en">Fixed zone • 4–6h</div>
+        </div>
+        <div class="card">
+          <span class="badge">Silver</span>
+          <h3>3–5 <span class="fa">سفارش/روز</span><span class="en">orders/day</span></h3>
+          <div class="price">10 CAD</div>
+          <div class="note fa">اولویت زمان‌بندی • 3–5 ساعت</div><div class="note en">Priority slots • 3–5h</div>
+        </div>
+        <div class="card">
+          <span class="badge">Gold</span>
+          <h3>6–10 <span class="fa">سفارش/روز</span><span class="en">orders/day</span></h3>
+          <div class="price">8 CAD</div>
+          <div class="note fa">تجمیع مسیر • 2–4 ساعت</div><div class="note en">Route consolidation • 2–4h</div>
+        </div>
+        <div class="card">
+          <span class="badge">Platinum</span>
+          <h3>10+ <span class="fa">سفارش/روز</span><span class="en">orders/day</span></h3>
+          <div class="price">6 CAD</div>
+          <div class="note fa">Priority Rush • 1.5–3 ساعت</div><div class="note en">Priority Rush • 1.5–3h</div>
+        </div>
+        <div class="card">
+          <span class="badge">Enterprise</span>
+          <h3>20+ <span class="fa">سفارش/روز</span><span class="en">orders/day</span></h3>
+          <div class="price"><span class="fa">سفارشی</span><span class="en">Custom</span></div>
+          <div class="note fa">Dedicated fleet • SLA اختصاصی</div><div class="note en">Dedicated fleet • Custom SLA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome Offers -->
+  <section class="section offers" id="offers">
+    <div class="container">
+      <h2 class="fa">🎁 پیشنهادهای خوش‌آمدگویی</h2><h2 class="en">🎁 Welcome Offers</h2>
+      <p class="subtitle fa">برای شروع سریع و کم‌هزینه</p>
+      <p class="subtitle en">To start fast with lower costs</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Bronze / Silver</span>
+          <ul class="fa">
+            <li>۵ تحویل رایگان هفته اول</li>
+            <li>۱۵٪ تخفیف ۳ ماه اول</li>
+            <li>Setup رایگان</li>
+            <li>آموزش آنلاین</li>
+          </ul>
+          <ul class="en">
+            <li>5 free deliveries (week 1)</li>
+            <li>15% off first 3 months</li>
+            <li>Free setup</li>
+            <li>Online training</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Gold</span>
+          <ul class="fa">
+            <li>۱۰ تحویل رایگان هفته اول</li>
+            <li>۲۰٪ تخفیف ۳ ماه اول</li>
+            <li>آموزش حضوری</li>
+            <li>دسترسی رایگان API (۱ ماه)</li>
+          </ul>
+          <ul class="en">
+            <li>10 free deliveries (week 1)</li>
+            <li>20% off first 3 months</li>
+            <li>On-site training</li>
+            <li>API access (1 month free)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge">Platinum / Enterprise</span>
+          <ul class="fa">
+            <li>هفته اول رایگان (تا ۵۰ تحویل)</li>
+            <li>۲۵–۳۰٪ تخفیف ۶ ماه اول</li>
+            <li>White-label + Integration رایگان</li>
+            <li>مدیر حساب اختصاصی</li>
+          </ul>
+          <ul class="en">
+            <li>First week free (up to 50 deliveries)</li>
+            <li>25–30% off for first 6 months</li>
+            <li>Free white-label + integration</li>
+            <li>Dedicated account manager</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section" id="comparison">
+    <div class="container">
+      <h2 class="fa">⚖️ مقایسه با رقبا</h2><h2 class="en">⚖️ Competitor Comparison</h2>
+      <p class="subtitle fa">مزیت رقابتی در قیمت، SLA، API و پشتیبانی</p>
+      <p class="subtitle en">Competitive edge in price, SLA, API & support</p>
+      <div class="table-wrap">
+        <table aria-label="Competitor Comparison">
+          <thead>
+            <tr>
+              <th><span class="fa">ویژگی</span><span class="en">Feature</span></th>
+              <th>Topping</th><th>Purolator</th><th>FedEx</th><th>UPS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="fa">قیمت (۱۰ سفارش/روز)</span><span class="en">Price (10 orders/day)</span></td>
+              <td style="color:var(--gold2);font-weight:900">$6</td><td>$9–12</td><td>$12–15</td><td>$10–14</td>
+            </tr>
+            <tr>
+              <td><span class="fa">زمان تحویل</span><span class="en">Delivery time</span></td>
+              <td style="color:var(--gold2);font-weight:900">1.5–3h</td><td>4–6h</td><td>3–5h</td><td>4–7h</td>
+            </tr>
+            <tr>
+              <td>API</td>
+              <td style="color:var(--gold2);font-weight:900">Full ✓</td><td>Limited</td><td>✓</td><td>✓</td>
+            </tr>
+            <tr>
+              <td><span class="fa">پشتیبانی</span><span class="en">Support</span></td>
+              <td style="color:var(--gold2);font-weight:900">24/7</td><td>Business hrs</td><td>Limited</td><td>Limited</td>
+            </tr>
+            <tr>
+              <td><span class="fa">حداقل حجم</span><span class="en">Min volume</span></td>
+              <td style="color:var(--gold2);font-weight:900">None</td><td>50+/mo</td><td>100+/mo</td><td>75+/mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="trust">
+    <div class="container">
+      <h2 class="fa">🤝 مورد اعتماد کسب‌وکارها</h2><h2 class="en">🤝 Trusted by Businesses</h2>
+      <div class="testi">
+        <div class="quote">
+          <p>“Topping Courier cut our delivery time by half — amazing efficiency.”</p>
+          <div class="who">Boutique Store, Toronto</div>
+        </div>
+        <div class="quote">
+          <p>“API integration was seamless. Our team loves the live tracking.”</p>
+          <div class="who">Shopify Brand, Mississauga</div>
+        </div>
+        <div class="quote">
+          <p>“Fair pay for drivers & fast service — clients notice the quality.”</p>
+          <div class="who">Logistics Partner, GTA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAS Highlights -->
+  <section class="section" id="nas">
+    <div class="container">
+      <h2 class="fa">✨ NAS Method Highlights</h2><h2 class="en">✨ NAS Method Highlights</h2>
+      <div class="high">
+        <div class="hi">
+          <div class="icon">🌐</div>
+          <div class="fa"><strong>Network</strong> — شبکه‌سازی هوشمند مسیرها</div>
+          <div class="en"><strong>Network</strong> — smart routing network</div>
+        </div>
+        <div class="hi">
+          <div class="icon">🤖</div>
+          <div class="fa"><strong>AI</strong> — زمان‌بندی و یادگیری مسیر</div>
+          <div class="en"><strong>AI</strong> — scheduling & route learning</div>
+        </div>
+        <div class="hi">
+          <div class="icon">⚡</div>
+          <div class="fa"><strong>Secure & Swift</strong> — امن و سریع</div>
+          <div class="en"><strong>Secure & Swift</strong> — safe & fast</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2 class="fa">🎯 آماده شروع همکاری هستید؟</h2><h2 class="en">🎯 Ready to get started?</h2>
+        <p class="fa">مشاوره رایگان دریافت کنید و بهترین پلن را انتخاب کنید</p>
+        <p class="en">Get a free consultation and pick the best plan</p>
+        <div class="cta-buttons">
+          <a href="tel:1-888-867-7464" class="btn">📞 1-888-TOPPING</a>
+          <a href="mailto:b2b@toppingcourier.ca" class="btn secondary">📧 b2b@toppingcourier.ca</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Topping Courier — NAS Method™ • Toronto, GTA
+  </footer>
+
+  <script>
+    const faBtn=document.getElementById('faBtn');
+    const enBtn=document.getElementById('enBtn');
+    faBtn.onclick=()=>{document.body.classList.remove('en-mode');faBtn.classList.add('active');enBtn.classList.remove('active');}
+    enBtn.onclick=()=>{document.body.classList.add('en-mode');enBtn.classList.add('active');faBtn.classList.remove('active');}
+  </script>
+</body>
+</html>

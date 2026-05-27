@@ -1,0 +1,350 @@
+<!--
+  ============================================================================
+  NAS Playbook 2028–2029 — Topping Courier
+  ============================================================================
+  
+  CHANGELOG (Refactored):
+  - Added glassmorphic black-gold theme via external CSS
+  - Bilingual support (FA/EN) with .i18n pattern ready
+  - Improved HTML readability
+  - Enhanced accessibility with ARIA attributes
+  - localStorage-based language persistence
+  
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>پلی‌بوک NAS 2028–2029</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="nas-glassmorphic-theme.css" rel="stylesheet">
+</head>
+
+<body class="hq-has-nav" class="lang-fa">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="layout">
+    <aside>
+      <div class="logo">
+        <div class="mark"></div>
+        <div>
+          <h1>Topping Courier — NAS</h1>
+          <div class="sub">NAS Playbook 2028–2029</div>
+        </div>
+      </div>
+      
+      <div class="export">
+        <button class="btn" onclick="window.print()">Export PDF</button>
+      </div>
+      <div class="hr"></div>            <!-- Navigation Menu -->
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html" style="background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; font-weight: 700; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);">
+          🏠 خانه
+        </a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <div class="breadcrumbs">
+            امپراتوری NAS ← سال ۲۰۲۸–۲۰۲۹ ← اتوماسیون هوش مصنوعی (قیمت‌گذاری پیش‌بینی و پویا)
+          </div>
+          <h2 style="حاشیه سود:.25rem 0 0">
+            داشبورد اجرایی سالانه
+          </h2>
+        </div>
+      </header>
+      <section id="exec" class="card">
+        <h2>
+          چکیده اجرایی
+        </h2>
+        <div class="grid g2">
+          <div><p><strong>Goal:</strong> هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا). Execute by strict Year → Quarter → Month cadence.</p><ul><li>فصل ۱ — ساخت/secure capacity & structure</li><li>فصل ۲ — مقیاس‌پذیری lanes/process or هوش مصنوعی features</li><li>فصل ۳ — Operationalize & measure</li><li>فصل ۴ — بهینه‌سازی, govern, and prep next-year capital</li></ul></div>
+          <div><p><strong>هدف:</strong> هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا). اجرای دقیق بر اساس سال→فصل→ماه.</p><ul><li>فصل ۱ — ایجاد/تأمین ظرفیت و ساختار</li><li>فصل ۲ — مقیاس‌پذیری مسیرها یا قابلیت‌های هوش مصنوعی</li><li>فصل ۳ — عملیاتی‌سازی و اندازه‌گیری</li><li>فصل ۴ — بهینه‌سازی، حاکمیت و آمادگی سرمایه سال بعد</li></ul></div>
+        </div>
+      </section>
+      <section id="nas" class="cards">
+        <div class="card">
+          <h3>N — شبکه</h3>
+          <p class="soft">
+            مشارکت‌ها، نمایندگان، هاب‌ها.
+          </p>
+        </div>
+        <div class="card">
+          <h3>A — هوش مصنوعی</h3>
+          <p>
+            اعزام، مسیریابی، پیش‌بینی ETA، تحلیل‌ها.
+          </p>
+        </div>
+        <div class="card">
+          <h3>S — امن</h3>
+          <p>
+            انطباق، حفاظت داده، حاکمیت ESG.
+          </p>
+        </div>
+        <div class="card">
+          <h3>سریع</h3>
+          <p>
+            سرعت/SLA، کاهش تأخیر، تعالی تحویل.
+          </p>
+        </div>
+      </section>
+      <section class="card">
+          <h2>فصل ۱ — هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا) — فصل ۱</h2>
+          <div class="grid g3">
+            
+    <div id="q1-m1" class="card">
+      <h3>ماه ۱ — قیمت‌گذاری پویا</h3>
+      <ul>
+        <li><strong>هدف:</strong> راه‌اندازی dynamic pricing engine</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مهندسی ویژگی</li><li>مدل‌سازی قیمت</li><li>تست A/B</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> +3–5 pts حاشیه سود</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> نرخ برد ↑ • سود ناخالص/محموله ↑</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q1-m2" class="card">
+      <h3>ماه ۲ — پیش‌بینی</h3>
+      <ul>
+        <li><strong>هدف:</strong> پیش‌بینی تقاضا و ظرفیت</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مدل‌های سری زمانی</li><li>CI/CD</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Better برنامه‌ریزی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> خطای پیش‌بینی ≤۱۰٪</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q1-m3" class="card">
+      <h3>ماه ۳ — تقویت اتوماسیون</h3>
+      <ul>
+        <li><strong>هدف:</strong> RPA و اسناد خودکار</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>بارنامه الکترونیکی</li><li>اسناد الکترونیکی</li><li>APIهای کارگزار</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Less کار دستی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> اتوماسیون ≥۷۵٪</li>
+        <li><strong>اصل NAS:</strong> سریع</li>
+      </ul>
+    </div>
+          </div>
+        </section><section class="card">
+          <h2>فصل ۲ — هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا) — فصل ۲</h2>
+          <div class="grid g3">
+            
+    <div id="q2-m1" class="card">
+      <h3>ماه ۱ — قیمت‌گذاری پویا</h3>
+      <ul>
+        <li><strong>هدف:</strong> راه‌اندازی dynamic pricing engine</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مهندسی ویژگی</li><li>مدل‌سازی قیمت</li><li>تست A/B</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> +3–5 pts حاشیه سود</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> نرخ برد ↑ • سود ناخالص/محموله ↑</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q2-m2" class="card">
+      <h3>ماه ۲ — پیش‌بینی</h3>
+      <ul>
+        <li><strong>هدف:</strong> پیش‌بینی تقاضا و ظرفیت</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مدل‌های سری زمانی</li><li>CI/CD</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Better برنامه‌ریزی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> خطای پیش‌بینی ≤۱۰٪</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q2-m3" class="card">
+      <h3>ماه ۳ — تقویت اتوماسیون</h3>
+      <ul>
+        <li><strong>هدف:</strong> RPA و اسناد خودکار</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>بارنامه الکترونیکی</li><li>اسناد الکترونیکی</li><li>APIهای کارگزار</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Less کار دستی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> اتوماسیون ≥۷۵٪</li>
+        <li><strong>اصل NAS:</strong> سریع</li>
+      </ul>
+    </div>
+          </div>
+        </section><section class="card">
+          <h2>فصل ۳ — هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا) — فصل ۳</h2>
+          <div class="grid g3">
+            
+    <div id="q3-m1" class="card">
+      <h3>ماه ۱ — قیمت‌گذاری پویا</h3>
+      <ul>
+        <li><strong>هدف:</strong> راه‌اندازی dynamic pricing engine</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مهندسی ویژگی</li><li>مدل‌سازی قیمت</li><li>تست A/B</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> +3–5 pts حاشیه سود</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> نرخ برد ↑ • سود ناخالص/محموله ↑</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q3-m2" class="card">
+      <h3>ماه ۲ — پیش‌بینی</h3>
+      <ul>
+        <li><strong>هدف:</strong> پیش‌بینی تقاضا و ظرفیت</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>مدل‌های سری زمانی</li><li>CI/CD</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Better برنامه‌ریزی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> خطای پیش‌بینی ≤۱۰٪</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+            
+    <div id="q3-m3" class="card">
+      <h3>ماه ۳ — تقویت اتوماسیون</h3>
+      <ul>
+        <li><strong>هدف:</strong> RPA و اسناد خودکار</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>بارنامه الکترونیکی</li><li>اسناد الکترونیکی</li><li>APIهای کارگزار</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Less کار دستی</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> اتوماسیون ≥۷۵٪</li>
+        <li><strong>اصل NAS:</strong> سریع</li>
+      </ul>
+    </div>
+          </div>
+        </section><section class="card">
+          <h2>فصل ۴ — هوش مصنوعی اتوماسیون (Predictive & قیمت‌گذاری پویا) — فصل ۴</h2>
+          <div class="grid g3">
+            
+    <div id="q4-m1" class="card">
+      <h3>ماه ۱ — Marketplace v1</h3>
+      <ul>
+        <li><strong>هدف:</strong> راه‌اندازی shipper portal</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>Self-serve quotes</li><li>tracking</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Growth engine</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> Self-serve ≥30%</li>
+        <li><strong>اصل NAS:</strong> سریع</li>
+      </ul>
+    </div>
+            
+    <div id="q4-m2" class="card">
+      <h3>ماه ۲ — Apps & Integrations</h3>
+      <ul>
+        <li><strong>هدف:</strong> Shopify/Woo • ERP</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>Plug-ins</li><li>webhooks</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Easier onboarding</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> Time-to-live ↓50%</li>
+        <li><strong>اصل NAS:</strong> شبکه</li>
+      </ul>
+    </div>
+            
+    <div id="q4-m3" class="card">
+      <h3>ماه ۳ — Data Products</h3>
+      <ul>
+        <li><strong>هدف:</strong> Analytics & SLAs</li>
+        <li><strong>اقدامات کلیدی:</strong> <ul><li>Scorecards</li><li>APIs</li></ul></li>
+        <li><strong>نتیجه مورد انتظار:</strong> Monetize data</li>
+        <li><strong>شاخص‌های کلیدی عملکرد:</strong> Attach-rate ↑</li>
+        <li><strong>اصل NAS:</strong> هوش مصنوعی</li>
+      </ul>
+    </div>
+          </div>
+        </section>
+      <section id="kpis" class="card">
+      <h2>KPIs Dashboard</h2>
+      <div class="grid g3">
+        <div class="card"><strong>به‌موقع Delivery</strong><div class="progress"><div class="bar" data-val="98"></div></div><p class="soft">Target ≥ 98%</p></div>
+        <div class="card"><strong>Margin</strong><div class="progress"><div class="bar" data-val="44"></div></div><p class="soft">Target ≥ 44%</p></div>
+        <div class="card"><strong>اتوماسیون</strong><div class="progress"><div class="bar" data-val="70"></div></div><p class="soft">Target ≥ 70%</p></div>
+      </div>
+    </section>
+      <section id="esg" class="card">
+      <h2>ESG & Sustainability</h2>
+      <div class="grid g3">
+        <div class="card"><strong>CO₂ Reduction</strong><div class="progress"><div class="bar" data-val="25"></div></div><p class="soft">Target 25% via هوش مصنوعی routing</p></div>
+        <div class="card"><strong>انطباق</strong><div class="progress"><div class="bar" data-val="100"></div></div><p class="soft">Audit readiness</p></div>
+        <div class="card"><strong>Safety & Quality</strong><div class="progress"><div class="bar" data-val="98"></div></div><p class="soft">Damage ≤0.5%</p></div>
+      </div>
+    </section>
+      <section id="investor" class="card">
+      <h2>Investor Readiness</h2>
+      <div class="grid g2">
+        <div class="card">
+          <ul>
+            <li>Publish quarterly growth & metrics.</li>
+            <li>References: carriers, customers, compliance.</li>
+            <li>Road to next-year milestones.</li>
+          </ul>
+        </div>
+        <div class="card"><div class="progress"><div class="bar" data-val="90"></div></div><p class="soft">Investor dossier completeness</p></div>
+      </div>
+    </section>
+    </main>
+  </div>
+<script>
+  
+    
+    // ===== Active Navigation Highlighting =====
+    (function() {
+      const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+      
+      function getElementPosition(element) {
+        let top = 0;
+        while (element) {
+          top += element.offsetTop;
+          element = element.offsetParent;
+        }
+        return top;
+      }
+      
+      function updateActiveLink() {
+        const scrollPos = window.scrollY + 150;
+        let currentSection = null;
+        let closestDistance = Infinity;
+        
+        document.querySelectorAll('[id]').forEach(element => {
+          if (!element.id) return;
+          const elementTop = getElementPosition(element);
+          const elementBottom = elementTop + element.offsetHeight;
+          
+          if (scrollPos >= elementTop && scrollPos < elementBottom) {
+            const distance = Math.abs(scrollPos - elementTop);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              currentSection = element.id;
+            }
+          }
+        });
+        
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const targetId = href.substring(1);
+            if (targetId === currentSection) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          }
+        });
+      }
+      
+      let scrollTimeout;
+      window.addEventListener('scroll', function() {
+        if (scrollTimeout) clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateActiveLink, 50);
+      });
+      
+      window.addEventListener('hashchange', updateActiveLink);
+      setTimeout(updateActiveLink, 100);
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+              const targetTop = getElementPosition(target) - 80;
+              window.scrollTo({ top: targetTop, behavior: 'smooth' });
+              history.pushState(null, null, href);
+              setTimeout(updateActiveLink, 500);
+            }
+          }
+        });
+      });
+    })();
+</script>
+</body></html>

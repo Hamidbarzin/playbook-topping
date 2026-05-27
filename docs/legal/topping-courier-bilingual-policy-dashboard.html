@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topping Courier | Bilingual Policy Dashboard</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#121a2f;
+      --card2:#17213a;
+      --gold:#d4af37;
+      --blue:#4ea1ff;
+      --green:#22c55e;
+      --orange:#f59e0b;
+      --red:#ef4444;
+      --text:#eef2ff;
+      --muted:#a8b3cf;
+      --line:rgba(255,255,255,.12);
+      --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Tahoma, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(78,161,255,.22), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(212,175,55,.16), transparent 32%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.8;
+    }
+    .wrap{max-width:1250px;margin:0 auto;padding:28px}
+    .hero{
+      border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(18,26,47,.96), rgba(9,14,29,.96));
+      border-radius:28px;
+      padding:34px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;
+      width:360px;height:360px;
+      border-radius:50%;
+      background:rgba(212,175,55,.08);
+      left:-80px;top:-120px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:7px 13px;
+      border:1px solid rgba(212,175,55,.45);
+      border-radius:999px;
+      color:#ffe28a;
+      background:rgba(212,175,55,.08);
+      font-size:13px;
+      margin-bottom:14px;
+    }
+    h1{font-size:34px;margin:0 0 8px;color:var(--white)}
+    h2{font-size:24px;margin:0 0 14px;color:#fff}
+    h3{font-size:18px;margin:0 0 8px;color:#fff}
+    p{margin:0 0 10px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{
+      background:linear-gradient(180deg, rgba(23,33,58,.95), rgba(18,26,47,.95));
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.22);
+    }
+    .kpi{
+      font-size:31px;
+      font-weight:800;
+      color:#fff;
+      margin:4px 0;
+    }
+    .label{color:var(--muted);font-size:13px}
+    .section{margin-top:24px}
+    .pill{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:12px;
+      margin:3px 4px;
+      border:1px solid var(--line);
+      color:#dbeafe;
+      background:rgba(78,161,255,.1);
+    }
+    .pill.gold{color:#ffe28a;background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.35)}
+    .pill.green{color:#bbf7d0;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35)}
+    .pill.red{color:#fecaca;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+    .pill.orange{color:#fed7aa;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      font-size:14px;
+    }
+    th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:#fff;text-align:right;background:rgba(255,255,255,.05)}
+    td{color:#dfe7ff}
+    ul{margin:8px 0 0;padding-right:20px}
+    li{margin-bottom:5px}
+    .en{direction:ltr;text-align:left;font-family:"Segoe UI", Arial, sans-serif}
+    .fa{direction:rtl;text-align:right}
+    .split{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .notice{
+      border-right:4px solid var(--gold);
+      background:rgba(212,175,55,.08);
+      padding:15px;
+      border-radius:16px;
+      color:#fff2bd;
+    }
+    .en.notice{border-right:0;border-left:4px solid var(--gold)}
+    .danger{border-right-color:var(--red);background:rgba(239,68,68,.08);color:#ffd6d6}
+    .success{border-right-color:var(--green);background:rgba(34,197,94,.08);color:#d7ffe4}
+    .footer{
+      margin:28px 0 8px;
+      color:var(--muted);
+      text-align:center;
+      font-size:13px;
+    }
+    @media print{
+      body{background:#fff;color:#111}
+      .card,.hero{box-shadow:none;background:#fff;color:#111;border:1px solid #ddd}
+      h1,h2,h3,.kpi,th,td{color:#111}
+      .muted,.label{color:#555}
+      .pill{border:1px solid #ccc;color:#111;background:#f7f7f7}
+      .notice{color:#111;background:#fff8e1}
+    }
+    @media(max-width:900px){
+      .grid-4,.grid-3,.grid-2,.split{grid-template-columns:1fr}
+      h1{font-size:26px}
+      .wrap{padding:16px}
+    }
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">Topping Courier Inc. | Policy Dashboard | FA / EN</div>
+      <h1>داشبورد دوزبانه سیاست‌ها و قوانین عملیاتی تاپینگ کوریر</h1>
+      <p class="muted">Bilingual Founder Review Dashboard for Internal Operations Manual + Public Customer Policies</p>
+      <div class="grid grid-4 section">
+        <div class="card"><div class="label">Document Package</div><div class="kpi">2</div><p class="muted">Internal + Public</p></div>
+        <div class="card"><div class="label">Version</div><div class="kpi">1.0</div><p class="muted">Founder Review Draft</p></div>
+        <div class="card"><div class="label">Prepared Date</div><div class="kpi">May 7</div><p class="muted">2026</p></div>
+        <div class="card"><div class="label">Jurisdiction</div><div class="kpi">Ontario</div><p class="muted">GTA Operations</p></div>
+      </div>
+      <div class="notice section">
+        <strong>توجه مهم:</strong> این داشبورد نسخه مدیریتی و خلاصه‌سازی‌شده است. قبل از استفاده رسمی روی سایت، قرارداد مشتری، راننده یا سیستم عملیاتی، باید توسط مدیریت و وکیل Ontario بررسی شود.
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>۱) فایل داخلی شرکت یعنی چه؟</h2>
+        <p>این فایل برای داخل شرکت است و به مشتری نشان داده نمی‌شود. هدف آن این است که تیم بداند در قیمت‌گذاری، دیسپچ، پرداخت راننده، ریفاند، شکایت، خسارت، B2B، API، امنیت و دسترسی‌ها دقیقاً چه قانونی باید رعایت شود.</p>
+        <span class="pill gold">محرمانه</span>
+        <span class="pill">SOP داخلی</span>
+        <span class="pill">کنترل سود</span>
+        <span class="pill">مدیریت ریسک</span>
+      </div>
+      <div class="card en">
+        <h2>1) What is the Internal Manual?</h2>
+        <p>This file is for internal company use only. It defines how management, dispatch, drivers, finance, support, IT, and admins should handle pricing, assignments, payouts, refunds, claims, B2B accounts, API access, security, and operational exceptions.</p>
+        <span class="pill gold">Confidential</span>
+        <span class="pill">Internal SOP</span>
+        <span class="pill">Margin Control</span>
+        <span class="pill">Risk Management</span>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>۲) فایل عمومی مشتری یعنی چه؟</h2>
+        <p>این فایل برای سایت، صفحه checkout، قرارداد مشتری و شرایط استفاده است. به مشتری می‌گوید چه چیزی قبول است، چه چیزی ممنوع است، قیمت‌ها چطور تغییر می‌کنند، مسئولیت بسته با کیست، ریفاند چطور محاسبه می‌شود و در صورت failed delivery چه اتفاقی می‌افتد.</p>
+        <span class="pill green">قابل انتشار بعد از تأیید</span>
+        <span class="pill">Terms</span>
+        <span class="pill">Refund</span>
+        <span class="pill">Privacy</span>
+      </div>
+      <div class="card en">
+        <h2>2) What is the Public Policy Package?</h2>
+        <p>This file is customer-facing after approval. It explains the terms of service, pricing and surcharges, cancellations, refunds, failed deliveries, returns, prohibited items, packaging, liability, privacy, B2B billing, API use, and website acceptance requirements.</p>
+        <span class="pill green">Public After Approval</span>
+        <span class="pill">Terms</span>
+        <span class="pill">Refund</span>
+        <span class="pill">Privacy</span>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>خلاصه مدیریتی | Executive Summary</h2>
+      <div class="split">
+        <div class="fa">
+          <h3>هدف اصلی</h3>
+          <p>هدف این دو فایل این است که Topping Courier از حالت کار دستی و سلیقه‌ای خارج شود و به یک سیستم قابل کنترل تبدیل شود؛ یعنی هر سفارش، راننده، قیمت، تخفیف، ریفاند، شکایت و مشتری B2B قانون مشخص داشته باشد.</p>
+        </div>
+        <div class="en">
+          <h3>Main Purpose</h3>
+          <p>The purpose of these two files is to turn Topping Courier from an informal operation into a controlled business system where every order, driver, price, discount, refund, claim, and B2B account follows a clear rule.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>قوانین طلایی داخلی | Internal Golden Rules</h2>
+      <div class="grid grid-3">
+        <div class="notice danger fa"><strong>۱. سود زیر ۳۰٪</strong><br>هیچ سفارشی نباید به‌صورت خودکار با margin کمتر از ۳۰٪ قبول شود.</div>
+        <div class="notice fa"><strong>۲. تخفیف بدون دلیل ممنوع</strong><br>هر override یا discount باید دلیل، تأییدکننده و margin قبل/بعد داشته باشد.</div>
+        <div class="notice fa"><strong>۳. پرداخت راننده باید log شود</strong><br>هر تغییر پرداخت بالای ۱۰ دلار نیاز به تأیید مدیر دارد.</div>
+        <div class="notice danger en"><strong>1. Below 30% Margin</strong><br>No order should be auto-approved below 30% estimated gross margin.</div>
+        <div class="notice en"><strong>2. No Random Discounts</strong><br>Every override must store the reason, approver, and margin before/after.</div>
+        <div class="notice en"><strong>3. Driver Payout Logging</strong><br>Any payout adjustment over $10 requires management approval.</div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>داشبورد قوانین کلیدی | Key Policy Dashboard</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>بخش / Area</th>
+            <th>فارسی - توضیح ساده</th>
+            <th class="en">English - Simple Explanation</th>
+            <th>وضعیت / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Driver Policy</td>
+            <td>راننده باید مدارک، بیمه، قرارداد، آموزش POD و تعهد محرمانگی داشته باشد.</td>
+            <td class="en">Drivers need ID, licence, insurance, agreement, POD training, and confidentiality acknowledgement.</td>
+            <td><span class="pill orange">Legal Review</span></td>
+          </tr>
+          <tr>
+            <td>Driver Payout</td>
+            <td>پرداخت راننده با فرمول مشخص محاسبه می‌شود: حداقل پرداخت + کیلومتر + زمان + bonus + هزینه‌های تأییدشده.</td>
+            <td class="en">Driver payout follows a formula: minimum payout + distance + active time + bonuses + approved costs.</td>
+            <td><span class="pill green">Operational</span></td>
+          </tr>
+          <tr>
+            <td>Margin Protection</td>
+            <td>مالیات revenue نیست. سود باید قبل از tax و بعد از هزینه‌های متغیر محاسبه شود.</td>
+            <td class="en">Tax is not revenue. Margin must be calculated pre-tax after variable costs.</td>
+            <td><span class="pill red">Critical</span></td>
+          </tr>
+          <tr>
+            <td>Dispatch SOP</td>
+            <td>هر سفارش باید مرحله‌به‌مرحله از دریافت، بررسی، assign، pickup، delivery و proof of delivery عبور کند.</td>
+            <td class="en">Each order must follow a clear flow from intake, review, assignment, pickup, delivery, and proof of delivery.</td>
+            <td><span class="pill green">Ready</span></td>
+          </tr>
+          <tr>
+            <td>Manual Quote</td>
+            <td>سفارش‌های سنگین، خارج از محدوده، high-value، fragile، cargo van urgent و موارد خاص باید دستی قیمت‌گذاری شوند.</td>
+            <td class="en">Heavy, oversized, high-value, fragile, outside-area, cargo van urgent, and special orders require manual quote.</td>
+            <td><span class="pill orange">Approval Needed</span></td>
+          </tr>
+          <tr>
+            <td>Refund Policy</td>
+            <td>ریفاند بستگی به مرحله سفارش دارد: قبل از assign، بعد از assign، رسیدن راننده، یا بعد از pickup.</td>
+            <td class="en">Refund depends on order stage: before assignment, after assignment, driver arrival, or after pickup.</td>
+            <td><span class="pill green">Clear</span></td>
+          </tr>
+          <tr>
+            <td>Claims</td>
+            <td>برای خسارت باید order ID، عکس، proof of value، بسته‌بندی و گزارش راننده بررسی شود.</td>
+            <td class="en">Claims require order ID, photos, proof of value, packaging evidence, and driver records.</td>
+            <td><span class="pill orange">Evidence Required</span></td>
+          </tr>
+          <tr>
+            <td>B2B Billing</td>
+            <td>هر بیزینس به‌خاطر اسمش قیمت B2B نمی‌گیرد؛ باید volume، مسیر ثابت یا efficiency داشته باشد.</td>
+            <td class="en">A business name alone does not qualify for B2B pricing; volume, predictability, or route efficiency is required.</td>
+            <td><span class="pill red">Important</span></td>
+          </tr>
+          <tr>
+            <td>API Security</td>
+            <td>API فقط برای مشتری تأییدشده، با billing، terms، sandbox و security review فعال می‌شود.</td>
+            <td class="en">API access is only for approved customers with billing, API terms, sandbox testing, and security review.</td>
+            <td><span class="pill orange">Controlled</span></td>
+          </tr>
+          <tr>
+            <td>Data Access</td>
+            <td>هر کارمند فقط باید به اطلاعات موردنیاز کار خودش دسترسی داشته باشد. login مشترک ممنوع است.</td>
+            <td class="en">Staff should only access data required for their role. Shared admin logins are prohibited.</td>
+            <td><span class="pill red">Security</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>قیمت‌ها و surcharge مشتری</h2>
+        <ul>
+          <li>کاندو / آپارتمان / concierge: ۶ دلار</li>
+          <li>Office tower: ۸ دلار</li>
+          <li>Mall pickup/delivery: ۱۲ دلار</li>
+          <li>Downtown congestion: ۱۰ دلار</li>
+          <li>انتظار بعد از زمان رایگان: از ۱ تا ۱.۷۵ دلار در دقیقه بسته به نوع سرویس</li>
+          <li>۳۰ کیلو به بالا یا oversized: manual quote</li>
+        </ul>
+      </div>
+      <div class="card en">
+        <h2>Customer Pricing & Surcharges</h2>
+        <ul>
+          <li>Condo / apartment / concierge: $6</li>
+          <li>Office tower: $8</li>
+          <li>Mall pickup/delivery: $12</li>
+          <li>Downtown congestion: $10</li>
+          <li>Waiting after included time: $1 to $1.75/min depending on service</li>
+          <li>30+ kg or oversized items: manual quote</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>Cancellation / Refund ساده‌شده</h2>
+        <table>
+          <tr><th>مرحله</th><th>هزینه مشتری</th></tr>
+          <tr><td>قبل از assign راننده</td><td>$0</td></tr>
+          <tr><td>بعد از assign راننده</td><td>۳۰٪ قیمت، حداقل $10</td></tr>
+          <tr><td>راننده رسیده pickup</td><td>۵۰٪ قیمت، حداقل $15</td></tr>
+          <tr><td>بعد از pickup</td><td>۱۰۰٪ قیمت</td></tr>
+          <tr><td>Cargo van بعد از assign</td><td>۴۰٪، حداقل $25</td></tr>
+        </table>
+      </div>
+      <div class="card en">
+        <h2>Cancellation / Refund Simplified</h2>
+        <table>
+          <tr><th>Stage</th><th>Customer Fee</th></tr>
+          <tr><td>Before driver assigned</td><td>$0</td></tr>
+          <tr><td>After driver assigned</td><td>30% of price, minimum $10</td></tr>
+          <tr><td>Driver arrived at pickup</td><td>50% of price, minimum $15</td></tr>
+          <tr><td>After pickup</td><td>100% of price</td></tr>
+          <tr><td>Cargo van after assignment</td><td>40%, minimum $25</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>Failed Delivery / Return</h2>
+        <p>اگر گیرنده نبود، آدرس اشتباه بود، دسترسی ساختمان نبود، مشتری جواب نداد، یا تحویل unsafe بود، سفارش failed می‌شود. ممکن است هزینه reattempt یا return اضافه شود.</p>
+        <ul>
+          <li>گیرنده در دسترس نیست: ۵۰٪ قیمت اصلی، حداقل $12</li>
+          <li>عدم دسترسی ساختمان: ۵۰٪ قیمت اصلی، حداقل $12</li>
+          <li>return به فرستنده: ۷۵٪ تا ۱۰۰٪ قیمت اصلی</li>
+          <li>reattempt همان روز نزدیک: ۵۰٪ تا ۷۵٪ قیمت اصلی</li>
+        </ul>
+      </div>
+      <div class="card en">
+        <h2>Failed Delivery / Return</h2>
+        <p>If the recipient is unavailable, address is wrong, building access is unavailable, customer cannot be reached, or delivery is unsafe, the delivery may be marked failed. Reattempt or return fees may apply.</p>
+        <ul>
+          <li>Recipient unavailable: 50% of original delivery, minimum $12</li>
+          <li>No building access: 50% of original delivery, minimum $12</li>
+          <li>Return to sender: 75% to 100% of original delivery</li>
+          <li>Same-day nearby reattempt: 50% to 75% of original delivery</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Prohibited / Restricted Items | اقلام ممنوع و محدود</h2>
+      <div class="split">
+        <div class="fa">
+          <h3>ممنوع</h3>
+          <p>کالاهای غیرقانونی، خطرناک، اسلحه، مواد کنترل‌شده، cannabis/tobacco/vape، الکل بدون برنامه تأییدشده، حیوان زنده، نمونه پزشکی بدون compliance، پول نقد، gift card، مایعات نشتی، شیشه یا fragile بدون بسته‌بندی.</p>
+          <h3>محدود</h3>
+          <p>غذا، fragile، دمایی، medical/dental، electronics گران، luxury، liquids/glass، oversized، heavy، signature/ID check.</p>
+        </div>
+        <div class="en">
+          <h3>Prohibited</h3>
+          <p>Illegal goods, dangerous goods, firearms, controlled substances, cannabis/tobacco/vape, alcohol without approved program, live animals, medical samples without compliance, cash/gift cards, leaking liquids, unpacked glass or fragile goods.</p>
+          <h3>Restricted</h3>
+          <p>Food, fragile items, temperature-sensitive goods, medical/dental supplies, high-value electronics, luxury goods, liquids/glass, oversized/heavy items, signature or ID-check deliveries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section grid grid-2">
+      <div class="card fa">
+        <h2>مسئولیت و Claim</h2>
+        <p>در حالت عادی، سقف مسئولیت برای shipment استاندارد تا $100 CAD است، مگر اینکه جداگانه و کتبی تأیید شده باشد.</p>
+        <ul>
+          <li>$0-$100: basic liability</li>
+          <li>$100-$500: declared value لازم است</li>
+          <li>$500-$2,000: manual approval و surcharge</li>
+          <li>$2,000+: custom quote فقط</li>
+          <li>Prohibited items: بدون مسئولیت</li>
+        </ul>
+      </div>
+      <div class="card en">
+        <h2>Liability & Claims</h2>
+        <p>For standard eligible shipments, liability is generally limited to $100 CAD unless separately approved in writing.</p>
+        <ul>
+          <li>$0-$100: basic liability</li>
+          <li>$100-$500: declared value required</li>
+          <li>$500-$2,000: manual approval and surcharge</li>
+          <li>$2,000+: custom quote only</li>
+          <li>Prohibited items: no liability</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Website Checkout Requirements | الزامات سایت و فرم سفارش</h2>
+      <div class="split">
+        <div class="fa">
+          <p>در checkout باید checkbox اجباری باشد که مشتری تأیید کند اطلاعات shipment درست است، بسته آماده و درست بسته‌بندی شده، و terms/policies را قبول دارد.</p>
+          <div class="notice success">Marketing consent باید جدا باشد و نباید از قبل تیک خورده باشد.</div>
+        </div>
+        <div class="en">
+          <p>The checkout must include a required checkbox confirming that shipment information is accurate, the item is properly packed and ready, and the customer agrees to the terms and policies.</p>
+          <div class="notice success en">Marketing consent must be separate and must not be pre-checked.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Backend Logging Checklist | چک‌لیست ثبت در سیستم</h2>
+      <div class="grid grid-3">
+        <div><h3>Order / Pricing</h3><ul><li>order_id</li><li>original_price</li><li>new_price</li><li>margin_before</li><li>margin_after</li><li>approver</li></ul></div>
+        <div><h3>Refund / Claim</h3><ul><li>customer_id</li><li>refund_amount</li><li>reason_code</li><li>fault_category</li><li>evidence_files</li><li>timestamp</li></ul></div>
+        <div><h3>Terms Acceptance</h3><ul><li>terms_version_accepted</li><li>pricing_policy_version</li><li>privacy_policy_version</li><li>accepted_at</li><li>accepted_ip</li><li>accepted_user_id</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Founder Action Plan | برنامه اجرایی Founder</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>مرحله</th>
+            <th>کار فارسی</th>
+            <th class="en">English Action</th>
+            <th>اولویت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>تأیید نهایی قیمت‌ها، surcharge، cancellation و failed delivery fees</td>
+            <td class="en">Approve final pricing, surcharges, cancellation, and failed delivery fees.</td>
+            <td><span class="pill red">High</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>ارسال هر دو فایل برای بررسی وکیل Ontario</td>
+            <td class="en">Send both documents to an Ontario lawyer for review.</td>
+            <td><span class="pill red">High</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>اضافه‌کردن checkbox اجباری terms در order form</td>
+            <td class="en">Add required terms acceptance checkbox to the order form.</td>
+            <td><span class="pill red">High</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>ساخت reason code برای refund، failed delivery، return و claim در dashboard</td>
+            <td class="en">Create reason codes for refunds, failed deliveries, returns, and claims in the dashboard.</td>
+            <td><span class="pill orange">Medium</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>تعریف سطح دسترسی برای admin، dispatcher، finance، driver، B2B customer</td>
+            <td class="en">Define role-based access for admin, dispatcher, finance, driver, and B2B customers.</td>
+            <td><span class="pill orange">Medium</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>آموزش تیم و راننده‌ها بر اساس SOP جدید</td>
+            <td class="en">Train staff and drivers based on the new SOPs.</td>
+            <td><span class="pill green">Next</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section card">
+      <h2>نتیجه نهایی | Final Interpretation</h2>
+      <div class="split">
+        <div class="fa">
+          <p>این دو فایل ستون فقرات حقوقی، عملیاتی و مدیریتی Topping Courier هستند. اگر درست اجرا شوند، شرکت می‌تواند سفارش‌ها را با سود کنترل‌شده بگیرد، راننده‌ها را درست مدیریت کند، از ریفاند و claim بی‌حساب جلوگیری کند، مشتری B2B را حرفه‌ای مدیریت کند و سیستم را برای API، dashboard و رشد آینده آماده کند.</p>
+        </div>
+        <div class="en">
+          <p>These two documents are the legal, operational, and management backbone of Topping Courier. If implemented properly, the company can accept orders with controlled margins, manage drivers professionally, reduce uncontrolled refunds and claims, manage B2B accounts properly, and prepare the system for API, dashboard, and future growth.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Topping Courier Inc. | Bilingual Policy Dashboard | Draft for Founder Review | Generated for internal planning and presentation
+    </div>
+  </div>
+</body>
+</html>

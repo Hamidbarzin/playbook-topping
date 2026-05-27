@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aram Marketing System Guide | راهنمای سیستم مارکتینگ آرم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1020;--panel:#121933;--panel-2:#0f1530;--card:#151d3d;--soft:#1c2752;--line:rgba(255,255,255,.08);--text:#ecf2ff;--muted:#aeb8d6;--blue:#5ea0ff;--cyan:#60e8ff;--green:#31d17c;--yellow:#ffd166;--red:#ff7d7d;--shadow:0 20px 60px rgba(0,0,0,.35);--radius:22px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at top right, rgba(96,232,255,.12), transparent 28%),radial-gradient(circle at top left, rgba(94,160,255,.14), transparent 32%),linear-gradient(180deg, #0a1020 0%, #0a0f1d 100%);color:var(--text);font-family:"Vazirmatn","Inter",system-ui,sans-serif;line-height:1.8}
+    .container{width:min(1100px, calc(100% - 32px)); margin:0 auto}.hero{padding:56px 0 28px}.hero-card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--line);border-radius:32px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero-card:before{content:"";position:absolute; inset:0;background:radial-gradient(circle at 85% 10%, rgba(96,232,255,.16), transparent 22%),radial-gradient(circle at 15% 0%, rgba(94,160,255,.18), transparent 25%);pointer-events:none}.hero-inner{position:relative;padding:38px 30px 28px}.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(96,232,255,.1);border:1px solid rgba(96,232,255,.22);color:var(--cyan);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px rgba(96,232,255,.8)}
+    h1{margin:18px 0 12px;font-size:clamp(30px, 5vw, 54px);line-height:1.15;font-weight:800;letter-spacing:-.03em}.lead{max-width:900px;color:var(--muted);font-size:clamp(15px, 2vw, 18px);margin:0 0 24px}.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:16px 18px}.stat .num{font-size:30px;font-weight:800;line-height:1;margin-bottom:8px}.stat .lbl{color:var(--muted);font-size:13px}
+    .main-grid{display:grid;grid-template-columns:280px 1fr;gap:22px;padding:18px 0 50px}.sidebar{position:sticky;top:18px;align-self:start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.sidebar h3{margin:0 0 10px;font-size:16px}.nav a{display:block;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:14px;transition:.2s ease;font-size:14px}.nav a:hover{color:var(--text);background:rgba(255,255,255,.05)}.content{display:flex;flex-direction:column;gap:18px}
+    .section{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}.section-head{display:flex;align-items:center;gap:14px;padding:22px 24px 12px}.badge{min-width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg, rgba(94,160,255,.25), rgba(96,232,255,.16));border:1px solid rgba(94,160,255,.2);color:#fff}.section-head h2{margin:0;font-size:23px}.section-sub{color:var(--muted);padding:0 24px 18px;font-size:14px}.section-body{padding:0 24px 24px}.callout{background:linear-gradient(180deg, rgba(94,160,255,.08), rgba(96,232,255,.06));border:1px solid rgba(94,160,255,.18);border-radius:18px;padding:14px 16px;margin-bottom:16px;color:#dbe9ff}
+    .dual{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}.panel h3{margin:0 0 10px;font-size:17px}.panel p,.panel li{color:var(--muted);font-size:14px}ul.clean{margin:0;padding:0 18px 0 0}[dir="ltr"] ul.clean{padding:0 0 0 18px}.routine{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.routine-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}.routine-card .time{display:inline-block;color:var(--cyan);background:rgba(96,232,255,.08);border:1px solid rgba(96,232,255,.14);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-bottom:10px}.routine-card h4{margin:0 0 8px;font-size:16px}.routine-card p{margin:0;color:var(--muted);font-size:14px}
+    .table-wrap{overflow:auto;border-radius:18px;border:1px solid var(--line);background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:680px}th, td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-size:14px}[dir="ltr"] th,[dir="ltr"] td{text-align:left}th{background:rgba(255,255,255,.04);color:#dfe8ff;font-weight:700}td{color:var(--muted)}tr:last-child td{border-bottom:none}.quote{background:linear-gradient(180deg, rgba(49,209,124,.08), rgba(49,209,124,.04));border:1px solid rgba(49,209,124,.18);border-radius:18px;padding:18px;text-align:center;font-size:20px;font-weight:800;color:#e8fff2}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.kpi .label{font-size:13px;color:var(--muted);margin-bottom:8px}.kpi .value{font-size:28px;font-weight:800}.footer{padding:24px 0 46px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width: 980px){.hero-grid,.kpis,.routine{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.sidebar{position:relative;top:0}}
+    @media (max-width: 640px){.hero-inner,.section-head,.section-sub,.section-body{padding-left:16px;padding-right:16px}.dual,.hero-grid,.kpis,.routine{grid-template-columns:1fr}h1{font-size:32px}}
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <style>
+    .lang-switch{display:flex;gap:10px;justify-content:center;margin:0 auto 18px;width:min(1100px, calc(100% - 32px));}
+    .tab-btn{appearance:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);padding:10px 16px;border-radius:999px;font:600 14px/1.2 Inter, Vazirmatn, sans-serif;cursor:pointer;transition:.2s ease;box-shadow:var(--shadow)}
+    .tab-btn.active{background:linear-gradient(135deg, rgba(94,160,255,.25), rgba(96,232,255,.18));border-color:rgba(94,160,255,.28);color:#fff}
+    .lang-page{display:none}
+    .lang-page.active{display:block}
+  </style>
+
+  <div class="lang-switch">
+    <button class="tab-btn active" id="tab-fa" onclick="showLang('fa')">فارسی</button>
+    <button class="tab-btn" id="tab-en" onclick="showLang('en')">English</button>
+  </div>
+
+  <div id="page-fa" class="lang-page active" lang="fa" dir="rtl">
+    <div class="container hero">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="dot"></span> Topping Courier — Aram Daily Sales & Marketing Instructions</div>
+          <h1>دستورالعمل روزانه آرم</h1>
+          <p class="lead">این راهنما برای اجرای روزانه کار آرم طراحی شده است. هدف این سیستم این است که ریتم، نظم، استراتژی و ثبت دقیق فعالیت‌ها حفظ شود.</p>
+          <div class="hero-grid">
+            <div class="stat"><div class="num">3</div><div class="lbl">شیت اصلی</div></div>
+            <div class="stat"><div class="num">1</div><div class="lbl">گزارش روزانه</div></div>
+            <div class="stat"><div class="num">15–20</div><div class="lbl">پیام روزانه</div></div>
+            <div class="stat"><div class="num">9 PM</div><div class="lbl">گزارش شبانه</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container main-grid">
+      <aside class="sidebar">
+        <h3>فهرست</h3>
+        <div class="nav">
+          <a href="#goal-fa">هدف سیستم</a>
+          <a href="#strategy-fa">استراتژی</a>
+          <a href="#routine-fa">روتین روزانه</a>
+          <a href="#dailylog-fa">Daily Log</a>
+          <a href="#content-fa">Content Plan</a>
+          <a href="#outreach-fa">Outreach Tracker</a>
+          <a href="#inactive-fa">اگر فعالیت نداشتی</a>
+          <a href="#rules-fa">قوانین اصلی</a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="section" id="goal-fa">
+          <div class="section-head"><div class="badge">1</div><h2>هدف سیستم</h2></div>
+          <div class="section-sub">این سیستم برای ثبت فعالیت روزانه، حفظ نظم کاری، و تبدیل فعالیت به نتیجه طراحی شده است.</div>
+          <div class="section-body">
+            <div class="callout">تمام فعالیت‌ها باید داخل Google Sheet ثبت شوند. اگر چیزی ثبت نشده باشد، انجام نشده محسوب می‌شود.</div>
+            <div class="panel"><ul class="clean"><li>هدف: ایجاد ریتم روزانه در فروش و مارکتینگ</li><li>تمرکز: پیام، پاسخ، پیگیری، لید، مشتری</li><li>ثبت روزانه برای ارزیابی عملکرد ضروری است</li></ul></div>
+          </div>
+        </section>
+
+        <section class="section" id="strategy-fa">
+          <div class="section-head"><div class="badge">2</div><h2>استراتژی اصلی</h2></div>
+          <div class="section-sub">مسیر کار باید ساده، تکرارشونده و قابل اندازه‌گیری باشد.</div>
+          <div class="section-body">
+            <div class="quote">Outreach → Reply → Follow-up → Lead → Customer</div>
+            <div class="panel" style="margin-top:16px"><p>کار روزانه باید بر پایه ارسال پیام هدفمند، بررسی پاسخ‌ها، پیگیری به‌موقع، و تبدیل گفتگو به لید و مشتری باشد.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="routine-fa">
+          <div class="section-head"><div class="badge">3</div><h2>روتین روزانه</h2></div>
+          <div class="section-sub">هر روز این 4 مرحله باید انجام شود.</div>
+          <div class="section-body">
+            <div class="routine">
+              <div class="routine-card"><div class="time">صبح</div><h4>محتوا آماده کن</h4><p>1 پست آماده کن و داخل Content Plan ثبت کن.</p></div>
+              <div class="routine-card"><div class="time">ظهر</div><h4>پیام بده</h4><p>15 تا 20 پیام هدفمند به بیزنس‌ها ارسال کن.</p></div>
+              <div class="routine-card"><div class="time">عصر</div><h4>پاسخ‌ها را چک کن</h4><p>جواب‌ها را بررسی کن و وضعیت لیدها را آپدیت کن.</p></div>
+              <div class="routine-card"><div class="time">شب</div><h4>Daily Log را کامل کن</h4><p>آمار روز را ثبت کن، حتی اگر فعالیتی نداشتی.</p></div>
+            </div>
+            <div class="kpis" style="margin-top:18px">
+              <div class="kpi"><div class="label">پیام روزانه</div><div class="value">15–20</div></div>
+              <div class="kpi"><div class="label">پاسخ روزانه</div><div class="value">2–5</div></div>
+              <div class="kpi"><div class="label">لید روزانه</div><div class="value">1+</div></div>
+              <div class="kpi"><div class="label">Daily Log</div><div class="value">100%</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="dailylog-fa">
+          <div class="section-head"><div class="badge">4</div><h2>Daily Log — توضیح ستون‌ها</h2></div>
+          <div class="section-sub">هر روز باید یک ردیف کامل شود.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>ستون</th><th>توضیح</th></tr></thead><tbody>
+            <tr><td>Date</td><td>تاریخ امروز را وارد کن</td></tr>
+            <tr><td>Posts Planned</td><td>چند پست برای امروز برنامه داشتی</td></tr>
+            <tr><td>Posts Done</td><td>چند پست واقعاً منتشر شد</td></tr>
+            <tr><td>Messages Sent</td><td>چند پیام فرستادی</td></tr>
+            <tr><td>Replies</td><td>چند نفر جواب دادند</td></tr>
+            <tr><td>Leads</td><td>چند نفر علاقه واقعی داشتند</td></tr>
+            <tr><td>Completion %</td><td>خودکار محاسبه می‌شود</td></tr>
+            <tr><td>Notes</td><td>توضیح کوتاه درباره روز</td></tr>
+          </tbody></table></div></div>
+        </section>
+
+        <section class="section" id="content-fa">
+          <div class="section-head"><div class="badge">5</div><h2>Content Plan — توضیح ستون‌ها</h2></div>
+          <div class="section-sub">قبل از هر پست باید این بخش تکمیل شود.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>ستون</th><th>توضیح</th></tr></thead><tbody>
+            <tr><td>Date</td><td>تاریخ پست</td></tr>
+            <tr><td>Platform</td><td>پلتفرم مثل LinkedIn</td></tr>
+            <tr><td>Content Type</td><td>نوع محتوا مثل Authority یا Story</td></tr>
+            <tr><td>Topic</td><td>موضوع پست</td></tr>
+            <tr><td>Caption Draft</td><td>متن پست</td></tr>
+            <tr><td>Status</td><td>وضعیت: Planned / In Progress / Done</td></tr>
+            <tr><td>Posted</td><td>بعد از انتشار باید Yes شود</td></tr>
+          </tbody></table></div></div>
+        </section>
+
+        <section class="section" id="outreach-fa">
+          <div class="section-head"><div class="badge">6</div><h2>Outreach Tracker — توضیح ستون‌ها</h2></div>
+          <div class="section-sub">هر شخص یا شرکت که به او پیام داده شد باید اینجا ثبت شود.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>ستون</th><th>توضیح</th></tr></thead><tbody>
+            <tr><td>Name</td><td>نام شخص</td></tr>
+            <tr><td>Company</td><td>نام شرکت</td></tr>
+            <tr><td>Messages Sent</td><td>تعداد پیام‌های ارسال‌شده</td></tr>
+            <tr><td>Replied</td><td>آیا جواب داده؟ Yes / No</td></tr>
+            <tr><td>Follow-up Date</td><td>تاریخ پیگیری بعدی</td></tr>
+            <tr><td>Status</td><td>وضعیت لید</td></tr>
+            <tr><td>Notes</td><td>توضیح کوتاه</td></tr>
+          </tbody></table></div>
+          <div class="panel" style="margin-top:16px"><ul class="clean"><li>New Lead: تازه پیدا شده</li><li>Contacted: پیام داده شده</li><li>Follow Up: نیاز به پیگیری</li><li>Hot Lead: لید جدی</li><li>Converted: تبدیل به مشتری</li><li>Not Interested: علاقه ندارد</li></ul></div></div>
+        </section>
+
+        <section class="section" id="inactive-fa">
+          <div class="section-head"><div class="badge">7</div><h2>اگر فعالیت نداشتی</h2></div>
+          <div class="section-sub">حتی اگر هیچ کاری انجام نشد، Daily Log باید پر شود.</div>
+          <div class="section-body"><div class="callout">اگر امروز فعالیتی انجام نشده است، باز هم باید گزارش ثبت شود.</div><div class="panel"><p>Posts Planned: 0<br>Posts Done: 0<br>Messages Sent: 0<br>Replies: 0<br>Leads: 0<br>Notes: No activity</p></div></div>
+        </section>
+
+        <section class="section" id="rules-fa">
+          <div class="section-head"><div class="badge">8</div><h2>قوانین اصلی</h2></div>
+          <div class="section-sub">این بخش باید هر روز رعایت شود.</div>
+          <div class="section-body"><div class="panel"><ul class="clean"><li>هر روز شیت باید آپدیت شود</li><li>تمام پیام‌ها و لیدها باید ثبت شوند</li><li>هر روز حتی بدون فعالیت هم باید گزارش ثبت شود</li><li>اگر چیزی داخل شیت نیست، انجام نشده محسوب می‌شود</li></ul></div><div class="quote" style="margin-top:16px">If it’s not in the sheet, it’s not done.</div></div>
+        </section>
+      </main>
+    </div>
+    <div class="container footer">Aram Marketing System — Daily execution guide for Topping Courier</div>
+  </div>
+
+  <div id="page-en" class="lang-page" lang="en" dir="ltr">
+    <div class="container hero">
+      <div class="hero-card">
+        <div class="hero-inner">
+          <div class="eyebrow"><span class="dot"></span> Topping Courier — Aram Daily Sales & Marketing Instructions</div>
+          <h1>Aram Daily Sales & Marketing Routine</h1>
+          <p class="lead">This guide is designed for Aram’s daily execution. The goal of this system is to maintain rhythm, discipline, strategy, and accurate daily tracking.</p>
+          <div class="hero-grid">
+            <div class="stat"><div class="num">3</div><div class="lbl">Main Sheets</div></div>
+            <div class="stat"><div class="num">1</div><div class="lbl">Daily Record</div></div>
+            <div class="stat"><div class="num">15–20</div><div class="lbl">Daily Messages</div></div>
+            <div class="stat"><div class="num">9 PM</div><div class="lbl">Night Report</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container main-grid">
+      <aside class="sidebar">
+        <h3>Sections</h3>
+        <div class="nav">
+          <a href="#goal-en">System Goal</a>
+          <a href="#strategy-en">Strategy</a>
+          <a href="#routine-en">Daily Routine</a>
+          <a href="#dailylog-en">Daily Log</a>
+          <a href="#content-en">Content Plan</a>
+          <a href="#outreach-en">Outreach Tracker</a>
+          <a href="#inactive-en">If No Activity</a>
+          <a href="#rules-en">Main Rules</a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="section" id="goal-en">
+          <div class="section-head"><div class="badge">1</div><h2>System Goal</h2></div>
+          <div class="section-sub">This system is designed to record daily activity, maintain work discipline, and turn activity into results.</div>
+          <div class="section-body"><div class="callout">All activities must be recorded in the Google Sheet. If it is not recorded, it is considered not done.</div><div class="panel"><ul class="clean"><li>Goal: create a daily rhythm in sales and marketing</li><li>Focus: message, reply, follow-up, lead, customer</li><li>Daily tracking is required for performance review</li></ul></div></div>
+        </section>
+
+        <section class="section" id="strategy-en">
+          <div class="section-head"><div class="badge">2</div><h2>Core Strategy</h2></div>
+          <div class="section-sub">The workflow must stay simple, repeatable, and measurable.</div>
+          <div class="section-body"><div class="quote">Outreach → Reply → Follow-up → Lead → Customer</div><div class="panel" style="margin-top:16px"><p>Daily work should focus on targeted outreach, checking replies, timely follow-ups, and turning conversations into leads and customers.</p></div></div>
+        </section>
+
+        <section class="section" id="routine-en">
+          <div class="section-head"><div class="badge">3</div><h2>Daily Routine</h2></div>
+          <div class="section-sub">These 4 steps must be done every day.</div>
+          <div class="section-body">
+            <div class="routine">
+              <div class="routine-card"><div class="time">Morning</div><h4>Prepare Content</h4><p>Prepare 1 post and record it in Content Plan.</p></div>
+              <div class="routine-card"><div class="time">Midday</div><h4>Send Outreach</h4><p>Send 15 to 20 targeted messages to businesses.</p></div>
+              <div class="routine-card"><div class="time">Afternoon</div><h4>Check Replies</h4><p>Review replies and update lead status.</p></div>
+              <div class="routine-card"><div class="time">Night</div><h4>Complete Daily Log</h4><p>Record the day’s numbers, even if you had no activity.</p></div>
+            </div>
+            <div class="kpis" style="margin-top:18px">
+              <div class="kpi"><div class="label">Daily Messages</div><div class="value">15–20</div></div>
+              <div class="kpi"><div class="label">Daily Replies</div><div class="value">2–5</div></div>
+              <div class="kpi"><div class="label">Daily Leads</div><div class="value">1+</div></div>
+              <div class="kpi"><div class="label">Daily Log</div><div class="value">100%</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="dailylog-en">
+          <div class="section-head"><div class="badge">4</div><h2>Daily Log — Column Guide</h2></div>
+          <div class="section-sub">One full row must be completed every day.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>Column</th><th>Explanation</th></tr></thead><tbody>
+            <tr><td>Date</td><td>Enter today’s date</td></tr>
+            <tr><td>Posts Planned</td><td>How many posts were planned for today</td></tr>
+            <tr><td>Posts Done</td><td>How many posts were actually published</td></tr>
+            <tr><td>Messages Sent</td><td>How many outreach messages you sent</td></tr>
+            <tr><td>Replies</td><td>How many people replied</td></tr>
+            <tr><td>Leads</td><td>How many serious leads were generated</td></tr>
+            <tr><td>Completion %</td><td>Calculated automatically</td></tr>
+            <tr><td>Notes</td><td>Short note about the day</td></tr>
+          </tbody></table></div></div>
+        </section>
+
+        <section class="section" id="content-en">
+          <div class="section-head"><div class="badge">5</div><h2>Content Plan — Column Guide</h2></div>
+          <div class="section-sub">This section must be completed before each post.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>Column</th><th>Explanation</th></tr></thead><tbody>
+            <tr><td>Date</td><td>Post date</td></tr>
+            <tr><td>Platform</td><td>Platform such as LinkedIn</td></tr>
+            <tr><td>Content Type</td><td>Content type such as Authority or Story</td></tr>
+            <tr><td>Topic</td><td>Post topic</td></tr>
+            <tr><td>Caption Draft</td><td>Post caption draft</td></tr>
+            <tr><td>Status</td><td>Status: Planned / In Progress / Done</td></tr>
+            <tr><td>Posted</td><td>After publishing, it should be Yes</td></tr>
+          </tbody></table></div></div>
+        </section>
+
+        <section class="section" id="outreach-en">
+          <div class="section-head"><div class="badge">6</div><h2>Outreach Tracker — Column Guide</h2></div>
+          <div class="section-sub">Every person or company that receives a message must be recorded here.</div>
+          <div class="section-body"><div class="table-wrap"><table><thead><tr><th>Column</th><th>Explanation</th></tr></thead><tbody>
+            <tr><td>Name</td><td>Contact name</td></tr>
+            <tr><td>Company</td><td>Company name</td></tr>
+            <tr><td>Messages Sent</td><td>Number of messages sent</td></tr>
+            <tr><td>Replied</td><td>Did they reply? Yes / No</td></tr>
+            <tr><td>Follow-up Date</td><td>Next follow-up date</td></tr>
+            <tr><td>Status</td><td>Lead status</td></tr>
+            <tr><td>Notes</td><td>Short note</td></tr>
+          </tbody></table></div><div class="panel" style="margin-top:16px"><ul class="clean"><li>New Lead: newly identified</li><li>Contacted: message sent</li><li>Follow Up: needs follow-up</li><li>Hot Lead: strong potential lead</li><li>Converted: became a customer</li><li>Not Interested: no interest</li></ul></div></div>
+        </section>
+
+        <section class="section" id="inactive-en">
+          <div class="section-head"><div class="badge">7</div><h2>If You Had No Activity</h2></div>
+          <div class="section-sub">Even if no work was done, Daily Log must still be completed.</div>
+          <div class="section-body"><div class="callout">Even if there was no activity today, the report must still be completed.</div><div class="panel"><p>Posts Planned: 0<br>Posts Done: 0<br>Messages Sent: 0<br>Replies: 0<br>Leads: 0<br>Notes: No activity</p></div></div>
+        </section>
+
+        <section class="section" id="rules-en">
+          <div class="section-head"><div class="badge">8</div><h2>Main Rules</h2></div>
+          <div class="section-sub">These rules must be followed every day.</div>
+          <div class="section-body"><div class="panel"><ul class="clean"><li>The sheet must be updated every day</li><li>All messages and leads must be recorded</li><li>Even with no activity, a daily report is required</li><li>If it is not in the sheet, it is considered not done</li></ul></div><div class="quote" style="margin-top:16px">If it’s not in the sheet, it’s not done.</div></div>
+        </section>
+      </main>
+    </div>
+    <div class="container footer">Aram Marketing System — Daily execution guide for Topping Courier</div>
+  </div>
+
+  <script>
+    function showLang(lang){
+      const fa = document.getElementById('page-fa');
+      const en = document.getElementById('page-en');
+      const tabFa = document.getElementById('tab-fa');
+      const tabEn = document.getElementById('tab-en');
+      if(lang === 'en'){
+        fa.classList.remove('active');
+        en.classList.add('active');
+        tabFa.classList.remove('active');
+        tabEn.classList.add('active');
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+      } else {
+        en.classList.remove('active');
+        fa.classList.add('active');
+        tabEn.classList.remove('active');
+        tabFa.classList.add('active');
+        document.documentElement.lang = 'fa';
+        document.documentElement.dir = 'rtl';
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Topping Courier — Marketing DNA & Growth Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;600;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090f;
+  --surface:#111118;
+  --card:#16161f;
+  --card2:#1b1b27;
+  --border:rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.14);
+  --text:#e9e7f2;
+  --muted:#9a96ad;
+  --muted2:#656174;
+  --orange:#f97316;
+  --yellow:#fbbf24;
+  --green:#34d399;
+  --blue:#6366f1;
+  --purple:#a78bfa;
+  --red:#f43f5e;
+  --shadow:0 24px 80px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 15% 0%, rgba(249,115,22,.12), transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(99,102,241,.12), transparent 32%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn','Outfit',system-ui,sans-serif;
+  line-height:1.8;
+  min-height:100vh;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(249,115,22,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249,115,22,.035) 1px, transparent 1px);
+  background-size:56px 56px;
+  pointer-events:none;
+  z-index:0;
+}
+.container{width:min(1120px,calc(100% - 36px));margin:auto;position:relative;z-index:1}
+.hero{
+  padding:78px 0 44px;
+  position:relative;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(249,115,22,.3);
+  background:rgba(249,115,22,.1);
+  color:var(--orange);
+  border-radius:999px;
+  padding:6px 14px;
+  font:700 11px 'IBM Plex Mono',monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+h1{
+  margin-top:22px;
+  font-size:clamp(2.1rem,5vw,4.4rem);
+  line-height:1.12;
+  font-weight:900;
+  letter-spacing:-.04em;
+}
+h1 span{
+  background:linear-gradient(135deg,#fff 35%,var(--orange),var(--yellow));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{
+  max-width:780px;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:1.04rem;
+}
+.hero-metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:34px;
+}
+.metric{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.metric strong{display:block;font-size:1.65rem;color:#fff;line-height:1.1}
+.metric span{font-size:.78rem;color:var(--muted2)}
+.nav-wrap{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);
+  background:rgba(9,9,15,.84);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  width:min(1120px,calc(100% - 24px));
+  margin:auto;
+  display:flex;
+  overflow-x:auto;
+  gap:4px;
+  padding:8px 0;
+}
+.nav a{
+  color:var(--muted);
+  text-decoration:none;
+  white-space:nowrap;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:.84rem;
+  transition:.2s ease;
+}
+.nav a:hover,.nav a.active{
+  background:rgba(249,115,22,.12);
+  color:var(--orange);
+}
+section{
+  scroll-margin-top:76px;
+  padding:54px 0;
+  border-bottom:1px solid var(--border);
+}
+.section-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px}
+.num{
+  min-width:44px;height:44px;border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(249,115,22,.12);
+  border:1px solid rgba(249,115,22,.25);
+  color:var(--orange);
+  font:700 13px 'IBM Plex Mono',monospace;
+}
+h2{font-size:1.65rem;line-height:1.35}
+.sub{color:var(--muted);font-size:.94rem;margin-top:4px}
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.principle{
+  min-height:180px;
+  position:relative;
+  overflow:hidden;
+}
+.principle:before{
+  content:"";
+  position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--orange),var(--yellow));
+}
+.principle h3{font-size:1rem;margin-bottom:8px;color:#fff}
+.principle p{font-size:.86rem;color:var(--muted)}
+.tag{
+  display:inline-block;
+  font:700 11px 'IBM Plex Mono',monospace;
+  padding:4px 9px;
+  border-radius:999px;
+  margin:2px;
+}
+.t-orange{background:rgba(249,115,22,.12);color:var(--orange);border:1px solid rgba(249,115,22,.25)}
+.t-green{background:rgba(52,211,153,.1);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.t-yellow{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.25)}
+.t-red{background:rgba(244,63,94,.1);color:var(--red);border:1px solid rgba(244,63,94,.25)}
+.t-blue{background:rgba(99,102,241,.1);color:#a5b4fc;border:1px solid rgba(99,102,241,.25)}
+.alert{
+  border-radius:16px;
+  padding:18px 20px;
+  margin:16px 0;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+.alert strong{color:#fff}
+.alert.orange{background:rgba(249,115,22,.07);border-color:rgba(249,115,22,.22)}
+.alert.red{background:rgba(244,63,94,.065);border-color:rgba(244,63,94,.22)}
+.alert.green{background:rgba(52,211,153,.065);border-color:rgba(52,211,153,.22)}
+.formula{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+.fs{
+  padding:10px 16px;
+  border-radius:12px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  font-weight:800;
+}
+.arr{color:var(--orange);font-size:1.3rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted2);font-size:.76rem;text-align:right;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{color:#fff;font-weight:700}
+tr:hover td{background:rgba(255,255,255,.025)}
+.timeline{position:relative}
+.timeline:before{
+  content:"";position:absolute;right:25px;top:12px;bottom:12px;width:2px;
+  background:linear-gradient(var(--orange),rgba(52,211,153,.5),transparent);
+}
+.phase{
+  display:grid;
+  grid-template-columns:56px 1fr;
+  gap:22px;
+  margin-bottom:20px;
+  position:relative;
+}
+.dot{
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  font:800 12px 'IBM Plex Mono',monospace;
+  color:#000;background:var(--orange);
+  border:3px solid rgba(255,255,255,.14);
+  z-index:1;
+}
+.dot.yellow{background:var(--yellow)}
+.dot.green{background:var(--green)}
+.dot.blue{background:#a5b4fc}
+.phase-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+}
+.phase-card h3{font-size:1.08rem;margin-bottom:6px}
+.phase-card p{color:var(--muted);font-size:.9rem}
+.items{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:8px;
+  margin-top:16px;
+}
+.item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:.84rem;
+  color:var(--text);
+}
+.week{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+.week h3{font-size:1.05rem;margin-bottom:6px;color:#fff}
+.week p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+ul{padding-right:20px;color:var(--muted);font-size:.9rem}
+li{margin:6px 0}
+.dna-strip{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:center;
+}
+.dna-pill{
+  padding:10px 14px;
+  border-radius:999px;
+  background:rgba(249,115,22,.11);
+  border:1px solid rgba(249,115,22,.24);
+  color:#ffd7b6;
+  font-weight:800;
+  font-size:.88rem;
+}
+.footer{
+  padding:42px 0 70px;
+  color:var(--muted2);
+  text-align:center;
+  font-size:.82rem;
+}
+.btn-top{
+  position:fixed;left:18px;bottom:18px;z-index:80;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(249,115,22,.35);
+  background:rgba(249,115,22,.15);
+  color:var(--orange);
+  display:none;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+}
+.btn-top.show{display:block}
+@media(max-width:850px){
+  .hero-metrics,.grid-5,.grid-3,.grid-2{grid-template-columns:1fr}
+  .hero{padding-top:46px}
+  .phase{grid-template-columns:44px 1fr;gap:14px}
+  .dot{width:42px;height:42px;font-size:10px}
+  .timeline:before{right:20px}
+  section{padding:38px 0}
+}
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+
+<header class="hero container" id="top">
+  <div class="badge">TOPPING COURIER · MARKETING DNA</div>
+  <h1>DNA مارکتینگ و رودمپ رشد <span>Topping Courier</span></h1>
+  <p>
+    این سند، دستورالعمل نهایی فرهنگ فروش و بازاریابی Topping است؛ از آموزش نیروی فروش در ماه اول تا ساخت موتور فروش، Density، Cash Flow، Data، Automation و Scale.
+  </p>
+  <div class="hero-metrics">
+    <div class="metric"><strong>۵</strong><span>اصل DNA مارکتینگ</span></div>
+    <div class="metric"><strong>۳۰</strong><span>روز ساخت ریتم فروش</span></div>
+    <div class="metric"><strong>۲</strong><span>روز Field Visit در هفته</span></div>
+    <div class="metric"><strong>1–4</strong><span>ساعت رسمی بازاریابی حضوری</span></div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav" id="nav">
+    <a href="#dna">۵ اصل DNA</a>
+    <a href="#candidate">ماه اول نیروی فروش</a>
+    <a href="#weekly">برنامه هفتگی</a>
+    <a href="#pay">مدل پرداخت</a>
+    <a href="#mos">Marketing OS</a>
+    <a href="#roadmap">رودمپ رشد</a>
+    <a href="#rules">قوانین آهنین</a>
+    <a href="#decision">تصمیم‌گیری</a>
+  </nav>
+</div>
+
+<main class="container">
+
+<section id="dna">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <h2>۵ اصل DNA مارکتینگ Topping</h2>
+      <div class="sub">این‌ها قانون فرهنگ فروش هستند، نه فقط توصیه مدیریتی.</div>
+    </div>
+  </div>
+
+  <div class="grid-5">
+    <div class="card principle">
+      <h3>۱. Training First</h3>
+      <p>اول آموزش و مشاهده؛ بعد انتظار KPI. هفته اول هزینه آموزشی شرکت است، نه هفته خروجی فروش.</p>
+    </div>
+    <div class="card principle">
+      <h3>۲. Founder-Led Culture</h3>
+      <p>نیرو اول باید لحن، استاندارد، منطق قیمت و customer psychology را از Founder جذب کند.</p>
+    </div>
+    <div class="card principle">
+      <h3>۳. Meeting-Oriented Sales</h3>
+      <p>هدف نیروی فروش closing نیست؛ هدف رزرو meeting معتبر و تحویل lead به Founder است.</p>
+    </div>
+    <div class="card principle">
+      <h3>۴. Structured Contribution</h3>
+      <p>پرداخت برای حضور بی‌هدف نیست؛ برای ساعات ساختاری، field visit، outreach و meeting معتبر است.</p>
+    </div>
+    <div class="card principle">
+      <h3>۵. Process Over Personality</h3>
+      <p>هیچ lead، client یا follow-up نباید وابسته به حافظه یا اکانت شخصی فرد باشد؛ همه‌چیز در سیستم.</p>
+    </div>
+  </div>
+
+  <div class="alert orange">
+    <strong>فرمول DNA:</strong>
+    <div class="formula">
+      <span class="fs">Founder-Led Sales</span><span class="arr">→</span>
+      <span class="fs">Structured Outreach</span><span class="arr">→</span>
+      <span class="fs">CRM Discipline</span><span class="arr">→</span>
+      <span class="fs">Qualified Meetings</span><span class="arr">→</span>
+      <span class="fs">Route Density</span><span class="arr">→</span>
+      <span class="fs">Scale</span>
+    </div>
+  </div>
+</section>
+
+<section id="candidate">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <h2>ماه اول نیروی فروش — Sales Apprenticeship</h2>
+      <div class="sub">فعلاً نیروی فروش Sales Hunter مستقل نیست؛ اولین Marketing Operator سیستم Topping است.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>نقش ماه اول</h3>
+      <ul>
+        <li>همراهی با Founder در بازاریابی حضوری.</li>
+        <li>یادگیری pitch، objection handling و رفتار با ownerها.</li>
+        <li>ایمیل زدن و meeting booking زیر نظر شما.</li>
+        <li>ثبت تمام اطلاعات در CRM.</li>
+        <li>Follow-up منظم، بدون دریافت حقوق ساعتی جداگانه.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>چیزهایی که فعلاً مجاز نیست</h3>
+      <ul>
+        <li>بستن قرارداد مستقل.</li>
+        <li>تعیین قیمت یا تخفیف بدون تایید شما.</li>
+        <li>دادن وعده SLA یا زمان تحویل قطعی.</li>
+        <li>استفاده از اکانت شخصی برای نگهداری client data.</li>
+        <li>صحبت نهایی درباره قرارداد بدون Founder.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>تعریف موفقیت ماه اول:</strong> نظم، یادگیری، CRM discipline، follow-up درست، و ساخت چند meeting واقعی. Revenue در ماه اول هدف اصلی نیست.
+  </div>
+</section>
+
+<section id="weekly">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <h2>برنامه هفتگی ماه اول</h2>
+      <div class="sub">هفته اول Training است؛ از هفته دوم پرداخت ساعتی فقط برای جلسات کاری و field visit فعال می‌شود.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="week">
+      <h3>Week 1 — Training Only</h3>
+      <p>هفته اول برای جذب فرهنگ، سیستم و رفتار Founder است؛ پرداخت ساعتی ندارد.</p>
+      <ul>
+        <li>Shadowing کامل با شما.</li>
+        <li>مشاهده field marketing و meeting واقعی.</li>
+        <li>یادگیری CRM، script و follow-up logic.</li>
+        <li>تمرین ایمیل و پیام، ولی بدون فشار KPI.</li>
+        <li>خروجی: فهم بازار و استاندارد Topping.</li>
+      </ul>
+      <div><span class="tag t-red">Hourly: No</span><span class="tag t-yellow">Training Cost</span></div>
+    </div>
+
+    <div class="week">
+      <h3>Week 2 — Controlled Execution</h3>
+      <p>از این هفته ساعت پولی فقط برای کارهای برنامه‌ریزی‌شده فعال می‌شود.</p>
+      <ul>
+        <li>۲ روز بازاریابی حضوری با Founder.</li>
+        <li>ساعت Visit: از 1 PM تا 4 PM.</li>
+        <li>ایمیل زدن و ثبت CRM در بازه مشخص.</li>
+        <li>Follow-up روزانه بدون hourly pay.</li>
+        <li>هدف: اولین meeting معتبر یا warm lead.</li>
+      </ul>
+      <div><span class="tag t-green">Paid Field Hours</span><span class="tag t-blue">Bonus Based Follow-up</span></div>
+    </div>
+
+    <div class="week">
+      <h3>Week 3 — Pipeline Building</h3>
+      <p>ریتم ایمیل، follow-up و field visit تثبیت می‌شود.</p>
+      <ul>
+        <li>۲ روز Field Visit: 1 PM تا 4 PM.</li>
+        <li>ساخت target list بر اساس zone و industry.</li>
+        <li>رزرو meeting برای Founder.</li>
+        <li>CRM باید همان روز کامل شود.</li>
+        <li>هدف: ۱ تا ۲ meeting قابل بررسی.</li>
+      </ul>
+      <div><span class="tag t-orange">Meeting-Oriented</span><span class="tag t-green">CRM Required</span></div>
+    </div>
+
+    <div class="week">
+      <h3>Week 4 — Validation</h3>
+      <p>در هفته چهارم تصمیم گرفته می‌شود که ادامه همکاری ارزش دارد یا نه.</p>
+      <ul>
+        <li>۲ روز Field Visit: 1 PM تا 4 PM.</li>
+        <li>پیگیری تمام leadهای قبلی.</li>
+        <li>گزارش pipeline و کیفیت CRM.</li>
+        <li>ارزیابی نظم، یادگیری و خروجی واقعی.</li>
+        <li>تصمیم: ادامه، تمدید آزمایشی، تغییر نقش یا توقف.</li>
+      </ul>
+      <div><span class="tag t-yellow">Review</span><span class="tag t-red">No Emotional Debt</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <h2>مدل پرداخت و Bonus</h2>
+      <div class="sub">پرداخت برای contribution ساختاری؛ نه time passing و نه follow-up خام.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap card">
+    <table>
+      <thead>
+        <tr>
+          <th>فعالیت</th>
+          <th>پرداخت ساعتی</th>
+          <th>توضیح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Week 1 Training</td>
+          <td><span class="tag t-red">ندارد</span></td>
+          <td>هزینه آموزش و انتقال تجربه توسط شرکت انجام می‌شود.</td>
+        </tr>
+        <tr>
+          <td>Field Visit از هفته دوم</td>
+          <td><span class="tag t-green">$18/hr</span></td>
+          <td>هفته‌ای ۲ روز، ساعت 1 PM تا 4 PM، فقط با تایید و حضور/برنامه Founder.</td>
+        </tr>
+        <tr>
+          <td>Email Outreach در ساعت مشخص</td>
+          <td><span class="tag t-green">قابل پرداخت</span></td>
+          <td>فقط وقتی جزو block کاری تاییدشده باشد و CRM همان روز کامل شود.</td>
+        </tr>
+        <tr>
+          <td>Follow-up</td>
+          <td><span class="tag t-red">ندارد</span></td>
+          <td>Follow-up حقوق ساعتی ندارد؛ اما اگر نتیجه بسازد bonus می‌گیرد.</td>
+        </tr>
+        <tr>
+          <td>Meeting Booked</td>
+          <td><span class="tag t-yellow">$10 Bonus</span></td>
+          <td>فقط اگر meeting معتبر باشد و Founder تایید کند.</td>
+        </tr>
+        <tr>
+          <td>Client Signed</td>
+          <td><span class="tag t-orange">$50 Bonus</span></td>
+          <td>پس از امضای قرارداد یا اولین order واقعی.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert red">
+    <strong>قانون مهم:</strong> Follow-up فعالیت الزامی است، اما hourly ندارد؛ چون اگر follow-up ساعتی شود، fake activity و time inflation می‌سازد.
+  </div>
+</section>
+
+<section id="mos">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <h2>Marketing Operating System</h2>
+      <div class="sub">این بخش DNA را تبدیل به سیستم اجرایی قابل تکرار می‌کند.</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>CRM Discipline</h3>
+      <p class="sub">هر lead باید همان روز با status، next follow-up و owner ثبت شود.</p>
+    </div>
+    <div class="card">
+      <h3>Qualified Meeting</h3>
+      <p class="sub">جلسه فقط وقتی معتبر است که decision maker، نیاز واقعی و volume احتمالی مشخص باشد.</p>
+    </div>
+    <div class="card">
+      <h3>Territory Mapping</h3>
+      <p class="sub">بازاریابی patch-by-patch انجام می‌شود؛ نه کل GTA یکجا.</p>
+    </div>
+    <div class="card">
+      <h3>Script Control</h3>
+      <p class="sub">لحن، promise، price و objection response باید با نسخه Founder هماهنگ باشد.</p>
+    </div>
+    <div class="card">
+      <h3>Follow-up Cadence</h3>
+      <p class="sub">هیچ lead گرم نباید بدون next action بماند.</p>
+    </div>
+    <div class="card">
+      <h3>Founder Escalation</h3>
+      <p class="sub">فقط leadهای qualified به Founder منتقل می‌شوند تا burnout ایجاد نشود.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="section-head">
+    <div class="num">06</div>
+    <div>
+      <h2>رودمپ رشد Topping</h2>
+      <div class="sub">ترتیب رشد نباید شکسته شود: Density اول، Technology بعد.</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="phase">
+      <div class="dot">P0</div>
+      <div class="phase-card">
+        <h3>Profit Intelligence — تحلیل داده داخلی</h3>
+        <p>قبل از outreach بزرگ، مشتری‌های فعلی، سود واقعی، zone، frequency و driver difficulty بررسی می‌شود.</p>
+        <div class="items">
+          <div class="item">ICP واقعی</div><div class="item">Zone سودآور</div><div class="item">Customer Pattern</div><div class="item">Google Sheets</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="dot yellow">0.5</div>
+      <div class="phase-card">
+        <h3>Sales Rhythm — ساخت ریتم فروش</h3>
+        <p>هر نیروی فروش باید اول cadence، CRM، email، meeting booking و field rhythm را یاد بگیرد.</p>
+        <div class="items">
+          <div class="item">۲ روز Field/week</div><div class="item">1–4 PM Visit</div><div class="item">CRM اجباری</div><div class="item">Follow-up cadence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="dot">P1</div>
+      <div class="phase-card">
+        <h3>First Dense Cluster — یک Industry، یک Zone</h3>
+        <p>نه کل GTA. فقط یک cluster مشخص مثل clothing brands در North York یا distributors در Vaughan.</p>
+        <div class="items">
+          <div class="item">۲۵ Qualified Leads</div><div class="item">۱۰ Meetings</div><div class="item">۵ Trial Accounts</div><div class="item">۳ Long-term Clients</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="dot yellow">P2</div>
+      <div class="phase-card">
+        <h3>Route Stabilization — Density واقعی</h3>
+        <p>وقتی cluster اول پایدار شد، route efficiency، driver utilization و margin بهتر می‌شود.</p>
+        <div class="items">
+          <div class="item">Dedicated Driver</div><div class="item">Fixed Route</div><div class="item">Volume Pricing</div><div class="item">Contract Lock</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="dot green">P3</div>
+      <div class="phase-card">
+        <h3>Simple Data Layer — داده برای تصمیم</h3>
+        <p>بعد از cash flow پایدار، data معنی پیدا می‌کند: peak hours، zone performance، client frequency و failed delivery rate.</p>
+        <div class="items">
+          <div class="item">Zone Analysis</div><div class="item">Driver Metrics</div><div class="item">Cost per Zone</div><div class="item">Client Frequency</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="dot green">P4</div>
+      <div class="phase-card">
+        <h3>Lightweight Automation — تکنولوژی بعد از اثبات</h3>
+        <p>حالا automation، portal، NFC، smart dispatch و reputation engine ارزش واقعی پیدا می‌کنند.</p>
+        <div class="items">
+          <div class="item">Auto Pricing</div><div class="item">Client Portal</div><div class="item">NFC Integration</div><div class="item">Referral Engine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert orange">
+    <strong>قانون استراتژیک:</strong> Topping با SaaS سنگین شروع نمی‌کند؛ با Density، Cash Flow و تکرارپذیری عملیاتی شروع می‌کند.
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-head">
+    <div class="num">07</div>
+    <div>
+      <h2>قوانین آهنین Marketing DNA</h2>
+      <div class="sub">این قوانین جلوی تکرار تجربه‌های قبلی و founder burnout را می‌گیرد.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>قوانین ممنوعه</h3>
+      <ul>
+        <li>Promise بدون تایید Founder ممنوع.</li>
+        <li>Discount بدون سیاست مشخص ممنوع.</li>
+        <li>Lead خارج از CRM بی‌ارزش است.</li>
+        <li>Follow-up بدون next action بی‌ارزش است.</li>
+        <li>فعالیت زیاد بدون meeting معتبر KPI واقعی نیست.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>قوانین اجرایی</h3>
+      <ul>
+        <li>هر روز کاری باید گزارش کوتاه داشته باشد.</li>
+        <li>Field visit باید route و territory داشته باشد.</li>
+        <li>هر meeting باید قبل از انتقال به Founder qualify شود.</li>
+        <li>هر client باید owner، source و follow-up date داشته باشد.</li>
+        <li>پرداخت باید به contribution وصل باشد، نه صرفاً حضور.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="decision">
+  <div class="section-head">
+    <div class="num">08</div>
+    <div>
+      <h2>تصمیم پایان ماه اول</h2>
+      <div class="sub">تصمیم باید بر اساس یادگیری، نظم، CRM و meeting واقعی باشد.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap card">
+    <table>
+      <thead>
+        <tr>
+          <th>وضعیت</th>
+          <th>تصمیم</th>
+          <th>توضیح</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>نظم بالا + CRM خوب + meeting واقعی</td>
+          <td><span class="tag t-green">ادامه همکاری</span></td>
+          <td>از ماه دوم می‌تواند controlled independence بگیرد.</td>
+        </tr>
+        <tr>
+          <td>نظم خوب + یادگیری خوب + خروجی کم</td>
+          <td><span class="tag t-yellow">تمدید ۲ هفته‌ای</span></td>
+          <td>با milestone مشخص، نه ادامه احساسی.</td>
+        </tr>
+        <tr>
+          <td>فعالیت بالا ولی بدون کیفیت</td>
+          <td><span class="tag t-orange">تغییر نقش یا توقف</span></td>
+          <td>ممکن است برای CRM/support مناسب‌تر باشد، نه sales.</td>
+        </tr>
+        <tr>
+          <td>بی‌نظمی در CRM/Report</td>
+          <td><span class="tag t-red">قطع همکاری</span></td>
+          <td>چون DNA شرکت روی process discipline ساخته می‌شود.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="dna-strip">
+    <span class="dna-pill">Effort is respected</span>
+    <span class="dna-pill">Results determine continuation</span>
+    <span class="dna-pill">Process protects the Founder</span>
+    <span class="dna-pill">Density builds the company</span>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer container">
+  <p>© 2026 Topping Courier / Veloxa — Marketing DNA & Growth Roadmap</p>
+  <p>این سند، پایه فرهنگ فروش و بازاریابی Topping است و برای onboarding نیروهای آینده قابل استفاده خواهد بود.</p>
+</footer>
+
+<button class="btn-top" id="btnTop" aria-label="Back to top">↑</button>
+
+<script>
+const navLinks = [...document.querySelectorAll('#nav a')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const btnTop = document.getElementById('btnTop');
+
+function setActiveNav(){
+  let current = sections[0]?.id;
+  for(const section of sections){
+    const rect = section.getBoundingClientRect();
+    if(rect.top <= 110) current = section.id;
+  }
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+  btnTop.classList.toggle('show', window.scrollY > 500);
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+btnTop.addEventListener('click', () => {
+  document.getElementById('top').scrollIntoView({behavior:'smooth'});
+});
+
+window.addEventListener('scroll', setActiveNav, {passive:true});
+window.addEventListener('load', setActiveNav);
+</script>
+</body>
+</html>

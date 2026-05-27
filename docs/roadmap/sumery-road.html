@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نقشه راه امپراتوری Topping Courier - خلاصه</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+       
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+            background: #0B0E11;
+            color: #EAECEF;
+            direction: rtl;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+       
+        .header {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border-bottom: 1px solid #2B3139;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+       
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #F0B90B 0%, #FCD535 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0B0E11;
+        }
+       
+        .logo-text h1 {
+            font-size: 20px;
+            color: #F0B90B;
+            font-weight: 600;
+        }
+       
+        .logo-text p {
+            font-size: 12px;
+            color: #848E9C;
+            margin-top: 2px;
+        }
+       
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+       
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #EAECEF;
+            font-size: 18px;
+            cursor: pointer;
+        }
+       
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            direction: rtl;
+        }
+       
+        .nav-menu li a {
+            color: #848E9C;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+       
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: #F0B90B;
+            background: rgba(240, 185, 11, 0.1);
+        }
+       
+        .header-stats {
+            display: flex;
+            gap: 30px;
+        }
+       
+        .stat-item {
+            text-align: left;
+        }
+       
+        .stat-label {
+            font-size: 11px;
+            color: #848E9C;
+            margin-bottom: 4px;
+        }
+       
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0ECB81;
+        }
+       
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+       
+        .hero {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border: 1px solid #2B3139;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+       
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #F0B90B 0%, #0ECB81 50%, #3861FB 100%);
+        }
+       
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #EAECEF;
+            margin-bottom: 15px;
+        }
+       
+        .hero .subtitle {
+            font-size: 16px;
+            color: #848E9C;
+            line-height: 1.8;
+        }
+       
+        .hero .highlight {
+            color: #F0B90B;
+            font-weight: 600;
+        }
+       
+        .section {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+       
+        .section-title {
+            font-size: 24px;
+            color: #EAECEF;
+            margin: 40px 0 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(180deg, #F0B90B 0%, #0ECB81 100%);
+            border-radius: 2px;
+        }
+       
+        .phase {
+            background: rgba(43, 49, 57, 0.3);
+            border: 1px solid #2B3139;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+       
+        .phase h3 {
+            color: #F0B90B;
+            margin-bottom: 10px;
+        }
+       
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+       
+        .metric {
+            background: rgba(43, 49, 57, 0.5);
+            border: 1px solid #2B3139;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+       
+        .metric-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #0ECB81;
+        }
+       
+        .metric-label {
+            font-size: 12px;
+            color: #848E9C;
+        }
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+       
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #2B3139;
+            color: #B7BDC6;
+        }
+       
+        th {
+            background: #0B0E11;
+            color: #848E9C;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+       
+        .highlight-value {
+            color: #0ECB81;
+            font-weight: 600;
+        }
+       
+        .critical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+       
+        .critical-card {
+            background: rgba(43, 49, 57, 0.3);
+            border: 1px solid #2B3139;
+            border-radius: 8px;
+            padding: 20px;
+        }
+       
+        .critical-card h3 {
+            color: #F0B90B;
+            margin-bottom: 10px;
+        }
+       
+        ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+       
+        ul li {
+            position: relative;
+            padding: 5px 0;
+            color: #B7BDC6;
+        }
+       
+        ul li::before {
+            content: '•';
+            position: absolute;
+            right: -20px;
+            color: #0ECB81;
+        }
+       
+        .final-cta {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border: 1px solid #F0B90B;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+       
+        .final-cta h2 {
+            color: #F0B90B;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+       
+        .final-cta .highlight {
+            color: #0ECB81;
+            font-weight: 600;
+            font-size: 18px;
+        }
+       
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+           
+            .header-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+           
+            .nav-toggle {
+                display: block;
+            }
+           
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                background: #181A20;
+                padding: 15px;
+                border-radius: 8px;
+                border: 1px solid #2B3139;
+            }
+           
+            .nav-menu.active {
+                display: flex;
+            }
+           
+            .header-stats {
+                gap: 15px;
+                order: 2;
+            }
+           
+            .container {
+                padding: 20px;
+            }
+           
+            .hero h1 {
+                font-size: 24px;
+            }
+           
+            .metrics-grid,
+            .critical-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <div class="logo-text">
+                <h1>Topping Courier</h1>
+                <p>نقشه راه امپراتوری - خلاصه</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" onclick="setActive(this)">خانه</a></li>
+                <li><a href="#vision" onclick="setActive(this)">چشم‌انداز</a></li>
+                <li><a href="#architecture" onclick="setActive(this)">معماری</a></li>
+                <li><a href="#timeline" onclick="setActive(this)">مراحل</a></li>
+                <li><a href="#ai" onclick="setActive(this)">AI</a></li>
+                <li><a href="#financial" onclick="setActive(this)">مالی</a></li>
+                <li><a href="#critical" onclick="setActive(this)">بحرانی</a></li>
+                <li><a href="#plan" onclick="setActive(this)">پلان ۳۰ روزه</a></li>
+                <li><a href="#cta" onclick="setActive(this)">نهایی</a></li>
+            </ul>
+        </nav>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="stat-label">هدف درآمد</div>
+                <div class="stat-value">$25M/year</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">زمان‌بندی</div>
+                <div class="stat-value">36-48 ماه</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">ارزش‌گذاری</div>
+                <div class="stat-value">$100M+</div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <section id="hero" class="hero">
+            <h1>🌐 خلاصه نقشه راه امپراتوری Topping Courier</h1>
+            <p class="subtitle">
+                سلام! نقشه راه (Roadmap) Topping Courier یک برنامه استراتژیک ۳۶-۴۸ ماهه‌ست که هدفش تبدیل یک هاب محلی در تورنتو به یک امپراتوری جهانی لجستیک B2B با تمرکز روی AI، شبکه نمایندگی (NAS) و اتوماسیون کامل. این roadmap بر پایه سیستم NAS (Node-Agent-System) ساخته شده و بدون وابستگی زیاد به نیروی انسانی، به درآمد $۲۵M سالانه و ارزش‌گذاری $۱۰۰M+ می‌رسه. بیایم قدم‌به‌قدم خلاصه‌ش کنم:
+            </p>
+        </section>
+        
+        <section id="vision" class="section">
+            <h2>🧠 چشم‌انداز کلی</h2>
+            <ul>
+                <li>شروع کوچک، رشد انفجاری: از هاب مرکزی تورنتو (مغز عملیات) شروع می‌کنیم و با AI و شبکه نمایندگی‌ها، به ۱۰+ کشور گسترش پیدا می‌کنیم.</li>
+                <li>مزیت کلیدی: فقط B2B (فروشگاه‌ها و کسب‌وکارها)، SLA تضمینی ۹۵%، و AI برای مسیریابی/قیمت‌گذاری خودکار.</li>
+                <li>هدف نهایی: برند جهانی، اتوماسیون ۱۰۰%، و آماده IPO/خریداری.</li>
+            </ul>
+        </section>
+        
+        <div id="architecture" class="section-title">🧱 معماری سیستم NAS (پایه فنی)</div>
+        <div class="section">
+            <ul>
+                <li><strong>Toronto Core Hub:</strong> کنترل مرکزی همه چیز.</li>
+                <li><strong>Multi-Node Network:</strong> شهرها/کشورهای متصل با عملیات مستقل.</li>
+                <li><strong>Agent System:</strong> شرکای محلی (نمایندگی‌ها) برای اجرا.</li>
+                <li><strong>AI Engine:</strong> تصمیم‌گیری هوشمند (Route Optimization, Dynamic Pricing).</li>
+                <li><strong>NAS Matrix:</strong> داشبورد real-time برای مانیتورینگ.</li>
+                <li><strong>Global API:</strong> اتصال به غول‌ها مثل FedEx/UPS.</li>
+            </ul>
+        </div>
+        
+        <div id="timeline" class="section-title">📍 مراحل توسعه (Timeline)</div>
+        <div class="section">
+            <div class="phase">
+                <h3>۱. فاز ۱: هاب تورنتو (ماه ۱-۶، فعال)</h3>
+                <ul>
+                    <li><strong>هدف:</strong> اثبات مدل در GTA (تورنتو + حومه).</li>
+                    <li><strong>اقدامات:</strong> جذب ۳۰+ فروشگاه، تست AI، استخدام ۲-۳ نماینده.</li>
+                    <li><strong>معیار موفقیت:</strong> $۵۰K درآمد ماهانه، ۵۰+ سفارش/روز، Retention >۷۰%.</li>
+                    <li><strong>سرمایه:</strong> $۱۰K (Bootstrap).</li>
+                </ul>
+            </div>
+            <div class="phase">
+                <h3>۲. فاز ۲: تسخیر کانادا (ماه ۷-۱۸، برنامه‌ریزی)</h3>
+                <ul>
+                    <li><strong>هدف:</strong> ۵ شهر کلیدی (ونکوور، مونترال و...).</li>
+                    <li><strong>اقدامات:</strong> واگذاری نمایندگی (مدل ۸۰/۲۰)، آموزش NAS Academy، Seed Funding $500K-$1M.</li>
+                    <li><strong>معیار:</strong> $۲۰۰K درآمد، ۳۰۰+ سفارش/روز، NPS >۵۰.</li>
+                    <li><strong>سرمایه:</strong> $۱۵۰K (Pre-Seed).</li>
+                </ul>
+            </div>
+            <div class="phase">
+                <h3>۳. فاز ۳: پرش جهانی (ماه ۱۹-۳۰، آینده)</h3>
+                <ul>
+                    <li><strong>هدف:</strong> ۵ کشور (USA, UK, UAE, Germany).</li>
+                    <li><strong>اقدامات:</strong> API جهانی، Hub اروپا (برلین)، Series A $3M-$5M.</li>
+                    <li><strong>معیار:</strong> $۶۰۰K درآمد، ۱۰۰۰+ سفارش/روز.</li>
+                    <li><strong>سرمایه:</strong> $۱M (Seed).</li>
+                </ul>
+            </div>
+            <div class="phase">
+                <h3>۴. فاز ۴: امپراتوری (ماه ۳۱-۴۸+، هدف نهایی)</h3>
+                <ul>
+                    <li><strong>هدف:</strong> ۱۰+ کشور، SaaS برای دیگران، IPO.</li>
+                    <li><strong>اقدامات:</strong> Franchise جهانی، اتوماسیون کامل.</li>
+                    <li><strong>معیار:</strong> $۲M+ درآمد ماهانه، ۵K+ سفارش/روز.</li>
+                    <li><strong>سرمایه:</strong> $۵M (Series A). کل سرمایه: ~$۱۵-۲۰M.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <section id="ai" class="section">
+            <h2>🤖 تکامل AI (اتوماسیون هوشمند)</h2>
+            <div class="critical-grid">
+                <div class="critical-card">
+                    <h3>مرحله ۱: پایه</h3>
+                    <ul>
+                        <li>فرم‌ها، SMS، Google Sheets.</li>
+                    </ul>
+                </div>
+                <div class="critical-card">
+                    <h3>مرحله ۲: هوش ساده</h3>
+                    <ul>
+                        <li>Chatbot GPT-4، Predictive Demand.</li>
+                    </ul>
+                </div>
+                <div class="critical-card">
+                    <h3>مرحله ۳: پیشرفته</h3>
+                    <ul>
+                        <li>Decision Making، Fleet Management.</li>
+                    </ul>
+                </div>
+                <div class="critical-card">
+                    <h3>مرحله ۴: کامل</h3>
+                    <ul>
+                        <li>Autonomous Ops، Fraud Detection.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div id="financial" class="section-title">💵 جدول مالی خلاصه</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>مرحله</th>
+                    <th>زمان</th>
+                    <th>سرمایه</th>
+                    <th>درآمد ماهانه</th>
+                    <th>سود خالص</th>
+                    <th>ارزش‌گذاری</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>۱</td>
+                    <td>۰-۶م</td>
+                    <td>$۱۰K</td>
+                    <td class="highlight-value">$۵۰K</td>
+                    <td>$۱۲.۵K</td>
+                    <td>$۲۰۰K</td>
+                </tr>
+                <tr>
+                    <td>۲</td>
+                    <td>۷-۱۸م</td>
+                    <td>$۱۵۰K</td>
+                    <td class="highlight-value">$۲۰۰K</td>
+                    <td>$۴۰K</td>
+                    <td>$۲M</td>
+                </tr>
+                <tr>
+                    <td>۳</td>
+                    <td>۱۹-۳۰م</td>
+                    <td>$۱M</td>
+                    <td class="highlight-value">$۶۰۰K</td>
+                    <td>$۱۲۰K</td>
+                    <td>$۱۵M</td>
+                </tr>
+                <tr>
+                    <td>۴</td>
+                    <td>۳۱+م</td>
+                    <td>$۵M</td>
+                    <td class="highlight-value">$۲M+</td>
+                    <td>$۴۰۰K</td>
+                    <td>$۱۰۰M+</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div id="critical" class="section-title">🔥 فاکتورهای بحرانی</div>
+        <div class="section">
+            <div class="critical-grid">
+                <div class="critical-card">
+                    <h3>👥 تیم</h3>
+                    <ul>
+                        <li>از ۳ نفر به ۱۰۰+ (CTO/COO اضافه کن).</li>
+                    </ul>
+                </div>
+                <div class="critical-card">
+                    <h3>⚠️ ریسک‌ها</h3>
+                    <ul>
+                        <li>رقابت (Uber)، قوانین، هزینه‌ها.</li>
+                    </ul>
+                </div>
+                <div class="critical-card">
+                    <h3>🎯 مزایا</h3>
+                    <ul>
+                        <li>Niche B2B، AI-First، White-label.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div id="plan" class="section-title">⚡ پلان ۳۰ روزه فوری</div>
+        <div class="section">
+            <ul>
+                <li><strong>هفته ۱:</strong> ثبت شرکت، بیمه، تست AI.</li>
+                <li><strong>هفته ۲:</strong> لیست ۱۰۰ فروشگاه، Pitch Deck.</li>
+                <li><strong>هفته ۳:</strong> Cold Call، ۳-۵ قرارداد.</li>
+                <li><strong>هفته ۴:</strong> ۱۰ تحویل/روز، فیدبک.</li>
+            </ul>
+        </div>
+        
+        <section id="cta" class="final-cta">
+            <h2>💎 پیام نهایی</h2>
+            <p>
+                این roadmap عملی و scalableه – از bootstrap شروع می‌شه و با funding رشد می‌کنه. اگه جزئیات بیشتری می‌خوای (مثل مدل مالی دقیق یا استراتژی فروش)، بگو! حالا وقتشه: <span class="highlight">اقدام کن، اولین مشتری رو بگیر. 🚀 💎</span>
+            </p>
+        </section>
+    </div>
+    <script>
+        function toggleNav() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+        
+        function setActive(link) {
+            document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+            link.classList.add('active');
+            document.getElementById('navMenu').classList.remove('active');
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

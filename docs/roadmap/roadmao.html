@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topping Courier - نقشه راه امپراتوری</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+       
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+            background: #0B0E11;
+            color: #EAECEF;
+            direction: rtl;
+            min-height: 100vh;
+        }
+       
+        .header {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border-bottom: 1px solid #2B3139;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+       
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+       
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #F0B90B 0%, #FCD535 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0B0E11;
+        }
+       
+        .logo-text h1 {
+            font-size: 20px;
+            color: #F0B90B;
+            font-weight: 600;
+        }
+       
+        .logo-text p {
+            font-size: 12px;
+            color: #848E9C;
+            margin-top: 2px;
+        }
+       
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+       
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #EAECEF;
+            font-size: 18px;
+            cursor: pointer;
+        }
+       
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            direction: rtl;
+        }
+       
+        .nav-menu li a {
+            color: #848E9C;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+       
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: #F0B90B;
+            background: rgba(240, 185, 11, 0.1);
+        }
+       
+        .header-stats {
+            display: flex;
+            gap: 30px;
+        }
+       
+        .stat-item {
+            text-align: left;
+        }
+       
+        .stat-label {
+            font-size: 11px;
+            color: #848E9C;
+            margin-bottom: 4px;
+        }
+       
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0ECB81;
+        }
+       
+        .stat-value.red {
+            color: #F6465D;
+        }
+       
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+        }
+       
+        .hero {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border: 1px solid #2B3139;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #F0B90B 0%, #0ECB81 50%, #3861FB 100%);
+        }
+       
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #EAECEF;
+            margin-bottom: 15px;
+        }
+       
+        .hero .subtitle {
+            font-size: 16px;
+            color: #848E9C;
+            line-height: 1.8;
+        }
+       
+        .hero .highlight {
+            color: #F0B90B;
+            font-weight: 600;
+        }
+       
+        .vision-card {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-right: 3px solid #F0B90B;
+        }
+       
+        .vision-card h2 {
+            font-size: 20px;
+            color: #F0B90B;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+       
+        .vision-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #B7BDC6;
+        }
+       
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+       
+        .arch-card {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+       
+        .arch-card:hover {
+            border-color: #F0B90B;
+            transform: translateY(-2px);
+        }
+       
+        .arch-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+       
+        .arch-card h3 {
+            font-size: 16px;
+            color: #EAECEF;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+       
+        .arch-card p {
+            font-size: 14px;
+            color: #848E9C;
+            line-height: 1.6;
+        }
+       
+        .section-title {
+            font-size: 24px;
+            color: #EAECEF;
+            margin: 40px 0 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: linear-gradient(180deg, #F0B90B 0%, #0ECB81 100%);
+            border-radius: 2px;
+        }
+       
+        .timeline {
+            position: relative;
+        }
+       
+        .phase {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+       
+        .phase:hover {
+            border-color: #F0B90B;
+        }
+       
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #2B3139;
+        }
+       
+        .phase-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+       
+        .phase-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #F0B90B 0%, #FCD535 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0B0E11;
+        }
+       
+        .phase-name {
+            font-size: 20px;
+            color: #EAECEF;
+            font-weight: 600;
+        }
+       
+        .phase-duration {
+            background: #2B3139;
+            color: #B7BDC6;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+       
+        .phase-goal {
+            background: rgba(14, 203, 129, 0.1);
+            border: 1px solid rgba(14, 203, 129, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+       
+        .phase-goal strong {
+            color: #0ECB81;
+            font-size: 14px;
+        }
+       
+        .phase-goal p {
+            color: #B7BDC6;
+            font-size: 14px;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+       
+        .actions {
+            margin: 20px 0;
+        }
+       
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(43, 49, 57, 0.3);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+       
+        .action-item:hover {
+            background: rgba(43, 49, 57, 0.6);
+        }
+       
+        .action-bullet {
+            width: 6px;
+            height: 6px;
+            background: #F0B90B;
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+       
+        .action-item span {
+            font-size: 14px;
+            color: #B7BDC6;
+            line-height: 1.6;
+        }
+       
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+       
+        .metric {
+            background: rgba(43, 49, 57, 0.5);
+            border: 1px solid #2B3139;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+       
+        .metric-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #F0B90B;
+            margin-bottom: 5px;
+        }
+       
+        .metric-label {
+            font-size: 12px;
+            color: #848E9C;
+        }
+       
+        .success-box {
+            background: rgba(14, 203, 129, 0.05);
+            border: 1px solid rgba(14, 203, 129, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+       
+        .success-box h4 {
+            color: #0ECB81;
+            font-size: 15px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+       
+        .success-box ul {
+            list-style: none;
+            padding: 0;
+        }
+       
+        .success-box li {
+            color: #B7BDC6;
+            font-size: 14px;
+            padding: 6px 0;
+            padding-right: 20px;
+            position: relative;
+        }
+       
+        .success-box li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #0ECB81;
+            font-weight: bold;
+        }
+       
+        .ai-section {
+            background: linear-gradient(135deg, rgba(56, 97, 251, 0.1) 0%, rgba(14, 203, 129, 0.1) 100%);
+            border: 1px solid rgba(56, 97, 251, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+       
+        .ai-section h2 {
+            color: #3861FB;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+       
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+       
+        .ai-card {
+            background: rgba(24, 26, 32, 0.8);
+            border: 1px solid #2B3139;
+            border-radius: 10px;
+            padding: 20px;
+        }
+       
+        .ai-card h3 {
+            color: #EAECEF;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+       
+        .ai-card ul {
+            list-style: none;
+            padding: 0;
+        }
+       
+        .ai-card li {
+            color: #B7BDC6;
+            font-size: 13px;
+            padding: 6px 0;
+            padding-right: 18px;
+            position: relative;
+        }
+       
+        .ai-card li::before {
+            content: '•';
+            position: absolute;
+            right: 0;
+            color: #3861FB;
+        }
+       
+        .table-container {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+       
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+       
+        th {
+            background: #0B0E11;
+            color: #848E9C;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #2B3139;
+        }
+       
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #2B3139;
+            color: #B7BDC6;
+            font-size: 14px;
+        }
+       
+        tr:last-child td {
+            border-bottom: none;
+        }
+       
+        tr:hover {
+            background: rgba(43, 49, 57, 0.3);
+        }
+       
+        .highlight-value {
+            color: #0ECB81;
+            font-weight: 600;
+        }
+       
+        .action-plan {
+            background: linear-gradient(135deg, rgba(240, 185, 11, 0.1) 0%, rgba(252, 213, 53, 0.1) 100%);
+            border: 1px solid rgba(240, 185, 11, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+       
+        .action-plan h2 {
+            color: #F0B90B;
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+       
+        .weeks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+       
+        .week-card {
+            background: rgba(24, 26, 32, 0.8);
+            border: 1px solid #2B3139;
+            border-radius: 10px;
+            padding: 20px;
+        }
+       
+        .week-card h3 {
+            color: #F0B90B;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2B3139;
+        }
+       
+        .week-card ul {
+            list-style: none;
+            padding: 0;
+        }
+       
+        .week-card li {
+            color: #B7BDC6;
+            font-size: 13px;
+            padding: 8px 0;
+            padding-right: 20px;
+            position: relative;
+        }
+       
+        .week-card li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #0ECB81;
+            font-size: 11px;
+        }
+       
+        .critical-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+       
+        .critical-card {
+            background: #181A20;
+            border: 1px solid #2B3139;
+            border-radius: 12px;
+            padding: 25px;
+        }
+       
+        .critical-card h3 {
+            color: #EAECEF;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2B3139;
+        }
+       
+        .critical-card p, .critical-card li {
+            color: #B7BDC6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+       
+        .critical-card ul {
+            padding-right: 20px;
+        }
+       
+        .final-cta {
+            background: linear-gradient(135deg, #181A20 0%, #0B0E11 100%);
+            border: 1px solid #F0B90B;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+       
+        .final-cta h2 {
+            color: #F0B90B;
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+       
+        .final-cta p {
+            color: #B7BDC6;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+       
+        .final-cta .highlight {
+            color: #0ECB81;
+            font-weight: 600;
+            font-size: 18px;
+        }
+       
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+           
+            .header-nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+           
+            .nav-toggle {
+                display: block;
+            }
+           
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                background: #181A20;
+                padding: 15px;
+                border-radius: 8px;
+                border: 1px solid #2B3139;
+            }
+           
+            .nav-menu.active {
+                display: flex;
+            }
+           
+            .header-stats {
+                gap: 15px;
+                order: 2;
+            }
+           
+            .container {
+                padding: 20px;
+            }
+           
+            .hero h1 {
+                font-size: 24px;
+            }
+           
+            .architecture-grid,
+            .ai-grid,
+            .weeks-grid,
+            .critical-section {
+                grid-template-columns: 1fr;
+            }
+           
+            .section-title {
+                font-size: 20px;
+            }
+        }
+       
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+       
+        .badge-success {
+            background: rgba(14, 203, 129, 0.2);
+            color: #0ECB81;
+        }
+       
+        .badge-warning {
+            background: rgba(240, 185, 11, 0.2);
+            color: #F0B90B;
+        }
+       
+        .badge-info {
+            background: rgba(56, 97, 251, 0.2);
+            color: #3861FB;
+        }
+    </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <div class="logo-text">
+                <h1>Topping Courier</h1>
+                <p>NAS Empire Roadmap</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-toggle" onclick="toggleNav()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" onclick="setActive(this)">خانه</a></li>
+                <li><a href="#vision" onclick="setActive(this)">چشم‌انداز</a></li>
+                <li><a href="#architecture" onclick="setActive(this)">معماری</a></li>
+                <li><a href="#timeline" onclick="setActive(this)">مراحل</a></li>
+                <li><a href="#ai" onclick="setActive(this)">هوش مصنوعی</a></li>
+                <li><a href="#investment" onclick="setActive(this)">سرمایه</a></li>
+                <li><a href="#critical" onclick="setActive(this)">بحرانی</a></li>
+                <li><a href="#action-plan" onclick="setActive(this)">پلان</a></li>
+                <li><a href="#final-cta" onclick="setActive(this)">نهایی</a></li>
+            </ul>
+        </nav>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="stat-label">Target Revenue</div>
+                <div class="stat-value">$25M/year</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Timeline</div>
+                <div class="stat-value">36-48 ماه</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Valuation Goal</div>
+                <div class="stat-value">$100M+</div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <section id="hero" class="hero">
+            <h1>🌐 نقشه راه امپراتوری لجستیک Topping Courier</h1>
+            <p class="subtitle">
+                از <span class="highlight">Toronto Hub</span> تا <span class="highlight">امپراتوری جهانی</span>
+                - ترکیب عملیات هوشمند، شبکه نمایندگی، و هوش مصنوعی پیشرفته
+            </p>
+        </section>
+        <section id="vision" class="vision-card">
+            <h2>🧠 چشم‌انداز کلی: از Toronto تا جهان</h2>
+            <p>
+                ما با یک هاب مرکزی قدرتمند در Toronto شروع می‌کنیم و آن را به مغز امپراتوری کانادا تبدیل می‌کنیم.
+                سپس با استفاده از شبکه هوشمند AI و سیستم NAS، بدون حضور فیزیکی، به ۱۰ کشور جهان خدمات می‌دهیم.
+                بدون وابستگی به انسان. با سیستم، شبکه و هوش مصنوعی.
+            </p>
+        </section>
+        <div id="architecture" class="section-title">🧱 معماری سیستم NAS</div>
+        <div class="architecture-grid">
+            <div class="arch-card">
+                <div class="icon">🏛️</div>
+                <h3>Toronto Core Hub</h3>
+                <p>مغز مرکزی امپراتوری که تمام عملیات از اینجا کنترل می‌شود</p>
+            </div>
+            <div class="arch-card">
+                <div class="icon">🗺️</div>
+                <h3>Multi-Node Network</h3>
+                <p>شهرهای مختلف متصل به هاب مرکزی با عملیات مستقل</p>
+            </div>
+            <div class="arch-card">
+                <div class="icon">🤝</div>
+                <h3>Agent System</h3>
+                <p>شرکای محلی که عملیات را در هر Node اجرا می‌کنند</p>
+            </div>
+            <div class="arch-card">
+                <div class="icon">🤖</div>
+                <h3>AI Engine</h3>
+                <p>هوش مصنوعی برای تصمیم‌گیری، مسیریابی و قیمت‌گذاری خودکار</p>
+            </div>
+            <div class="arch-card">
+                <div class="icon">📊</div>
+                <h3>NAS Matrix</h3>
+                <p>داشبورد جهانی برای مانیتورینگ real-time</p>
+            </div>
+            <div class="arch-card">
+                <div class="icon">🌐</div>
+                <h3>Global API</h3>
+                <p>اتصال به پلتفرم‌های جهانی لجستیک</p>
+            </div>
+        </div>
+        <div id="timeline" class="section-title">📍 مراحل توسعه</div>
+       
+        <div class="timeline">
+            <!-- Phase 1 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-title">
+                        <div class="phase-number">1</div>
+                        <div>
+                            <div class="phase-name">ساخت هاب مرکزی Toronto</div>
+                            <span class="badge badge-warning">فعال</span>
+                        </div>
+                    </div>
+                    <div class="phase-duration">ماه ۱-۶</div>
+                </div>
+                <div class="phase-goal">
+                    <strong>🎯 هدف:</strong>
+                    <p>ساخت قوی‌ترین Node در Toronto + تست مدل NAS + اثبات سودآوری</p>
+                </div>
+                <div class="actions">
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>شروع با جاده باریک:</strong> یک محله در Toronto (North York)</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>جذب ۵-۱۰ فروشگاه B2B:</strong> لباس، رستوران، محصولات محلی</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>راه‌اندازی پلتفرم AI:</strong> استفاده از سیستم هوشمندی که ساخته شده</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>گسترش به ۳ منطقه:</strong> Downtown, Mississauga, Scarborough</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>استخدام ۲-۳ نماینده:</strong> مدیریت عملیات هر منطقه</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>تست AI:</strong> Route Optimization, Auto-Dispatch, Chatbot</span>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">50+</div>
+                        <div class="metric-label">سفارش/روز</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$50K</div>
+                        <div class="metric-label">درآمد ماهانه</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">30+</div>
+                        <div class="metric-label">فروشگاه فعال</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">Sub-Node</div>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h4>✅ شرایط عبور به مرحله بعد</h4>
+                    <ul>
+                        <li>درآمد ماهانه $50K+ با سود خالص ۲۵٪</li>
+                        <li>۳ منطقه فعال در GTA</li>
+                        <li>پلتفرم AI عملیاتی شده</li>
+                        <li>Customer Retention > ۷۰٪</li>
+                        <li>NAS Playbook مستندسازی شده</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Phase 2 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-title">
+                        <div class="phase-number">2</div>
+                        <div>
+                            <div class="phase-name">تسخیر کانادا با نمایندگی</div>
+                            <span class="badge badge-info">برنامه‌ریزی</span>
+                        </div>
+                    </div>
+                    <div class="phase-duration">ماه ۷-۱۸</div>
+                </div>
+                <div class="phase-goal">
+                    <strong>🎯 هدف:</strong>
+                    <p>تبدیل کانادا به پایتخت امپراتوری + واگذاری نمایندگی به شهرهای اصلی</p>
+                </div>
+                <div class="actions">
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>انتخاب شهرها:</strong> Vancouver, Montreal, Calgary, Ottawa, Edmonton</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>مدل نمایندگی:</strong> واگذاری Node با مدل ۸۰/۲۰ (۸۰٪ نماینده، ۲۰٪ Hub)</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>آموزش آنلاین:</strong> NAS Academy برای نمایندگان</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>اتصال به Toronto Hub:</strong> کنترل مرکزی تمام Nodeها</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>جذب Seed Funding:</strong> $500K-$1M</span>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">300+</div>
+                        <div class="metric-label">سفارش/روز</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$200K</div>
+                        <div class="metric-label">درآمد ماهانه</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">5</div>
+                        <div class="metric-label">شهر فعال</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">15</div>
+                        <div class="metric-label">نماینده</div>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h4>✅ شرایط عبور به مرحله بعد</h4>
+                    <ul>
+                        <li>۵ شهر اصلی کانادا فعال</li>
+                        <li>درآمد کل ماهانه $200K+</li>
+                        <li>نمایندگان مستقل عملیات را اجرا می‌کنند</li>
+                        <li>AI تمام Nodeها را کنترل می‌کند</li>
+                        <li>NPS > ۵۰، Retention > ۷۵٪</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Phase 3 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-title">
+                        <div class="phase-number">3</div>
+                        <div>
+                            <div class="phase-name">پرش مستقیم به جهان</div>
+                            <span class="badge badge-info">آینده</span>
+                        </div>
+                    </div>
+                    <div class="phase-duration">ماه ۱۹-۳۰</div>
+                </div>
+                <div class="phase-goal">
+                    <strong>🎯 هدف:</strong>
+                    <p>اتصال Toronto Hub به ۳-۵ کشور کلیدی + ارائه خدمات بین‌المللی</p>
+                </div>
+                <div class="actions">
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>کشورهای Target:</strong> USA (NYC), UK (London), UAE (Dubai), Germany (Berlin)</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>اتصال API جهانی:</strong> FedEx, DHL, UPS, Aramex</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>Hub بین‌المللی:</strong> یک Hub در اروپا (Berlin)</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>نمایندگی محلی:</strong> شرکای محلی در هر کشور</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>کنترل از Toronto:</strong> عملیات بین‌المللی از Hub مرکزی</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>Series A Funding:</strong> $3M-$5M</span>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">1000+</div>
+                        <div class="metric-label">سفارش/روز</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$600K</div>
+                        <div class="metric-label">درآمد ماهانه</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">5</div>
+                        <div class="metric-label">کشور فعال</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">30+</div>
+                        <div class="metric-label">نماینده جهانی</div>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h4>✅ شرایط عبور به مرحله بعد</h4>
+                    <ul>
+                        <li>۵ کشور با عملیات فعال روزانه</li>
+                        <li>درآمد سالیانه $7M+</li>
+                        <li>حداقل ۱ Hub بین‌المللی فعال</li>
+                        <li>AI مسیرهای بین‌المللی را مدیریت می‌کند</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Phase 4 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-title">
+                        <div class="phase-number">4</div>
+                        <div>
+                            <div class="phase-name">امپراتوری جهانی</div>
+                            <span class="badge badge-success">هدف نهایی</span>
+                        </div>
+                    </div>
+                    <div class="phase-duration">ماه ۳۱-۴۸+</div>
+                </div>
+                <div class="phase-goal">
+                    <strong>🎯 هدف:</strong>
+                    <p>برند جهانی + اتوماسیون ۱۰۰٪ + آماده‌سازی IPO</p>
+                </div>
+                <div class="actions">
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>توسعه به ۱۰+ کشور:</strong> پوشش ۳ قاره</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>Franchise جهانی:</strong> مدل استاندارد نمایندگی</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>اتوماسیون کامل:</strong> بدون نیاز به دخالت انسانی</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>SaaS Platform:</strong> ارائه به برندهای دیگر</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>NAS Matrix جهانی:</strong> کنترل real-time از Toronto</span>
+                    </div>
+                    <div class="action-item">
+                        <div class="action-bullet"></div>
+                        <span><strong>IPO/Acquisition:</strong> Valuation $100M+</span>
+                    </div>
+                </div>
+                <div class="metrics">
+                    <div class="metric">
+                        <div class="metric-value">5K+</div>
+                        <div class="metric-label">سفارش/روز</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">$2M+</div>
+                        <div class="metric-label">درآمد ماهانه</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">10+</div>
+                        <div class="metric-label">کشور</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">100+</div>
+                        <div class="metric-label">نماینده</div>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h4>🏆 دستاوردهای نهایی</h4>
+                    <ul>
+                        <li>حضور در ۱۰+ کشور با عملیات پایدار</li>
+                        <li>درآمد سالیانه $25M+</li>
+                        <li>Valuation $100M+ برای IPO</li>
+                        <li>برند جهانی شناخته‌شده</li>
+                        <li>سیستم خودکار بدون وابستگی</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <section id="ai" class="ai-section">
+            <h2>🤖 تکامل اتوماسیون هوشمند</h2>
+            <div class="ai-grid">
+                <div class="ai-card">
+                    <h3>مرحله ۱: اتوماسیون پایه</h3>
+                    <ul>
+                        <li>فرم سفارش خودکار</li>
+                        <li>ایمیل و SMS اتوماتیک</li>
+                        <li>Google Sheets به عنوان دیتابیس</li>
+                        <li>Zapier برای اتصالات</li>
+                        <li>ردیابی ساده سفارشات</li>
+                    </ul>
+                </div>
+               
+                <div class="ai-card">
+                    <h3>مرحله ۲: هوش پایه</h3>
+                    <ul>
+                        <li>Chatbot پشتیبانی (GPT-4)</li>
+                        <li>Route Optimization ML</li>
+                        <li>Predictive Demand</li>
+                        <li>Dynamic Pricing</li>
+                        <li>Auto-Dispatch</li>
+                    </ul>
+                </div>
+               
+                <div class="ai-card">
+                    <h3>مرحله ۳: هوش پیشرفته</h3>
+                    <ul>
+                        <li>AI Decision Making</li>
+                        <li>Demand Forecasting</li>
+                        <li>Customer Segmentation</li>
+                        <li>Real-time Fleet Management</li>
+                        <li>Multi-language Support</li>
+                    </ul>
+                </div>
+               
+                <div class="ai-card">
+                    <h3>مرحله ۴: AI کامل</h3>
+                    <ul>
+                        <li>Autonomous Operations</li>
+                        <li>AI Agent Management</li>
+                        <li>Self-optimizing System</li>
+                        <li>Fraud Detection</li>
+                        <li>Global AI Coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <div id="investment" class="section-title">💵 جدول سرمایه‌گذاری و درآمد</div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>مرحله</th>
+                        <th>زمان</th>
+                        <th>سرمایه</th>
+                        <th>درآمد ماهانه</th>
+                        <th>سود خالص</th>
+                        <th>Valuation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>مرحله ۱</strong></td>
+                        <td>۰-۶ ماه</td>
+                        <td>$10,000</td>
+                        <td class="highlight-value">$50,000</td>
+                        <td>$12,500</td>
+                        <td>$200K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مرحله ۲</strong></td>
+                        <td>۷-۱۸ ماه</td>
+                        <td>$150,000</td>
+                        <td class="highlight-value">$200,000</td>
+                        <td>$40,000</td>
+                        <td>$2M</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مرحله ۳</strong></td>
+                        <td>۱۹-۳۰ ماه</td>
+                        <td>$1,000,000</td>
+                        <td class="highlight-value">$600,000</td>
+                        <td>$120,000</td>
+                        <td>$15M</td>
+                    </tr>
+                    <tr>
+                        <td><strong>مرحله ۴</strong></td>
+                        <td>۳۱-۴۸+ ماه</td>
+                        <td>$5,000,000</td>
+                        <td class="highlight-value">$2,000,000</td>
+                        <td>$400,000</td>
+                        <td>$100M+</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="critical" class="section-title">🔥 فاکتورهای بحرانی موفقیت</div>
+        <div class="critical-section">
+            <div class="critical-card">
+                <h3>💰 سرمایه‌گذاری</h3>
+                <p style="line-height: 2;">
+                    <strong>مرحله ۱:</strong> $5K-$10K Bootstrap<br>
+                    <strong>مرحله ۲:</strong> $100K-$250K Pre-Seed<br>
+                    <strong>مرحله ۳:</strong> $500K-$1M Seed<br>
+                    <strong>مرحله ۴:</strong> $3M-$5M Series A<br>
+                    <strong>Total:</strong> ~$15M-$20M
+                </p>
+            </div>
+           
+            <div class="critical-card">
+                <h3>👥 تیم‌سازی</h3>
+                <p style="line-height: 2;">
+                    <strong>ماه ۱-۶:</strong> تو + ۲ نماینده<br>
+                    <strong>ماه ۷-۱۸:</strong> ۱۵ نفر (+ CTO)<br>
+                    <strong>ماه ۱۹-۳۰:</strong> ۳۵ نفر (+ COO, CFO)<br>
+                    <strong>ماه ۳۱+:</strong> ۱۰۰+ تیم جهانی
+                </p>
+            </div>
+           
+            <div class="critical-card">
+                <h3>⚠️ ریسک‌ها</h3>
+                <ul>
+                    <li>رقابت با Uber/DoorDash</li>
+                    <li>وابستگی به نمایندگان</li>
+                    <li>قوانین متغیر</li>
+                    <li>هزینه‌های عملیاتی</li>
+                    <li>چالش‌های بین‌المللی</li>
+                </ul>
+            </div>
+           
+            <div class="critical-card">
+                <h3>🎯 مزیت رقابتی</h3>
+                <ul>
+                    <li>Niche B2B فقط</li>
+                    <li>SLA تضمینی ۹۵٪</li>
+                    <li>AI-First Platform</li>
+                    <li>White-label Solution</li>
+                    <li>NAS Method Unique</li>
+                </ul>
+            </div>
+        </div>
+        <section id="action-plan" class="action-plan">
+            <h2>⚡ پلان اجرایی ۳۰ روز آینده</h2>
+            <div class="weeks-grid">
+                <div class="week-card">
+                    <h3>📅 هفته ۱: آماده‌سازی</h3>
+                    <ul>
+                        <li>ثبت شرکت Ontario</li>
+                        <li>اخذ GST/HST Number</li>
+                        <li>حساب بانکی تجاری</li>
+                        <li>بیمه Liability</li>
+                        <li>تست پلتفرم AI</li>
+                    </ul>
+                </div>
+               
+                <div class="week-card">
+                    <h3>📅 هفته ۲: تحقیق</h3>
+                    <ul>
+                        <li>لیست ۱۰۰ فروشگاه</li>
+                        <li>تحلیل رقبا</li>
+                        <li>قیمت‌گذاری ($8-$15)</li>
+                        <li>Pitch Deck</li>
+                        <li>لندینگ پیج</li>
+                    </ul>
+                </div>
+               
+                <div class="week-card">
+                    <h3>📅 هفته ۳: فروش</h3>
+                    <ul>
+                        <li>Cold Call ۵۰ فروشگاه</li>
+                        <li>۱۰ جلسه</li>
+                        <li>۳-۵ قرارداد</li>
+                        <li>استخدام راننده</li>
+                        <li>اولین تحویل</li>
+                    </ul>
+                </div>
+               
+                <div class="week-card">
+                    <h3>📅 هفته ۴: عملیات</h3>
+                    <ul>
+                        <li>۱۰ تحویل/روز</li>
+                        <li>جمع‌آوری فیدبک</li>
+                        <li>بهینه‌سازی</li>
+                        <li>تنظیم AI</li>
+                        <li>برنامه ماه ۲</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section id="final-cta" class="final-cta">
+            <h2>💎 پیام نهایی</h2>
+            <p>
+                تفاوت بین <strong>خواب دیدن</strong> و <strong>ساختن امپراتوری</strong> فقط یک چیزه:<br>
+                <span class="highlight">اقدام کردن. همین الان. نه فردا.</span>
+            </p>
+            <p>
+                تو پلتفرم AI داری. تو چشم‌انداز داری. تو NAS Method رو ساختی.<br>
+                حالا فقط یک چیز کمه: <strong>اولین مشتری</strong>.
+            </p>
+            <p class="highlight" style="font-size: 20px; margin-top: 20px;">
+                برو و بساز. 🚀
+            </p>
+        </section>
+        <div id="next-steps" style="background: #181A20; border: 1px solid #2B3139; border-radius: 12px; padding: 30px; text-align: center; margin-top: 30px;">
+            <h3 style="color: #F0B90B; font-size: 20px; margin-bottom: 15px;">📞 بعدش چی؟</h3>
+            <p style="color: #B7BDC6; font-size: 14px; line-height: 2;">
+                اگه می‌خوای جزئیات بیشتر:<br>
+                • استراتژی فروش B2B<br>
+                • معماری فنی پلتفرم AI<br>
+                • Pitch Deck سرمایه‌گذار<br>
+                • قراردادهای نمایندگی<br>
+                • مدل مالی دقیق‌تر<br><br>
+                <strong style="color: #F0B90B;">فقط بگو کدومش رو می‌خوای! 💪</strong>
+            </p>
+        </div>
+    </div>
+    <script>
+        function toggleNav() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('active');
+        }
+        
+        function setActive(link) {
+            // Remove active class from all links
+            document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+            // Add active to clicked
+            link.classList.add('active');
+            // Close mobile menu if open
+            document.getElementById('navMenu').classList.remove('active');
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

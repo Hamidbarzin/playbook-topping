@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topping NFC — Developer Handover Summary</title>
+  <style>
+    :root{
+      --bg:#f7f2ea;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --gold:#d99a13;
+      --dark:#101827;
+      --line:#e5e7eb;
+      --ok:#0f766e;
+      --warn:#b45309;
+      --bad:#b91c1c;
+      --code:#0f172a;
+    }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height:1.8;
+    }
+    .wrap{max-width:1050px;margin:0 auto;padding:28px;}
+    .hero{
+      background:linear-gradient(135deg,#111827,#2b2111);
+      color:white;
+      border-radius:24px;
+      padding:32px;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+    }
+    .hero h1{margin:0 0 8px;font-size:30px;}
+    .hero p{margin:0;color:#e5e7eb;}
+    .badge{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      background:rgba(217,154,19,.18);
+      color:#ffd166;
+      font-size:12px;
+      margin-bottom:12px;
+      border:1px solid rgba(217,154,19,.35);
+    }
+    section{
+      background:var(--card);
+      margin-top:18px;
+      border-radius:20px;
+      padding:24px;
+      border:1px solid var(--line);
+      box-shadow:0 8px 22px rgba(15,23,42,.05);
+    }
+    h2{margin:0 0 14px;font-size:22px;color:#111827;border-bottom:1px solid var(--line);padding-bottom:10px;}
+    h3{margin:18px 0 8px;font-size:17px;color:#111827;}
+    table{width:100%;border-collapse:collapse;margin:12px 0;direction:ltr;text-align:left;}
+    th,td{border:1px solid var(--line);padding:10px;vertical-align:top;}
+    th{background:#f9fafb;color:#111827;}
+    .rtl-table{direction:rtl;text-align:right;}
+    code,pre{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    pre{
+      direction:ltr;
+      text-align:left;
+      background:var(--code);
+      color:#e5e7eb;
+      padding:14px;
+      border-radius:14px;
+      overflow:auto;
+      line-height:1.55;
+      font-size:13px;
+    }
+    .ok{border-right:5px solid var(--ok);}
+    .warn{border-right:5px solid var(--warn);}
+    .bad{border-right:5px solid var(--bad);}
+    .note{
+      background:#fffbeb;
+      border:1px solid #fde68a;
+      color:#78350f;
+      border-radius:14px;
+      padding:14px;
+      margin:12px 0;
+    }
+    .success{
+      background:#ecfdf5;
+      border:1px solid #99f6e4;
+      color:#064e3b;
+      border-radius:14px;
+      padding:14px;
+      margin:12px 0;
+    }
+    ul{margin-top:8px;}
+    .small{font-size:13px;color:var(--muted);}
+    .ltr{direction:ltr;text-align:left;}
+    .footer{font-size:12px;color:#6b7280;text-align:center;margin:24px 0;}
+    .checklist li{margin-bottom:8px;}
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">Topping Courier / Topping NFC — Technical Handover</div>
+    <h1>خلاصه کامل پروژه NFC، جریان کاری، دیتابیس، لینک تنظیمات و نکات تحویل به دولوپر</h1>
+    <p>این سند برای این است که هر دولوپری وارد پروژه شد، سریع بفهمد سیستم برای چیست، چه مشکلی داشتیم، چه چیزهایی درست شد، و برای ادامه توسعه چه دسترسی‌ها و اطلاعاتی لازم است.</p>
+    <p class="small">Generated: 2026-04-25</p>
+  </div>
+
+  <section class="ok">
+    <h2>1) هدف اصلی سیستم چیست؟</h2>
+    <p>
+      این سیستم برای مدیریت کارت‌های NFC برند Topping Courier ساخته شده است. هدف این است که شرکت بتواند کارت NFC خام/گیفت به مشتری بدهد، مشتری کارت را با گوشی اسکن کند، یک فرم تنظیمات برایش باز شود، اطلاعات خودش را وارد کند، و بعد از ذخیره، همان کارت تبدیل به پروفایل عمومی مشتری شود.
+    </p>
+    <p>
+      این flow برای بازاریابی، هدیه دادن کارت به مشتریان ناشناس، جمع‌آوری اطلاعات مشتری، و ساخت سریع پروفایل عمومی NFC استفاده می‌شود.
+    </p>
+    <div class="success">
+      نتیجه نهایی که به آن رسیدیم: لینک settings درست شد، API با token درست جواب می‌دهد، صفحه customer settings باز می‌شود، و مشکل اصلی باقی‌مانده مربوط به دکمه Copy settings URL در Admin بود که روی آن کار شد تا token واقعی را کپی کند نه مقدار placeholder مثل TOKEN.
+    </div>
+  </section>
+
+  <section>
+    <h2>2) جریان درست کاری کارت NFC</h2>
+    <ol>
+      <li>ادمین داخل پنل کارت جدید ایجاد می‌کند؛ مثلاً <code>c1040</code>.</li>
+      <li>روی کارت NFC با NFC Tools لینک claim نوشته می‌شود:
+        <pre>http://nfc-lab.toppingcourier.ca/api/client-access/claim/c1040</pre>
+      </li>
+      <li>مشتری کارت را اسکن می‌کند.</li>
+      <li>اگر کارت هنوز تکمیل نشده باشد، backend باید redirect کند به لینک settings:
+        <pre>http://nfc-lab.toppingcourier.ca/settings/c1040?token=PRIVATE_SETTINGS_TOKEN</pre>
+      </li>
+      <li>مشتری فرم را پر می‌کند و Save changes می‌زند.</li>
+      <li>بعد از ذخیره، کارت claimed/completed می‌شود و از آن به بعد scan کارت باید به public profile برود:
+        <pre>http://nfc-lab.toppingcourier.ca/u/nfc-c1040</pre>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>3) لینک‌های اصلی سیستم</h2>
+    <table>
+      <thead>
+        <tr><th>نوع لینک</th><th>فرمت</th><th>کاربرد</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>NFC Claim Link</td>
+          <td><code>http://nfc-lab.toppingcourier.ca/api/client-access/claim/c1040</code></td>
+          <td>این لینکی است که روی کارت NFC نوشته می‌شود.</td>
+        </tr>
+        <tr>
+          <td>Customer Settings Link</td>
+          <td><code>http://nfc-lab.toppingcourier.ca/settings/c1040?token=TOKEN</code></td>
+          <td>مشتری با این لینک اطلاعات کارت خودش را ویرایش و ذخیره می‌کند.</td>
+        </tr>
+        <tr>
+          <td>Public Profile</td>
+          <td><code>http://nfc-lab.toppingcourier.ca/u/nfc-c1040</code></td>
+          <td>بعد از تکمیل فرم، کارت باید به این صفحه عمومی برود.</td>
+        </tr>
+        <tr>
+          <td>Admin NFC Cards</td>
+          <td><code>http://nfc-lab.toppingcourier.ca/admin/nfc-cards</code></td>
+          <td>مدیریت کارت‌ها، copy لینک‌ها، وضعیت کارت، note و status.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="warn">
+    <h2>4) مشکل اصلی که حل شد</h2>
+    <p>
+      مشکل اصلی این بود که دکمه <b>Copy settings URL</b> در صفحه Admin یا فعال نبود، یا لینک اشتباه کپی می‌کرد. بعضی وقت‌ها لینک به جای token واقعی، این را می‌ساخت:
+    </p>
+    <pre>http://nfc-lab.toppingcourier.ca/settings/c1040?token=TOKEN</pre>
+    <p>که باعث می‌شد صفحه settings خطای Profile Not Found بدهد، چون API درخواست زیر را دریافت می‌کرد:</p>
+    <pre>/api/client-access/TOKEN → 404</pre>
+    <p>فرمت درست باید این باشد:</p>
+    <pre>http://nfc-lab.toppingcourier.ca/settings/c1040?token=3f617ae4d30d2bca61f14e5c101743744221bd0d2271b2d2dbffdd1c73c03251e</pre>
+  </section>
+
+  <section>
+    <h2>5) فایل‌های مهم پروژه</h2>
+    <table>
+      <thead>
+        <tr><th>فایل</th><th>نقش</th><th>نکته مهم</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>artifacts/topping-nfc/src/pages/admin/nfc-cards.tsx</code></td>
+          <td>صفحه واقعی Admin برای مدیریت کارت‌های NFC</td>
+          <td>دکمه Copy settings URL اینجاست. مشکل اصلی همین فایل بود.</td>
+        </tr>
+        <tr>
+          <td><code>artifacts/topping-nfc/src/pages/admin/cards.tsx</code></td>
+          <td>یک صفحه Admin دیگر/قدیمی‌تر</td>
+          <td>در ابتدا اشتباهاً روی این فایل کار شد، ولی route اصلی از nfc-cards.tsx می‌آمد.</td>
+        </tr>
+        <tr>
+          <td><code>artifacts/topping-nfc/src/App.tsx</code></td>
+          <td>تعریف routeهای frontend</td>
+          <td>route مهم: <code>/admin/nfc-cards</code> به <code>AdminNfcCardsPage</code> وصل است.</td>
+        </tr>
+        <tr>
+          <td><code>artifacts/topping-nfc/src/pages/client-access.tsx</code></td>
+          <td>صفحه settings/customer edit</td>
+          <td>باید token را از query string یعنی <code>?token=...</code> بخواند.</td>
+        </tr>
+        <tr>
+          <td><code>artifacts/api-server/src/routes/client-access.ts</code></td>
+          <td>API مربوط به claim و client access</td>
+          <td>مسیرهای مهم: <code>/api/client-access/claim/:cardCode</code> و <code>/api/client-access/:token</code>.</td>
+        </tr>
+        <tr>
+          <td><code>artifacts/api-server/src/routes/admin.ts</code></td>
+          <td>API Admin</td>
+          <td>باید در خروجی cards مقدار <code>settingsToken</code> را هم بفرستد.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>6) تغییر مهم داخل nfc-cards.tsx</h2>
+    <p>دکمه Copy settings URL باید از این منطق استفاده کند:</p>
+    <pre>{[
+  { label: "Copy NFC URL", value: card.nfcUrl },
+  { label: "Copy setup URL", value: card.setupUrl },
+  ...(card.publicUrl ? [{ label: "Copy public URL", value: card.publicUrl }] : []),
+  ...[
+    {
+      label: "Copy settings URL",
+      value:
+        card.settingsUrl ||
+        `${window.location.origin}/settings/${card.code}?token=${card.settingsToken || ""}`,
+    },
+  ],
+].map((item) => (
+  &lt;Button
+    key={item.label}
+    type="button"
+    variant="outline"
+    size="sm"
+    onClick={() => void copyText(item.value, item.label)}
+  &gt;
+    {item.label}
+  &lt;/Button&gt;
+))}</pre>
+    <p>همچنین type کارت باید این فیلد را داشته باشد:</p>
+    <pre>settingsToken: string | null;</pre>
+    <p>در helper مربوط به clipboard نباید تابع خودش را دوباره صدا بزند. کد درست:</p>
+    <pre>if (navigator.clipboard && window.isSecureContext) {
+  await navigator.clipboard.writeText(text);
+  return;
+}</pre>
+  </section>
+
+  <section>
+    <h2>7) دیتابیس و جدول‌های مهم</h2>
+    <p>دیتابیس PostgreSQL است.</p>
+    <table>
+      <thead>
+        <tr><th>Table</th><th>Fields مهم</th><th>توضیح</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>nfc_cards</code></td>
+          <td><code>card_code, profile_id, settings_token, is_completed, is_written, status</code></td>
+          <td>اطلاعات کارت خام، token تنظیمات، وضعیت تکمیل کارت.</td>
+        </tr>
+        <tr>
+          <td><code>profiles</code></td>
+          <td><code>id, slug, business_name, owner_name, phone, owner_email, settings_access_token, is_active, is_claimed</code></td>
+          <td>اطلاعات پروفایل عمومی و token تنظیمات مربوط به profile.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      نکته امنیتی: پسورد واقعی دیتابیس و secretها را داخل این HTML ذخیره نکن. آن‌ها باید در password manager یا فایل امن جداگانه نگهداری شوند. در این سند فقط محل و نام envها ذکر می‌شود.
+    </div>
+  </section>
+
+  <section>
+    <h2>8) دسترسی‌ها و اطلاعاتی که باید برای دولوپر آماده باشد</h2>
+    <table class="rtl-table">
+      <thead>
+        <tr><th>مورد</th><th>چی باید داشته باشی؟</th><th>کجا نگهداری شود؟</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VPS / SSH</td>
+          <td>IP سرور، username، روش ورود SSH، مسیر پروژه</td>
+          <td>Password manager یا فایل امن داخلی</td>
+        </tr>
+        <tr>
+          <td>aaPanel</td>
+          <td>آدرس پنل، username، password، دسترسی Website و Terminal</td>
+          <td>Password manager</td>
+        </tr>
+        <tr>
+          <td>PostgreSQL</td>
+          <td>Database name، user، password، host، port</td>
+          <td>در env یا password manager؛ نه داخل کد عمومی</td>
+        </tr>
+        <tr>
+          <td>Cloudinary</td>
+          <td><code>CLOUDINARY_URL</code> شامل API key و secret</td>
+          <td>فقط در <code>.env</code> سرور و password manager</td>
+        </tr>
+        <tr>
+          <td>Domain / DNS</td>
+          <td><code>nfc-lab.toppingcourier.ca</code> و تنظیمات DNS</td>
+          <td>حساب domain/DNS provider</td>
+        </tr>
+        <tr>
+          <td>GitHub</td>
+          <td>repo URL، branch اصلی، access token یا SSH key</td>
+          <td>GitHub organization یا password manager</td>
+        </tr>
+        <tr>
+          <td>PM2</td>
+          <td>نام app: <code>nfc-api</code>، مسیر start، port</td>
+          <td>روی سرور</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bad">
+    <h2>9) Secretها و envهای مهم — با placeholder</h2>
+    <p>این بخش را دولوپر باید با مقدار واقعی از روی سرور یا password manager پر کند. مقدار واقعی را داخل این فایل public نگذار.</p>
+    <pre>DATABASE_URL=postgresql://DB_USER:DB_PASSWORD@DB_HOST:DB_PORT/DB_NAME
+CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+PORT=8080
+NODE_ENV=production</pre>
+
+    <h3>مسیر احتمالی env</h3>
+    <pre>/www/wwwroot/New-Nfc_Topping-courier/artifacts/api-server/.env</pre>
+
+    <h3>مسیر پروژه روی سرور</h3>
+    <pre>/www/wwwroot/New-Nfc_Topping-courier</pre>
+  </section>
+
+  <section>
+    <h2>10) دستورهای اصلی نگهداری و تست</h2>
+
+    <h3>Build و restart</h3>
+    <pre>cd /www/wwwroot/New-Nfc_Topping-courier/artifacts/api-server
+rm -rf dist
+pnpm build
+pm2 restart nfc-api</pre>
+
+    <h3>PM2 status/logs</h3>
+    <pre>pm2 status
+pm2 logs nfc-api --lines 120 --nostream</pre>
+
+    <h3>تست claim لینک</h3>
+    <pre>curl -I http://nfc-lab.toppingcourier.ca/api/client-access/claim/c1040</pre>
+
+    <h3>گرفتن token کارت از دیتابیس</h3>
+    <pre>TOKEN=$(sudo -u postgres psql -d topping_nfc_db -t -A -c "SELECT settings_token FROM nfc_cards WHERE card_code='c1040';")
+echo "$TOKEN"</pre>
+
+    <h3>تست API با token</h3>
+    <pre>curl -i "http://127.0.0.1:8080/api/client-access/$TOKEN" | head -40
+curl -i "http://nfc-lab.toppingcourier.ca/api/client-access/$TOKEN" | head -40</pre>
+
+    <h3>گرفتن لینک settings دستی از دیتابیس</h3>
+    <pre>sudo -u postgres psql -d topping_nfc_db -t -A -c "SELECT 'http://nfc-lab.toppingcourier.ca/settings/' || c.card_code || '?token=' || COALESCE(c.settings_token, p.settings_access_token) FROM nfc_cards c LEFT JOIN profiles p ON p.id=c.profile_id WHERE c.card_code='c1040';"</pre>
+
+    <h3>چک یکی بودن tokenها</h3>
+    <pre>sudo -u postgres psql -d topping_nfc_db -c "
+SELECT
+  c.card_code,
+  c.settings_token,
+  p.settings_access_token,
+  c.settings_token = p.settings_access_token AS tokens_match
+FROM nfc_cards c
+LEFT JOIN profiles p ON p.id = c.profile_id
+WHERE c.card_code='c1040';
+"</pre>
+
+    <h3>Sync کردن tokenهای cards و profiles</h3>
+    <pre>sudo -u postgres psql -d topping_nfc_db -c "
+UPDATE profiles p
+SET
+  settings_access_token = c.settings_token,
+  settings_access_expires_at = NULL
+FROM nfc_cards c
+WHERE p.id = c.profile_id
+  AND c.settings_token IS NOT NULL
+  AND c.settings_token &lt;&gt; '';
+"</pre>
+  </section>
+
+  <section>
+    <h2>11) تست نهایی بعد از هر تغییر</h2>
+    <ul class="checklist">
+      <li>Build بدون error تمام شود.</li>
+      <li><code>pm2 status</code> وضعیت <code>nfc-api</code> را online نشان دهد.</li>
+      <li><code>/admin/nfc-cards</code> باز شود.</li>
+      <li>دکمه <b>Copy settings URL</b> لینک واقعی با token واقعی بدهد، نه <code>token=TOKEN</code>.</li>
+      <li>لینک settings باز شود و صفحه <b>Edit your card</b> را نشان دهد.</li>
+      <li>Save changes اطلاعات را در دیتابیس ذخیره کند.</li>
+      <li>بعد از تکمیل، claim link به public profile redirect کند.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>12) خطاهای رایج و معنی آن‌ها</h2>
+    <table>
+      <thead>
+        <tr><th>Error</th><th>معنی</th><th>راه حل</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Profile Not Found</code></td>
+          <td>frontend نتوانسته profile را از API بگیرد؛ معمولاً token اشتباه یا API 404.</td>
+          <td>token را با DB چک کن؛ API مستقیم را تست کن.</td>
+        </tr>
+        <tr>
+          <td><code>/api/client-access/TOKEN 404</code></td>
+          <td>لینک با placeholder ساخته شده، نه token واقعی.</td>
+          <td>دکمه Copy settings URL را اصلاح کن که از <code>card.settingsToken</code> استفاده کند.</td>
+        </tr>
+        <tr>
+          <td><code>symbol has already been declared</code></td>
+          <td>یک تابع مثل <code>copyToClipboardSafe</code> دوبار داخل فایل اضافه شده.</td>
+          <td>یکی از duplicateها را حذف کن یا از backup سالم restore کن.</td>
+        </tr>
+        <tr>
+          <td><code>502 Bad Gateway</code></td>
+          <td>PM2/node app down است یا build/start خراب شده.</td>
+          <td><code>pm2 logs</code> و <code>pm2 restart nfc-api</code> را چک کن.</td>
+        </tr>
+        <tr>
+          <td><code>No such file or directory dist/public/assets</code></td>
+          <td>مسیر build asset فرق دارد؛ گاهی <code>dist/assets</code> است.</td>
+          <td><code>find dist -type f -name "index-*.js"</code> بزن.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>13) نکته مهم برای دولوپر بعدی</h2>
+    <p>
+      لطفاً بدون بررسی route واقعی، فایل اشتباه را ویرایش نکن. صفحه اصلی Admin NFC Cards از <code>nfc-cards.tsx</code> می‌آید، نه الزاماً <code>cards.tsx</code>. قبل از تغییر، route را در <code>App.tsx</code> چک کن.
+    </p>
+    <pre>grep -n "admin/nfc-cards\|AdminNfcCards" artifacts/topping-nfc/src/App.tsx</pre>
+    <p>
+      همچنین بعد از هر تغییر frontend، فقط تغییر سورس کافی نیست؛ باید build گرفته شود، PM2 restart شود و مرورگر hard refresh شود.
+    </p>
+  </section>
+
+  <section class="ok">
+    <h2>14) وضعیت فعلی تا این نقطه</h2>
+    <ul>
+      <li>API local و domain برای token درست <code>200 OK</code> داده‌اند.</li>
+      <li>صفحه customer settings با لینک درست باز شده و <b>Edit your card</b> نمایش داده شده است.</li>
+      <li>Backend مقدار <code>settingsToken</code> را در خروجی Admin برمی‌گرداند.</li>
+      <li>مشکل <code>token=TOKEN</code> در سورس شناسایی و اصلاح شد.</li>
+      <li>مهم‌ترین تست بعدی: Copy settings URL در Admin باید token واقعی را کپی کند.</li>
+    </ul>
+  </section>
+
+  <div class="footer">
+    Topping Courier / Topping NFC — Internal technical handover document. Keep secrets outside this file.
+  </div>
+
+</div>
+</body>
+</html>

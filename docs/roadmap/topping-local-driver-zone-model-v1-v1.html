@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Topping Courier | مدل رانندگان محلی در زون (NAS Method)</title>
+<style>
+:root{
+  --bg:#0b0f1a;
+  --panel:#11162a;
+  --card:#161c38;
+  --text:#f5f5f5;
+  --muted:#cfd6ff;
+  --gold:#ffd36a;
+  --border:#ffffff22;
+  --accent:#9aa4ff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(135deg, var(--bg) 0%, #070a12 60%, #0b0f1a 100%);
+  color:var(--text);
+  font-family:Tahoma, Arial, sans-serif;
+  line-height:2;
+}
+.container{
+  max-width:1200px;
+  margin:36px auto;
+  padding:28px;
+  background:var(--panel);
+  border:1px solid #ffffff1a;
+  border-radius:22px;
+  box-shadow:0 20px 70px rgba(0,0,0,.55);
+}
+.header{
+  padding:22px;
+  border-radius:18px;
+  background:radial-gradient(1200px 400px at 20% 0%, #2a2f5a 0%, var(--panel) 55%, var(--panel) 100%);
+  border:1px solid var(--border);
+}
+h1{
+  margin:0;
+  color:var(--gold);
+  font-size:30px;
+  text-align:center;
+}
+.subtitle{
+  margin-top:10px;
+  text-align:center;
+  color:var(--accent);
+  font-size:16px;
+}
+.badgeRow{
+  margin-top:16px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.badge{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#0e1430;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+}
+.section{
+  margin-top:22px;
+  padding:22px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.section h2{
+  margin:0 0 12px 0;
+  color:var(--gold);
+  font-size:20px;
+}
+.section h3{
+  margin:18px 0 10px 0;
+  color:var(--gold);
+  font-size:16px;
+}
+p{margin:0 0 12px 0; color:var(--text);}
+.note{
+  margin:14px 0 0 0;
+  padding:14px 16px;
+  border-right:4px solid var(--gold);
+  border-radius:14px;
+  background:#0e1430;
+  border:1px solid var(--border);
+  color:var(--muted);
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+@media (max-width: 900px){
+  .grid{grid-template-columns:1fr;}
+}
+.card{
+  padding:18px;
+  border-radius:16px;
+  background:#0f1533;
+  border:1px solid var(--border);
+}
+.card h3{
+  margin:0 0 10px 0;
+  color:var(--gold);
+  font-size:16px;
+}
+ul{
+  margin:0;
+  padding-right:22px;
+  color:var(--text);
+}
+li{margin:6px 0;}
+.kpi{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:14px;
+  border:1px solid var(--border);
+  margin-top:10px;
+}
+.kpi th{
+  background:var(--gold);
+  color:#111;
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+}
+.kpi td{
+  padding:10px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--text);
+}
+.footer{
+  margin-top:26px;
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+  background:#0b0f1a;
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
+hr{
+  border:none;
+  border-top:1px solid #ffffff18;
+  margin:14px 0;
+}
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="container">
+
+    <div class="header">
+      <h1>مدل «راننده محلیِ ساکن زون» در تاپینگ</h1>
+      <div class="subtitle">تمایز ساختاری Topping Courier نسبت به Uber و مدل‌های Marketplace</div>
+      <div class="badgeRow">
+        <div class="badge">NAS Method</div>
+        <div class="badge">Zone-Based Nodes</div>
+        <div class="badge">Local Residency Rule</div>
+        <div class="badge">Operational Moat</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>مقدمه</h2>
+      <p>
+        در مدل تاپینگ، راننده‌ها «شناور» نیستند. هر راننده <strong>محلی</strong> است و <strong>در همان زون (منطقه) زندگی می‌کند</strong>.
+        این تصمیم یک انتخاب سلیقه‌ای نیست؛ یک <strong>مزیت ساختاری</strong> است که کیفیت عملیات، کنترل SLA، هزینه‌ها، و حتی داده‌های تجاری آینده را به‌صورت معنی‌دار ارتقا می‌دهد.
+      </p>
+      <div class="note">
+        تعریف کوتاه: «زون = یک نود عملیاتی». راننده‌های نود، ساکن همان زون هستند و از طریق NAS Core هماهنگ می‌شوند.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>محتوا</h2>
+
+      <h3>۱) تفاوت فلسفی با Uber و مدل‌های مشابه</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>Marketplace (Uber-like)</h3>
+          <ul>
+            <li>راننده شناور و بدون تعلق مکانی</li>
+            <li>وابستگی شدید به GPS و الگوریتم</li>
+            <li>کیفیت ناپایدار و churn بالا</li>
+            <li>کنترل عملیاتی محدود در سطح زون</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Topping (Local Intelligence Network)</h3>
+          <ul>
+            <li>راننده ساکن زون و آشنا با بافت محله</li>
+            <li>تصمیم انسانی بهتر در کنار الگوریتم</li>
+            <li>کیفیت پایدارتر، اعتماد محلی بالاتر</li>
+            <li>کنترل واقعی SLA در سطح نود/زون</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr />
+
+      <h3>۲) چرا این تصمیم، «مورچه‌ای» و مقیاس‌پذیر است؟</h3>
+      <p>
+        در سیستم‌های swarm (مثل مورچه‌ها)، هر عامل (Agent) قلمرو خود را می‌شناسد و تصمیم‌های محلی می‌گیرد؛
+        مرکز فقط هماهنگ‌کننده است نه گلوگاه. در تاپینگ نیز راننده محلی نقش «حافظه و هوش محلی» را دارد و NAS Core نقش «هماهنگ‌ساز شبکه».
+      </p>
+
+      <hr />
+
+      <h3>۳) نتیجه عملی در عملیات</h3>
+      <ul>
+        <li><strong>کاهش Dead Mileage:</strong> راننده نزدیک‌تر است، مسیرهای بیهوده کمتر می‌شود.</li>
+        <li><strong>افزایش SLA:</strong> شناخت محله + واکنش سریع‌تر به شرایط واقعی (ترافیک، دسترسی‌ها، ساعت‌های حساس).</li>
+        <li><strong>کاهش خطا:</strong> آگاهی از آدرس‌های مشکل‌دار، مجتمع‌های خاص، الگوی پارکینگ و تحویل.</li>
+        <li><strong>بهبود تجربه مشتری B2B:</strong> ثبات در راننده‌ها و رفتار قابل پیش‌بینی.</li>
+      </ul>
+
+      <hr />
+
+      <h3>۴) KPIهای پیشنهادی برای اثبات مزیت</h3>
+      <table class="kpi">
+        <thead>
+          <tr>
+            <th>شاخص</th>
+            <th>تعریف</th>
+            <th>هدف پیشنهادی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zone Residency Rate</td>
+            <td>درصد رانندگان ساکن همان زون</td>
+            <td>حداقل 80% (هدف ایده‌آل: 90%+)</td>
+          </tr>
+          <tr>
+            <td>Dead Mileage</td>
+            <td>کیلومتر بدون بار / بدون سفارش</td>
+            <td>کاهش 15–25% نسبت به مدل شناور</td>
+          </tr>
+          <tr>
+            <td>SLA Compliance</td>
+            <td>درصد سفارش‌های تحویل طبق SLA</td>
+            <td>95%+</td>
+          </tr>
+          <tr>
+            <td>Repeat B2B Rate</td>
+            <td>مشتریانی که ماهانه تکرار می‌کنند</td>
+            <td>70%+</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        نکته: این KPIها «قابل اندازه‌گیری و enforce» هستند؛ بنابراین مدل از حالت شعار خارج می‌شود و به «استاندارد عملیاتی» تبدیل می‌گردد.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>نقاط قوت (Strengths)</h2>
+      <ul>
+        <li><strong>موَت (Moat) عملیاتی:</strong> رقبا به‌سختی می‌توانند راننده را محلی و پایدار نگه دارند.</li>
+        <li><strong>کیفیت پایدار و قابل کنترل:</strong> استانداردسازی در سطح زون ساده‌تر و سریع‌تر است.</li>
+        <li><strong>هزینه کمتر در بلندمدت:</strong> کاهش مسیرهای بی‌هدف و کاهش خطاهای تکرارشونده.</li>
+        <li><strong>اعتماد محلی + برندینگ منطقه‌ای:</strong> مشتری احساس سرویس «محلی و حرفه‌ای» می‌گیرد.</li>
+        <li><strong>داده‌ی با معنا برای تجارت آینده:</strong> data + context (چرایی تقاضا)، نه فقط GPS.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>نقاط ضعف و ریسک‌ها (Weaknesses / Risks)</h2>
+      <ul>
+        <li><strong>سرعت رشد پایین‌تر از Marketplace:</strong> جذب راننده محلی سخت‌تر است و زمان می‌برد.</li>
+        <li><strong>نیاز به مدیریت انسانی دقیق‌تر:</strong> شیفت‌بندی، پوشش مرخصی، جایگزین‌های محلی.</li>
+        <li><strong>ریسک کمبود ظرفیت در ساعات اوج:</strong> اگر زون ناگهان رشد کند، باید «پول ظرفیت» داشته باشی.</li>
+        <li><strong>خطر وابستگی به چند راننده کلیدی:</strong> باید برنامه جانشین (Backup Driver Pool) تعریف شود.</li>
+      </ul>
+
+      <div class="note">
+        راهکار مدیریتی: هر نود باید «Reserve Capacity» داشته باشد (راننده‌های پاره‌وقت/آماده‌باش محلی) و سیستم امتیازدهی برای نگهداشت رانندگان اجرا شود.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>جمع‌بندی و نتیجه‌گیری</h2>
+      <p>
+        «راننده محلیِ ساکن زون» یک تفاوت جزئی نیست؛ یک تفاوت <strong>ساختاری</strong> است که تاپینگ را از مدل‌های شناور جدا می‌کند.
+        اگر این اصل با KPI و استانداردهای قابل اجرای NAS Method همراه شود، نتیجه آن یک شبکه پایدار، مقیاس‌پذیر و قابل دفاع خواهد بود؛
+        شبکه‌ای که هم در لجستیک شهری برتری می‌سازد و هم در آینده، داده‌های ارزشمند برای مسیر واردات/صادرات فراهم می‌کند.
+      </p>
+      <div class="note">
+        جمله کلیدی برای کتابچه NAS: <strong>Local Residency Rule</strong> — «حداقل 80% رانندگان هر نود باید ساکن همان زون باشند؛ مگر با مجوز اضطراری و ثبت دلیل.»
+      </div>
+    </div>
+
+    <div class="footer">
+      <div><strong>Topping Courier</strong> — NAS Method © 2026</div>
+      <div class="small">Document: Local Driver Zone Model | Version: 1.0</div>
+    </div>
+
+  </div>
+</body>
+</html>

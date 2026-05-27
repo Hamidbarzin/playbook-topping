@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topping — نقشه راه آرام | NFC + CRM</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --white: #f6f3ee;
+    --orange: #FF6B00;
+    --orange-dim: rgba(255,107,0,0.12);
+    --orange-border: rgba(255,107,0,0.35);
+    --gold: #c9a84c;
+    --green: #1a7a4a;
+    --green-dim: rgba(26,122,74,0.1);
+    --blue: #1a4a9a;
+    --blue-dim: rgba(26,74,154,0.1);
+    --red: #c0392b;
+    --red-dim: rgba(192,57,43,0.1);
+    --gray: #777;
+    --border: #e2dbd0;
+    --card: #ffffff;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--black);
+    padding: 44px 56px 38px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 420px; height: 3px;
+    background: linear-gradient(to left, var(--orange), transparent);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .logo { font-size: 11px; letter-spacing: 4px; color: var(--orange); font-weight: 700; text-transform: uppercase; }
+  .chip {
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-border);
+    color: #ffb366;
+    font-size: 11px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .header h1 { font-size: 38px; font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 8px; }
+  .header h1 span { color: var(--orange); }
+  .header-sub { font-size: 15px; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+  /* ── ORANGE BAR ── */
+  .orange-bar {
+    background: var(--orange);
+    display: flex;
+    justify-content: space-around;
+    padding: 18px 56px;
+  }
+  .ostat { text-align: center; }
+  .ostat-n { font-size: 26px; font-weight: 900; color: var(--black); }
+  .ostat-l { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,0.55); margin-top: 2px; }
+
+  /* ── MAIN ── */
+  .main { max-width: 980px; margin: 0 auto; padding: 50px 36px 70px; }
+
+  /* ── SECTION TITLE ── */
+  .sec {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px; margin-top: 52px;
+  }
+  .sec:first-child { margin-top: 0; }
+  .sec-dot {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--black); color: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .sec h2 { font-size: 20px; font-weight: 700; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    background: var(--orange-dim);
+    border: 1.5px solid var(--orange-border);
+    border-right: 4px solid var(--orange);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 32px;
+  }
+  .alert strong { color: var(--orange); }
+
+  /* ── NFC EXPLAIN ── */
+  .nfc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .nfc-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    position: relative;
+  }
+  .nfc-card.highlight {
+    background: var(--black);
+    border-color: var(--orange-border);
+  }
+  .nfc-card.highlight p { color: rgba(255,255,255,0.65); }
+  .nfc-card.highlight h3 { color: #fff; }
+  .nfc-icon { font-size: 28px; margin-bottom: 10px; }
+  .nfc-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .nfc-card p { font-size: 13px; color: var(--gray); line-height: 1.7; }
+  .credit-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    padding: 8px 18px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* ── SCRIPT BOX ── */
+  .script-box {
+    background: var(--black);
+    border-radius: 14px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .script-box::before {
+    content: '❝';
+    position: absolute; top: -16px; left: 18px;
+    font-size: 90px; color: var(--orange); opacity: 0.15;
+    font-family: serif; line-height: 1;
+  }
+  .script-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); font-weight: 700; margin-bottom: 12px; }
+  .script-box p { font-size: 16px; color: #fff; line-height: 1.95; position: relative; z-index: 1; }
+  .script-box .script-note { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 14px; font-style: italic; }
+
+  /* ── STEPS FLOW ── */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .flow::before {
+    content: '';
+    position: absolute;
+    right: 18px; top: 20px; bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--orange), rgba(255,107,0,0.05));
+  }
+  .flow-step {
+    display: flex;
+    gap: 22px;
+    padding-bottom: 32px;
+    position: relative;
+  }
+  .flow-dot {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .dot-orange { background: var(--orange); color: #fff; }
+  .dot-green  { background: var(--green);  color: #fff; }
+  .dot-blue   { background: var(--blue);   color: #fff; }
+  .dot-dark   { background: var(--black); color: var(--orange); border: 2px solid var(--orange); }
+  .flow-body { flex: 1; padding-top: 5px; }
+  .flow-when { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.45; font-weight: 700; margin-bottom: 5px; }
+  .flow-body h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .flow-body p  { font-size: 13px; color: var(--gray); line-height: 1.75; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .achip {
+    background: #f0ece4; border: 1px solid var(--border);
+    padding: 4px 13px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+  }
+  .achip.orange { background: var(--orange-dim); border-color: var(--orange-border); color: #cc5500; }
+  .achip.green  { background: var(--green-dim);  border-color: rgba(26,122,74,0.3); color: var(--green); }
+  .achip.blue   { background: var(--blue-dim);   border-color: rgba(26,74,154,0.3); color: var(--blue); }
+  .achip.red    { background: var(--red-dim);    border-color: rgba(192,57,43,0.3); color: var(--red); }
+
+  /* ── CRM TABLE ── */
+  .crm-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--card);
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    margin-bottom: 14px;
+  }
+  .crm-table thead { background: var(--black); color: #fff; }
+  .crm-table th {
+    padding: 13px 16px; font-size: 11px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 600; text-align: right; color: var(--orange);
+  }
+  .crm-table td {
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    font-size: 13px; vertical-align: top;
+  }
+  .crm-table tr:last-child td { border-bottom: none; }
+  .crm-table tr:hover td { background: #faf8f4; }
+  .field-name { font-weight: 600; }
+  .field-why  { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .req { color: var(--orange); font-weight: 700; font-size: 12px; }
+  .opt { color: var(--gray); font-size: 12px; }
+
+  /* ── STATUS PILLS ── */
+  .pill {
+    display: inline-block;
+    padding: 3px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+  }
+  .pill-new      { background:#e3f2fd; color:#1565c0; }
+  .pill-contact  { background:#e8f0fe; color:#1a47b8; }
+  .pill-follow   { background:#fff8e1; color:#7f5a00; }
+  .pill-hot      { background:#fff3e0; color:#cc4400; }
+  .pill-convert  { background:#e8f5e9; color:#1b5e20; }
+  .pill-no       { background:#f5f5f5; color:#888; }
+
+  /* ── KPI BOX ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .kpi-card .kpi-n { font-size: 30px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .kpi-card .kpi-l { font-size: 12px; color: var(--gray); margin-top: 5px; }
+  .kpi-card .kpi-note { font-size: 11px; color: #aaa; margin-top: 4px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--black);
+    padding: 22px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: rgba(255,255,255,0.3);
+    margin-top: 60px;
+  }
+  .footer strong { color: var(--orange); }
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo">Topping Courier</div>
+    <div class="chip">آرام — نقشه راه میدانی</div>
+  </div>
+  <h1>هدیه بده، اعتماد بساز،<br><span>قرارداد کوریر ببند</span></h1>
+  <div class="header-sub">کارت NFC = در ورودی — هدف اصلی = مشتری ارسال و لجستیک Topping</div>
+</div>
+
+<!-- STATS BAR -->
+<div class="orange-bar">
+  <div class="ostat"><div class="ostat-n">🎁</div><div class="ostat-l">NFC = هدیه رایگان</div></div>
+  <div class="ostat"><div class="ostat-n">🚚</div><div class="ostat-l">هدف = قرارداد کوریر</div></div>
+  <div class="ostat"><div class="ostat-n">CRM</div><div class="ostat-l">همه چیز ثبت میشه</div></div>
+  <div class="ostat"><div class="ostat-n">KPI</div><div class="ostat-l">معیار موفقیت</div></div>
+</div>
+
+<div class="main">
+
+  <!-- ALERT -->
+  <div class="alert">
+    🎯 <strong>منطق اصلی کار آرام:</strong> کارت NFC یک <strong>هدیه رایگان</strong> از طرف Topping به بیزینس‌هاست — برای جلب توجه و ایجاد رابطه. هدف اصلی اینه که بعد از دادن هدیه، بیزینس رو به <strong>مشتری کوریر و ارسال منظم Topping</strong> تبدیل کنی. کارت در رو باز می‌کنه — تو باید از اون در رد بشی.
+  </div>
+
+  <!-- SECTION 1: NFC EXPLAIN -->
+  <div class="sec"><div class="sec-dot">۱</div><h2>استراتژی — NFC چطور به فروش کوریر کمک می‌کنه</h2><div class="sec-line"></div></div>
+
+  <div class="nfc-grid">
+    <div class="nfc-card highlight">
+      <div class="nfc-icon">🎁</div>
+      <h3>NFC = هدیه، نه محصول اصلی</h3>
+      <p>کارت NFC رو رایگان به بیزینس میدی. این هدیه باعث میشه مشتری احساس کنه Topping به فکرشه — و در رابطه باز میشه. بعد از این لحظه است که صحبت از سرویس کوریر شروع میشه.</p>
+      <div class="credit-badge">🚚 هدف = کوریر</div>
+    </div>
+    <div class="nfc-card">
+      <div class="nfc-icon">🔑</div>
+      <h3>کارت NFC = کلید ورود</h3>
+      <p>وقتی کارت میدی، مشتری متوجه میشه Topping یه شرکت حرفه‌ایه با سیستم و تکنولوژی. این اعتماد اولیه رو می‌سازه که بعدش بتونی از ارسال و کوریر منظم حرف بزنی.</p>
+    </div>
+    <div class="nfc-card">
+      <div class="nfc-icon">💳</div>
+      <h3>کارت NFC چطور کار می‌کنه</h3>
+      <p>مشتری کارت رو به گوشی میزنه ← صفحه دیجیتال بیزینسش باز میشه ← اطلاعاتش رو وارد می‌کنه ← یک حضور آنلاین حرفه‌ای داره. این ارزش واقعی برای بیزینس داره — و تو این ارزش رو هدیه دادی.</p>
+    </div>
+    <div class="nfc-card">
+      <div class="nfc-icon">📦</div>
+      <h3>محصول اصلی ما — کوریر لجستیک</h3>
+      <p>بعد از دادن کارت، سوال اصلی اینه: «الان برای ارسال محلی از کی استفاده می‌کنید؟» — اینجاست که Topping Courier رو معرفی می‌کنی. کارت فقط بهانه ورود بود.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SCRIPT -->
+  <div class="sec"><div class="sec-dot">۲</div><h2>اسکریپت دو مرحله‌ای — هدیه و بعد کوریر</h2><div class="sec-line"></div></div>
+
+  <div class="script-box" style="margin-bottom:16px;">
+    <div class="script-label">مرحله اول — معرفی و دادن کارت NFC</div>
+    <p>
+      سلام، من آرام هستم از Topping Courier. ما یه شرکت کوریر محلی هستیم که داریم با کسب‌وکارهای اینجا آشنا میشیم. به عنوان هدیه معرفی، یه کارت هوشمند NFC برای شما آوردم — وقتی مشتریاتون این رو به گوشی بزنن، مستقیم میان روی صفحه بیزینس شما. کاملاً رایگانه از طرف ما.
+    </p>
+    <div class="script-note">هدف: کارت رو بده، ممنونیت بگیر، فضا باز کن.</div>
+  </div>
+
+  <div class="script-box">
+    <div class="script-label">مرحله دوم — بعد از تحویل کارت، صحبت از کوریر</div>
+    <p>
+      راستی یه سوال داشتم — شما الان برای ارسال محلی از کسی استفاده می‌کنید؟ ما سرویس کوریر همان‌روزه داریم برای کسب‌وکارهای محلی. داروخانه‌ها، کلینیک‌ها، فروشگاه‌ها — خیلی‌ها با ما کار می‌کنن. اگه بخواید می‌تونم یه قیمت برای شما بفرستم.
+    </p>
+    <div class="script-note">نکته: صبر کن کارت رو ببینن و خوشحال بشن — بعد سوال کوریر رو بپرس. عجله نکن.</div>
+  </div>
+
+  <!-- SECTION 3: FLOW -->
+  <div class="sec"><div class="sec-dot">۳</div><h2>مراحل کامل — از بازدید تا CRM</h2><div class="sec-line"></div></div>
+
+  <div class="flow">
+
+    <div class="flow-step">
+      <div class="flow-dot dot-orange">۱</div>
+      <div class="flow-body">
+        <div class="flow-when">در محل — ورود به بیزینس</div>
+        <h3>🎁 تحویل کارت NFC — هدیه معرفی</h3>
+        <p>با معرفی کوتاه وارد بشو و کارت NFC رو به عنوان هدیه رایگان از طرف Topping بده. توضیح بده چطور کار می‌کنه. این مرحله فقط برای ایجاد رابطه و اعتماد اولیه است — فروشی در کار نیست.</p>
+        <div class="chips">
+          <span class="achip orange">کارت NFC رایگان</span>
+          <span class="achip">دمو روی گوشی</span>
+          <span class="achip">۷-۱۰ دقیقه</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-orange">۲</div>
+      <div class="flow-body">
+        <div class="flow-when">همان مکالمه — بعد از تحویل کارت</div>
+        <h3>🚚 معرفی سرویس کوریر Topping</h3>
+        <p>بعد از اینکه کارت رو دادی و مشتری خوشحال شد، سوال کلیدی رو بپرس: «الان برای ارسال محلی از کی استفاده می‌کنید؟» — اینجاست که سرویس کوریر همان‌روزه Topping رو معرفی می‌کنی. قیمت فعلیشون رو کشف کن.</p>
+        <div class="chips">
+          <span class="achip orange">سوال درباره کوریر فعلی</span>
+          <span class="achip orange">کشف قیمت</span>
+          <span class="achip">حجم ارسال هفتگی</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-orange">۳</div>
+      <div class="flow-body">
+        <div class="flow-when">همان لحظه — بیرون از مغازه</div>
+        <h3>📝 ثبت اولیه در یادداشت / گوشی</h3>
+        <p>اسم بیزینس، شماره تماس، نام مدیر، کوریر فعلی، قیمت تقریبی، و وضعیت اولیه رو یادداشت کن. هیچ اطلاعاتی نباید در حافظه بمونه.</p>
+        <div class="chips">
+          <span class="achip orange">اسم + شماره + کوریر فعلی</span>
+          <span class="achip">قیمت فعلی</span>
+          <span class="achip">گوشی یا دفترچه</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-green">۴</div>
+      <div class="flow-body">
+        <div class="flow-when">همان روز — بعد از مسیر</div>
+        <h3>⭐ ثبت در Google Sheet / CRM</h3>
+        <p>همه کسانی که امروز باهاشون صحبت کردی باید در <strong>Outreach Tracker</strong> ثبت بشن. KPI تو از روی همین سیستم محاسبه میشه — اگه ثبت نکنی انگار نرفتی.</p>
+        <div class="chips">
+          <span class="achip green">ثبت در Outreach Tracker</span>
+          <span class="achip green">وضعیت رو تنظیم کن</span>
+          <span class="achip green">تاریخ پیگیری بذار</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-blue">۵</div>
+      <div class="flow-body">
+        <div class="flow-when">۲۴ ساعت بعد</div>
+        <h3>📩 ارسال قیمت‌نامه کوریر</h3>
+        <p>برای کسانی که علاقه نشون دادن، یک قیمت‌نامه شخصی‌سازی‌شده بفرست. یادآوری صحبت دیروز + قیمت رقابتی Topping + پیشنهاد اولین ارسال تست.</p>
+        <div class="chips">
+          <span class="achip blue">قیمت‌نامه کوریر</span>
+          <span class="achip blue">پیشنهاد تست رایگان</span>
+          <span class="achip">وضعیت: Follow Up</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-blue">۶</div>
+      <div class="flow-body">
+        <div class="flow-when">۳ تا ۵ روز بعد</div>
+        <h3>📞 پیگیری تلفنی — نهایی کردن قرارداد</h3>
+        <p>تماس بگیر و بپرس آیا قیمت‌نامه رو دیدن. اگه سوال دارن جواب بده. هدف: اولین ارسال آزمایشی یا قرارداد هفتگی. اگه «نه» قطعی گفتن — وضعیت رو در CRM تغییر بده.</p>
+        <div class="chips">
+          <span class="achip blue">تماس پیگیری</span>
+          <span class="achip green">اولین ارسال تست</span>
+          <span class="achip red">یا: Not Interested</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="flow-dot dot-green">۷</div>
+      <div class="flow-body">
+        <div class="flow-when">بعد از موافقت</div>
+        <h3>✅ قرارداد کوریر + مشتری تکراری</h3>
+        <p>اولین ارسال رو انجام بده. اگه راضی بودن — قرارداد هفتگی یا ماهانه ببند. این مشتری رو به عنوان «Converted» در CRM ثبت کن و برای ارجاع به مشتریان دیگه ازشون بخواه.</p>
+        <div class="chips">
+          <span class="achip green">اولین ارسال</span>
+          <span class="achip green">قرارداد منظم</span>
+          <span class="achip green">وضعیت: Converted ✅</span>
+          <span class="achip orange">درخواست معرفی</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 4: CRM FIELDS -->
+  <div class="sec"><div class="sec-dot">۴</div><h2>چه اطلاعاتی را در CRM ثبت کنی</h2><div class="sec-line"></div></div>
+
+  <table class="crm-table">
+    <thead>
+      <tr>
+        <th>فیلد</th>
+        <th>مثال</th>
+        <th>اجباری؟</th>
+        <th>چرا مهم است</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="field-name">Name</div><div class="field-why">اسم بیزینس یا فرد</div></td>
+        <td>Optimum Pharmacy</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>بدون اسم قابل پیگیری نیست</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Company</div><div class="field-why">نام شرکت یا مغازه</div></td>
+        <td>Optimum Pharmacy</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>برای گزارش CEO</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Messages Sent</div><div class="field-why">تعداد پیام‌ها</div></td>
+        <td>1</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>KPI تعداد تماس</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Replied</div><div class="field-why">جواب داد؟</div></td>
+        <td>Yes / No</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>نرخ پاسخ</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Follow-up Date</div><div class="field-why">تاریخ پیگیری بعدی</div></td>
+        <td>2026-04-23</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>سیستم هشدار overdue می‌ده</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Status</div><div class="field-why">وضعیت فعلی</div></td>
+        <td>New Lead</td>
+        <td><span class="req">✓ اجباری</span></td>
+        <td>KPI و گزارش CEO</td>
+      </tr>
+      <tr>
+        <td><div class="field-name">Notes</div><div class="field-why">یادداشت</div></td>
+        <td>مدیر علاقه‌مند بود — تماس گرفت</td>
+        <td><span class="opt">✓ مهم</span></td>
+        <td>کمک به پیگیری بعدی</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 5: STATUS GUIDE -->
+  <div class="sec"><div class="sec-dot">۵</div><h2>راهنمای وضعیت — Status چه موقع چه میذاری</h2><div class="sec-line"></div></div>
+
+  <table class="crm-table">
+    <thead>
+      <tr><th>وضعیت</th><th>رنگ</th><th>کِی استفاده کنی</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-new">New Lead</span></td>
+        <td>آبی روشن</td>
+        <td>تازه باهاشون صحبت کردی، هنوز پیامی نفرستادی</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-contact">Contacted</span></td>
+        <td>آبی</td>
+        <td>پیام یا تماس اول رو فرستادی</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-follow">Follow Up</span></td>
+        <td>زرد</td>
+        <td>جواب دادن یا باید دوباره پیگیری کنی</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-hot">Hot Lead</span></td>
+        <td>نارنجی</td>
+        <td>خیلی علاقه‌مند هستن، نزدیک به خرید</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-convert">Converted ✅</span></td>
+        <td>سبز</td>
+        <td>کارت فروخته شد و تحویل داده شد</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-no">Not Interested</span></td>
+        <td>خاکستری</td>
+        <td>«نه» قطعی گفتن — بذار برو سراغ بعدی</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 6: KPI -->
+  <div class="sec"><div class="sec-dot">۶</div><h2>KPI تو چطور اندازه‌گیری می‌شه</h2><div class="sec-line"></div></div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-n">۶+</div>
+      <div class="kpi-l">بازدید در روز</div>
+      <div class="kpi-note">کارت NFC تحویل داده‌شده</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-n">۲۰٪+</div>
+      <div class="kpi-l">نرخ تبدیل کوریر</div>
+      <div class="kpi-note">از بازدید به قرارداد</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-n">۰</div>
+      <div class="kpi-l">پیگیری فراموش‌شده</div>
+      <div class="kpi-note">هدف Overdue</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-n">۱۰۰٪</div>
+      <div class="kpi-l">ثبت در CRM</div>
+      <div class="kpi-note">هر بازدید = یک ردیف</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-n">🚚</div>
+      <div class="kpi-l">هدف اصلی</div>
+      <div class="kpi-note">قرارداد کوریر منظم</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-n">۲۴h</div>
+      <div class="kpi-l">حداکثر تأخیر ثبت</div>
+      <div class="kpi-note">همان روز بهتره</div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: REMINDER -->
+  <div class="sec"><div class="sec-dot">۷</div><h2>یادآوری نهایی — قانون سیستم</h2><div class="sec-line"></div></div>
+
+  <div class="script-box">
+    <div class="script-label">قانون Topping</div>
+    <p>هر بیزینسی که امروز دیدی ← باید در سیستم باشه.<br>
+    هر صحبتی که کردی ← باید ثبت بشه.<br>
+    هر پیگیری که قرار گذاشتی ← باید تاریخ داشته باشه.<br><br>
+    <strong style="color:var(--orange);">«If it's not in the system, it doesn't exist.»</strong>
+    </p>
+    <div class="script-note">CEO هر هفته گزارش کامل از سیستم می‌گیره — موفقیت تو از روی همین اعداد دیده میشه.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>آماده‌شده برای <strong>آرام</strong> — Topping Courier</div>
+  <div><strong>NFC = هدیه</strong> · هدف = قرارداد کوریر · CRM · KPI</div>
+</div>
+
+</body>
+</html>

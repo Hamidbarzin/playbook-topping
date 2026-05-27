@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Toronto B2B CRM – Empire Edition</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0d0d0d;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,215,0,0.15);
+            border-radius: 18px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #111 0%, #222 60%, #333 100%);
+            border-bottom: 2px solid #d4af37;
+            padding: 35px;
+            text-align: center;
+            color: #f5d46c;
+            text-shadow: 0 0 14px rgba(255,215,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 2.3em;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #e5c76b;
+            opacity: 0.9;
+        }
+
+        /* STAT CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+            gap: 20px;
+            padding: 30px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .stat-card {
+            background: white;
+            border-left: 6px solid #d4af37;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(212,175,55,0.4);
+        }
+
+        .stat-number {
+            font-size: 2.4em;
+            font-weight: 800;
+            color: #c59d2a;
+        }
+
+        .stat-label {
+            color: #444;
+            margin-top: 3px;
+        }
+
+        /* CONTROLS */
+        .controls {
+            padding: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,215,0,0.15);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            background: #111;
+            color: white;
+            border: 2px solid #444;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+
+        .search-box input:focus {
+            border-color: #d4af37;
+            outline: none;
+            box-shadow: 0 0 12px rgba(212,175,55,0.4);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+        }
+
+        select {
+            background: #111;
+            color: white;
+            border: 2px solid #444;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        select:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b38b2b);
+            color: black;
+            box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #333;
+            color: #f2f2f2;
+            border: 1px solid #555;
+        }
+
+        /* TABLE */
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #f2f2f2;
+        }
+
+        th {
+            background: #1a1a1a;
+            padding: 15px;
+            font-weight: 600;
+            border-bottom: 1px solid #333;
+            cursor: pointer;
+            color: #d4af37;
+        }
+
+        tr:hover {
+            background: rgba(255,215,0,0.07);
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #222;
+        }
+
+        .category-badge {
+            background: #d4af37;
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* ACTION BUTTONS */
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            border: none;
+            color: white;
+        }
+
+        .btn-view { background: #1e9e52; }
+        .btn-edit { background: #d4af37; color: black; }
+        .btn-delete { background: #b30000; }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            width: 90%;
+            max-width: 600px;
+            background: #111;
+            color: white;
+            border: 1px solid #d4af37;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(212,175,55,0.3);
+        }
+
+        .modal-header {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: #d4af37;
+        }
+
+        .form-group label { color: #d4af37; }
+
+        input, textarea {
+            background: #222;
+            color: white;
+            border: 1px solid #555;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        textarea { min-height: 100px; }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+            gap: 10px;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            gap: 8px;
+        }
+
+        .page-btn {
+            background: #111;
+            color: #d4af37;
+            border: 1px solid #444;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background: #d4af37;
+            color: black;
+        }
+
+        .company-detail {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+        }
+
+    </style>
+</head>
+
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🏢 West Toronto B2B CRM – Empire Edition</h1>
+            <p>Powerful CRM Engine for Topping Courier NAS Network</p>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCompanies">0</div>
+                <div class="stat-label">Total Companies</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalCategories">0</div>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="etobicokeCount">0</div>
+                <div class="stat-label">Etobicoke Based</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="otherCount">0</div>
+                <div class="stat-label">Other Locations</div>
+            </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search companies...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <select id="categoryFilter"><option value="">All Categories</option></select>
+            <select id="locationFilter"><option value="">All Locations</option></select>
+
+            <button class="btn btn-primary" onclick="openAddModal()">+ Add Company</button>
+            <button class="btn btn-secondary" onclick="exportData()">Export CSV</button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+            <table id="companiesTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable('name')">Company Name</th>
+                        <th onclick="sortTable('category')">Category</th>
+                        <th>Address</th>
+                        <th>Email</th>
+                        <th>Website</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">Company Details</div>
+            <div id="companyDetails"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('viewModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="editModalTitle">Add Company</div>
+            <form id="companyForm">
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="formName" required>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="formAddress" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="formEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" id="formWebsite">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="formCategory" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="formDescription"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let companies = [];
+        let filteredCompanies = [];
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let sortColumn = 'name';
+        let sortDirection = 'asc';
+        let editingIndex = -1;
+
+        // Initialize with all 120 companies from documents
+        function initializeData() {
+            companies = [
+                // STEP 1
+                {name: "Asung Trading Inc", address: "154 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://asung.ca", email: "info@asung.ca", category: "Beauty & cosmetics wholesaler", description: "Wholesale distributor of professional beauty and salon products"},
+                {name: "A1 Beauty Supply", address: "15 Jevlan Dr Unit A, Etobicoke-area Toronto, ON", website: "https://www.a1beautysupply.com", email: "info@a1beautysupply.com", category: "Beauty & cosmetics wholesaler", description: "Supplies nail, hair, spa products wholesale to salons"},
+                {name: "NOC Cosmetics Inc (Jordane Cosmetics)", address: "21 Goodmark Pl, Unit 5, Etobicoke, ON M9W 6S9", website: "https://jordane.com", email: "info@jordane.com", category: "Cosmetics wholesaler", description: "Private-label and wholesale cosmetic manufacturer"},
+                {name: "Graphic Print and Copies Inc", address: "142 Islington Ave, Etobicoke, ON M8V 3B6", website: "https://www.graphicprintandcopies.com", email: "graphicprintandcopies@gmail.com", category: "Printing shop", description: "Local print shop producing business cards, flyers"},
+                {name: "Master Printing", address: "80 Jutland Rd, Unit 300A, Etobicoke, ON M8Z 2H1", website: "http://masterprinting.ca", email: "info@masterprinting.ca", category: "Printing shop", description: "Commercial printer providing marketing materials"},
+                {name: "Access Abilities – Etobicoke", address: "154 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://www.accessabilities.ca", email: "info@accessabilities.ca", category: "Medical supplier", description: "Home healthcare and mobility equipment retailer"},
+                {name: "EmerDepot Medical Supplies", address: "3220 Dufferin St Unit 14A, Toronto, ON M6A 2T3", website: "https://emerdepot.com", email: "info@emerdepot.com", category: "Medical supplier", description: "Online medical supply store shipping consumables"},
+                {name: "Beauty Supply Outlet – Etobicoke", address: "4940 Dundas St W, Etobicoke, ON M9A 1B7", website: "https://thebsoonline.com", email: "customerservice@thebsoonline.com", category: "Beauty supply", description: "Professional beauty and hair care store"},
+                {name: "Vital Planet Health Shop", address: "2877 Lake Shore Blvd W, Etobicoke, ON M8V 1J1", website: "https://www.vitalplanethealth.ca", email: "info@vitalplanethealth.ca", category: "Supplements & vitamins", description: "Health shop carrying vitamins and supplements"},
+                {name: "Naka Herbs & Vitamins Ltd", address: "252 Brockport Dr, Etobicoke, ON M9W 5S1", website: "https://nakaherbs.com", email: "info@nakaherbs.com", category: "Supplements distributor", description: "Manufacturer and distributor of branded vitamins"},
+                {name: "BodyBest", address: "60 Shaft Rd, Unit 14, Etobicoke, ON", website: "https://bodybest.com", email: "info@bodybest.com", category: "Spa & salon supplies wholesaler", description: "Wholesale supplier of spa, massage supplies"},
+                {name: "Level Up Beauty Supply", address: "15 Jutland Rd, Unit 6, Etobicoke, ON", website: "https://supply.levelupbeauty.ca", email: "support@supply.levelupbeauty.ca", category: "Beauty & cosmetics wholesaler", description: "Distributor of professional nail, lash products"},
+                {name: "Budget Electronics – Etobicoke", address: "680 Kipling Ave, Unit 16, Etobicoke, ON M8Z 5G3", website: "https://budgetelectronics.ca", email: "sales@budgetelectronics.ca", category: "Electronics & mobile parts wholesaler", description: "Wholesaler of cell phone accessories"},
+                {name: "CellStore / Toronto GTA", address: "14 Precision Rd, Etobicoke, ON", website: "https://www.cellstore.co", email: "info@cellstore.co", category: "Mobile accessories wholesaler", description: "Distributor of mobile devices and accessories"},
+                {name: "Ahon Auto Parts", address: "7 Fenmar Dr, North York, ON M9L 1M5", website: "https://ahonautoparts.ca", email: "info@ahonautoparts.ca", category: "Auto parts", description: "Supplier of automotive parts and components"},
+                {name: "Vital Auto Parts", address: "1230 Sheppard Ave W, Unit 15, North York, ON M3K 1Z9", website: "https://vitalautoparts.ca", email: "sales@vitalautoparts.ca", category: "Auto parts", description: "Distributor of small replacement auto parts"},
+                {name: "Etobicoke Medical Clinic", address: "398 Royal York Rd, Etobicoke, ON M8Y 2R5", website: "https://foundationhealth.ca/etobicoke-medical-clinic", email: "info@foundationhealth.ca", category: "Medical clinic", description: "Community medical clinic"},
+                // STEP 2
+                {name: "Mobility Specialties Inc", address: "1911 Kipling Ave, Etobicoke, ON M9W 4J4", website: "https://mobilityspecialties.ca", email: "info@mobilityspecialties.ca", category: "Medical supplies", description: "Supplier of home-care and mobility medical products"},
+                {name: "Silver Cross Etobicoke", address: "225 The East Mall, Etobicoke, ON M9B 6J1", website: "https://silvercross.com/locations/etobicoke", email: "etobicoke@silvercross.com", category: "Medical & mobility equipment", description: "Provides mobility and accessibility equipment"},
+                {name: "Wellwise by Shoppers – Etobicoke Dundas", address: "5230 Dundas St W, Etobicoke, ON M9B 1A8", website: "https://wellwise.ca", email: "customerservice@wellwise.ca", category: "Medical & wellness supplies", description: "Retailer with seniors and wellness focus"},
+                {name: "Ritchie Smyth Lawyers", address: "4953 Dundas St W, Suite 105, Etobicoke, ON M9A 1B6", website: "https://www.ritchiesmyth.com", email: "info@ritchiesmyth.com", category: "Law firm", description: "Business and estates law firm"},
+                {name: "Levitt, Lightman, Dewar & Graham LLP", address: "16 Four Seasons Pl, Suite 1, Etobicoke, ON M9B 6E5", website: "https://www.lldg.ca", email: "info@lldg.ca", category: "Law firm", description: "Full-service Etobicoke law firm"},
+                {name: "NIKA Law LLP", address: "2 St Clair Ave W, Suite 1800, Toronto, ON", website: "https://nikalaw.ca", email: "info@nikalaw.ca", category: "Law firm", description: "Boutique wills, estates and business law practice"},
+                {name: "Starkmans Health Care Depot", address: "1243 Bathurst St, Toronto, ON M5R 3H3", website: "https://starkmans.com", email: "info@starkmans.com", category: "Medical supplies wholesaler", description: "Large health-care depot supplying medical consumables"},
+                {name: "Print Three Etobicoke", address: "5468 Dundas St W, Etobicoke, ON M9B 6E3", website: "https://print3etobicoke.com", email: "etobicoke@print3.com", category: "Printing shop", description: "Business printing centre"},
+                {name: "The Printing House TPH – Etobicoke", address: "2 Carlson Ct, Etobicoke, ON M9W 7J8", website: "https://www.tph.ca", email: "etobicoke@tph.ca", category: "Commercial printing", description: "National print provider with West Toronto location"},
+                {name: "RoyTurk Office Products Ltd", address: "160 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://www.royturk.com", email: "sales@royturk.com", category: "Office supplies wholesaler", description: "Wholesale distributor of office supplies"},
+                {name: "A1 Cash and Carry – Office Supplies", address: "6295 Shawson Dr, Mississauga, ON L5T 1H4", website: "https://www.a1cashandcarry.com", email: "info@a1cashandcarry.com", category: "Office supplies wholesaler", description: "Bulk wholesaler of office and janitorial supplies"},
+                // STEP 3
+                {name: "Foods For Life Health Foods", address: "2099 Bloor St W, Toronto, ON M6S 1N2", website: "https://www.foodsforlifetoronto.com", email: "info@foodsforlifetoronto.com", category: "Vitamins & supplements", description: "Discount health food and vitamin store"},
+                {name: "Peak Performance Products Inc", address: "1010 Tapscott Rd, Toronto, ON", website: "https://pppinc.ca", email: "info@pppinc.ca", category: "Sports supplements distributor", description: "Canadian distributor of sports nutrition"},
+                {name: "Ginkgo Health Shop", address: "50 Bloor St W, Concourse Level, Toronto, ON M4W 3L8", website: "https://ginkgohealthshop.com", email: "ginkgohealthshop@gmail.com", category: "Vitamins & supplements", description: "Health shop offering professional vitamins"},
+                {name: "Albion Bakery Supplies", address: "11 Steinway Blvd, Etobicoke, ON M9W 6S9", website: "https://www.albionbakerysupplies.ca", email: "info@albionbakerysupplies.ca", category: "Bakery supplier", description: "Wholesale bakery supply house"},
+                {name: "L&M Bakers Supply Co.", address: "40 Shaft Rd, Etobicoke, ON M9W 4M2", website: "https://lmbakersupply.com", email: "info@lmbakersupply.com", category: "Bakery & cake decorating supplier", description: "Manufacturer and distributor of cake decorations"},
+                {name: "Leo Electronics", address: "451770 Albion Rd, Etobicoke, ON M9V 1C2", website: "https://leoelectronics.ca", email: "info@leoelectronics.ca", category: "Electronics & phone accessories", description: "Electronics retailer-wholesaler"},
+                {name: "Nedco – Etobicoke Branch", address: "299 Evans Ave, Etobicoke, ON M8Z 1K2", website: "https://www.nedco.ca", email: "etobicoke@nedco.ca", category: "Electrical & lighting wholesaler", description: "Electrical wholesaler supplying wiring, lighting"},
+                {name: "Costco Business Centre – Etobicoke", address: "50 Queen Elizabeth Blvd, Etobicoke, ON M8Z 1M1", website: "https://www.costco.ca", email: "etobicoke@costco.ca", category: "Bulk wholesale", description: "Warehouse supplying small businesses"},
+                // STEP 4
+                {name: "Continental Cosmetics Ltd", address: "640 The Queensway, Etobicoke, ON M8Y 1K5", website: "https://www.continentalcosmetics.com", email: "info@continentalcosmetics.com", category: "Beauty & spa wholesaler", description: "Wholesale distributor of professional spa cosmetics"},
+                {name: "Beauty D – Beauty Distribution", address: "100 Westmore Dr, Unit 15, Etobicoke, ON M9V 5C3", website: "http://beautydistributionmd.com", email: "info@beautydistributionmd.com", category: "Beauty & cosmetics wholesaler", description: "Distributor of professional cosmetics"},
+                {name: "Inglot Cosmetics – Sherway Gardens", address: "25 The West Mall, Unit 1510, Etobicoke, ON M9C 1B8", website: "https://inglotcosmetics.ca", email: "info@inglotcosmetics.ca", category: "Cosmetics", description: "Cosmetics brand store supporting professional makeup artists"},
+                {name: "Lush Cosmetics – Sherway Gardens", address: "25 The West Mall, Unit 1024, Etobicoke, ON M9C 1B8", website: "https://lush.ca", email: "customercare@lush.ca", category: "Cosmetics & personal care", description: "Manufacturer-retailer of handmade cosmetics"},
+                {name: "Kreston GTA LLP", address: "3250 Bloor St W, Suite 200, Etobicoke, ON M8X 2X9", website: "https://www.krestongta.com", email: "info@krestongta.com", category: "Accounting firm", description: "Chartered professional accounting firm"},
+                {name: "Hendricks & Associates", address: "191 The West Mall, Suite 1001, Etobicoke, ON M9C 5K8", website: "https://www.ha-accounting.com/etobicoke", email: "info@ha-accounting.com", category: "Accounting firm", description: "Public accounting firm"},
+                {name: "APC Auto Parts Centres – Etobicoke", address: "30 Jutland Rd, Etobicoke, ON M8Z 2G9", website: "https://www.autopartscentres.com", email: "etobicoke@autopartscentres.com", category: "Auto parts", description: "Auto parts store supplying replacement components"},
+                {name: "PartsAvatar – Toronto / GTA", address: "Toronto, ON", website: "https://partsavatar.ca", email: "support@partsavatar.ca", category: "Online auto parts", description: "Canada-wide online auto parts retailer"},
+                {name: "SalonCentric Canada", address: "5875 Explorers Way, Mississauga, ON L4W 0E1", website: "https://www.saloncentric.ca", email: "info@saloncentric.ca", category: "Salon & beauty wholesaler", description: "Distributor of professional salon products"},
+                // STEP 5
+                {name: "Ontario Medical Supply OMS", address: "230 Claireport Crescent, Etobicoke, ON M9W 6P6", website: "https://oms.ca", email: "info@oms.ca", category: "Medical supplies distributor", description: "Distributor of clinical and therapeutic medical supplies"},
+                {name: "Costco Pharmacy – Etobicoke", address: "50 Queen Elizabeth Blvd, Etobicoke, ON M8Z 1M1", website: "https://www.costco.ca", email: "pharmacy@costco.ca", category: "Pharmacy / medical", description: "Full-service pharmacy within warehouse"},
+                {name: "Cope Law Firm (Cote Law Firm)", address: "2 St Clair Ave W, Suite 1800, Toronto, ON", website: "https://cotelawfirm.ca", email: "info@cotelawfirm.ca", category: "Business law firm", description: "Corporate and business advisory legal services"},
+                {name: "LD Law LLP", address: "Etobicoke, ON", website: "https://www.ldlaw.ca", email: "info@ldlaw.ca", category: "Business law firm", description: "Full range of business law services"},
+                {name: "ConnectRx Inc.", address: "817 Browns Line, Etobicoke, ON M8W 3V7", website: "", email: "info@connectrx.ca", category: "Pharmaceutical wholesaler", description: "Wholesaler providing pharmaceuticals to pharmacies"},
+                // STEP 6
+                {name: "Kesan Electronics", address: "44 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "kesanelectronics@gmail.com", category: "Mobile accessories & electronics", description: "Sells cell phones, mobile accessories, gadgets"},
+                {name: "Mobile Telephone Equipment – 38 Rexdale", address: "38 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "info@38rexdalemobile.ca", category: "Mobile phone equipment wholesaler", description: "Mobile telephone equipment and supplies"},
+                {name: "Staples Print & Marketing – Queens Plate", address: "180 Queens Plate Dr, Etobicoke, ON M9W 6Y9", website: "https://stores.staplescopyandprint.ca", email: "print12@staples.ca", category: "Printing & marketing services", description: "Digital printing, business cards, presentations"},
+                {name: "LifeLabs – Etobicoke Humber College", address: "115 Humber College Blvd, Suite 715, Etobicoke, ON M9V 1B8", website: "https://www.lifelabs.com", email: "customerservice@lifelabs.com", category: "Medical laboratory", description: "Community lab collection centre"},
+                {name: "LifeLabs – Sherway Gardens", address: "190 Sherway Dr, Suite 108, Etobicoke, ON M9C 5N2", website: "https://www.lifelabs.com", email: "info@lifelabs.com", category: "Medical laboratory", description: "Laboratory location processing tests"},
+                {name: "William Osler Health System – Etobicoke General", address: "101 Humber College Blvd, Etobicoke, ON M9V 1R8", website: "https://www.williamoslerhs.ca", email: "labinfo@williamoslerhs.ca", category: "Hospital laboratory services", description: "Hospital-based laboratory providing diagnostic testing"},
+                // Additional companies from documents
+                {name: "Wellcare Medical Supplies", address: "Kipling Ave area, Etobicoke, ON", website: "", email: "info@wellcaremedicals.ca", category: "Medical supplies", description: "Local medical supply business"},
+                {name: "Wholesale Store – Bethridge Rd", address: "45 Bethridge Rd, Etobicoke, ON M9W 1M9", website: "", email: "info@bethridgewholesale.ca", category: "General wholesaler", description: "Wholesale outlet serving local retailers"},
+                {name: "Medical Equipment Supplier – Advacare", address: "Etobicoke, ON", website: "", email: "info@advacare.ca", category: "Medical equipment & supplies", description: "Supplier of medical and home-care items"},
+                {name: "Mobility Specialties – Medical Supplies Division", address: "1911 Kipling Ave, Etobicoke, ON M9W 4J4", website: "https://mobilityspecialties.ca/medical-supplies", email: "sales@mobilityspecialties.ca", category: "Medical consumables", description: "Division focused on consumable medical supplies"},
+                {name: "Accounting Firm – Etobicoke Kingsway", address: "Near Islington & Bloor, Etobicoke, ON", website: "", email: "info@etobicokeaccounting.ca", category: "Accounting firm", description: "Bookkeeping, tax and advisory services"},
+                {name: "Wholesale Store – Rexdale area", address: "3168 Rexdale Blvd, Etobicoke, ON M9W 1P6", website: "", email: "sales@rexdalewholesale.ca", category: "General wholesaler", description: "Supplies merchandise to local retailers"},
+                {name: "Medical Supplies Vendor – Kipling Area", address: "Kipling Ave corridor, Etobicoke, ON", website: "", email: "info@kiplingmedsupplies.ca", category: "Medical supplies", description: "Local shop selling medical products"},
+                {name: "Office Supply / Print Vendor – Etobicoke", address: "Norseman St / East Mall area, Etobicoke, ON", website: "", email: "orders@etobicokeoffice.ca", category: "Office supplies & printing", description: "Warehouse-style B2B office supplier"},
+                {name: "Albion Bakery Supplies – Small Retail Accounts", address: "11 Steinway Blvd, Etobicoke, ON M9W 6S9", website: "https://www.albionbakerysupplies.ca", email: "orders@albionbakerysupplies.ca", category: "Café/bakery supplier", description: "Supports cafés and boutique bakeries"},
+                {name: "L&M Bakers Supply – Cake Programs", address: "40 Shaft Rd, Etobicoke, ON M9W 4M2", website: "https://lmbakersupply.com", email: "sales@lmbakersupply.com", category: "Bakery programs & supplies", description: "Cake merchandising programs and kits"},
+                {name: "Foods For Life – Mail Order", address: "2099 Bloor St W, Toronto, ON M6S 1N2", website: "https://www.foodsforlifetoronto.com", email: "orders@foodsforlifetoronto.com", category: "Supplements mail-order", description: "Phone and email orders of vitamins"},
+                {name: "Peak Performance Products – GTA Distribution", address: "Toronto, ON", website: "https://pppinc.ca", email: "sales@pppinc.ca", category: "Sports nutrition distributor", description: "Ships cases of sports supplements"},
+                {name: "Ginkgo Health Shop – Practitioner Supply", address: "50 Bloor St W, Toronto, ON M4W 3L8", website: "https://ginkgohealthshop.com", email: "practitioner@ginkgohealthshop.com", category: "Practitioner supplements", description: "Professional-line supplements"},
+                {name: "Leo Electronics – Wholesale Department", address: "451770 Albion Rd, Etobicoke, ON M9V 1C2", website: "https://leoelectronics.ca", email: "wholesale@leoelectronics.ca", category: "Mobile & electronics wholesaler", description: "Bulk phone accessories and electronics"},
+                {name: "Nedco – Project Sales Etobicoke", address: "299 Evans Ave, Etobicoke, ON M8Z 1K2", website: "https://www.nedco.ca", email: "etobicoke.projects@nedco.ca", category: "Electrical & lighting B2B", description: "Electrical project supplies"},
+                {name: "Albion Ingredients – Café Supply", address: "11 Steinway Blvd, Etobicoke, ON M9W 6S9", website: "https://www.albionbakerysupplies.ca", email: "cafes@albionbakerysupplies.ca", category: "Café/bakery supplier", description: "Ingredients for cafés and dessert shops"},
+                {name: "L&M Bakers Supply – Smallwares & Tools", address: "40 Shaft Rd, Etobicoke, ON M9W 4M2", website: "https://lmbakersupply.com", email: "smallwares@lmbakersupply.com", category: "Bakery tools supplier", description: "Rolling pins, decorating tips and tools"},
+                {name: "Foods For Life – Practitioner Accounts", address: "2099 Bloor St W, Toronto, ON M6S 1N2", website: "https://www.foodsforlifetoronto.com", email: "practitioners@foodsforlifetoronto.com", category: "Practitioner supplement supply", description: "Works with nutritionists and naturopaths"},
+                {name: "Leo Electronics – Business Services", address: "451770 Albion Rd, Etobicoke, ON M9V 1C2", website: "https://leoelectronics.ca", email: "business@leoelectronics.ca", category: "Electronics B2B services", description: "Bulk pricing for local businesses"},
+                {name: "Nedco – Counter Sales Etobicoke", address: "299 Evans Ave, Etobicoke, ON M8Z 1K2", website: "https://www.nedco.ca", email: "etobicoke.countersales@nedco.ca", category: "Electrical counter wholesale", description: "Counter-focused B2B outlet"},
+                {name: "Continental Cosmetics – Education & Spa", address: "640 The Queensway, Etobicoke, ON M8Y 1K5", website: "https://www.continentalcosmetics.com", email: "sales@continentalcosmetics.com", category: "Spa & salon distributor", description: "Spa product lines and business support"},
+                {name: "Beauty D – Lash & Brow Distribution", address: "100 Westmore Dr, Unit 15, Etobicoke, ON M9V 5C3", website: "http://beautydistributionmd.com", email: "sales@beautydistributionmd.com", category: "Beauty & cosmetics wholesaler", description: "Lash, brow and skincare lines"},
+                {name: "Inglot Cosmetics – Pro Program", address: "25 The West Mall, Etobicoke, ON M9C 1B8", website: "https://inglotcosmetics.ca", email: "pro@inglotcosmetics.ca", category: "Pro cosmetics supplier", description: "Professional artist program"},
+                {name: "Lush Cosmetics – Corporate Gifting", address: "25 The West Mall, Etobicoke, ON M9C 1B8", website: "https://lush.ca", email: "wecare@lush.ca", category: "Corporate gifting", description: "Corporate gifting and events"},
+                {name: "Kreston GTA – Small Business Services", address: "3250 Bloor St W, Suite 200, Etobicoke, ON M8X 2X9", website: "https://www.krestongta.com", email: "smb@krestongta.com", category: "SMB accounting", description: "Small and medium-sized enterprises services"},
+                {name: "Hendricks & Associates – Corporate Tax", address: "191 The West Mall, Suite 1001, Etobicoke, ON M9C 5K8", website: "https://www.ha-accounting.com", email: "corporate@ha-accounting.com", category: "Corporate accounting", description: "Corporate and cross-border tax planning"},
+                {name: "APC Auto Parts – Delivery Desk", address: "30 Jutland Rd, Etobicoke, ON M8Z 2G9", website: "https://www.autopartscentres.com", email: "deliveries.etobicoke@autopartscentres.com", category: "Auto parts deliveries", description: "Frequent deliveries to garages"},
+                {name: "PartsAvatar – Trade / Garage Program", address: "Toronto, ON", website: "https://partsavatar.ca", email: "garages@partsavatar.ca", category: "Auto parts trade program", description: "Program for repair shops"},
+                {name: "SalonCentric – Field Sales GTA West", address: "5875 Explorers Way, Mississauga, ON L4W 0E1", website: "https://www.saloncentric.ca", email: "gta.west@saloncentric.ca", category: "Salon field sales", description: "Outside sales team for salons"},
+                {name: "West Toronto Cosmetic Distributor", address: "Etobicoke, ON", website: "", email: "info@westtorontocosmetics.com", category: "Cosmetics wholesaler", description: "Perfumes and cosmetic items wholesaler"},
+                {name: "OMS – Specialty Pharmacy Solutions", address: "230 Claireport Crescent, Etobicoke, ON M9W 6P6", website: "https://oms.ca", email: "pharmacy@oms.ca", category: "Medical / pharmacy supplies", description: "Specialty pharmacy distribution services"},
+                {name: "Costco Business Services – Etobicoke", address: "50 Queen Elizabeth Blvd, Etobicoke, ON M8Z 1M1", website: "https://www.costco.ca", email: "business@costco.ca", category: "Bulk business supplies", description: "Supports small businesses with bulk goods"},
+                {name: "Roy Turk – Stationery Wholesale", address: "160 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://www.royturk.com", email: "stationery@royturk.com", category: "Stationery wholesaler", description: "Large-volume stationery and paper"},
+                {name: "Etobicoke Business Law Group", address: "Etobicoke, ON", website: "https://www.ldlaw.ca", email: "business@ldlaw.ca", category: "Business law firm", description: "Legal support for contracts and governance"},
+                {name: "Small Business Lawyer – Etobicoke", address: "2 St Clair Ave W, Suite 1800, Toronto, ON", website: "https://cotelawfirm.ca", email: "smallbusiness@cotelawfirm.ca", category: "Small business law", description: "Startups and small enterprises legal services"},
+                {name: "Medical Supplies Vendor – Etobicoke", address: "Etobicoke, ON", website: "", email: "sales@etobicokemedicalsupply.ca", category: "Medical equipment & supplies", description: "Home-care and clinic equipment"},
+                {name: "Office Supply Wholesaler – Etobicoke", address: "160-170 Norseman St, Etobicoke, ON", website: "", email: "orders@etobicokeofficesupplies.ca", category: "Office supplies wholesale", description: "Paper, pens, filing supplies"},
+                {name: "Corporate Law Boutique – Etobicoke", address: "Etobicoke, ON", website: "", email: "info@etobicokecorporatelaw.ca", category: "Corporate/commercial law", description: "Corporate structuring and transactions"},
+                {name: "Accounting Firm – West Mall Tower", address: "191 The West Mall, Etobicoke, ON M9C 5K8", website: "", email: "info@westmallaccounting.ca", category: "Accounting", description: "Bookkeeping, assurance and tax services"},
+                {name: "Accounting Firm – Bloor West / Kingsway", address: "Bloor St W & Royal York Rd area, Etobicoke, ON", website: "", email: "info@kingswayaccounting.ca", category: "Accounting", description: "Professional practices and small enterprises"},
+                {name: "Pharmaceutical Wholesaler – New Toronto", address: "New Toronto area, Etobicoke, ON", website: "", email: "info@newtorontopharma.ca", category: "Pharmaceutical products wholesaler", description: "Pharmaceutical products to pharmacies"},
+                {name: "Wireless & Cell Accessories – Rexdale Plaza", address: "Near 500 Rexdale Blvd, Etobicoke, ON M9W 6K5", website: "", email: "rexdaleaccessories@gmail.com", category: "Cell phone accessories", description: "Phone cases, chargers and accessories"},
+                {name: "Etobicoke General Hospital – Outpatient Lab", address: "101 Humber College Blvd, Etobicoke, ON M9V 1R8", website: "https://www.williamoslerhs.ca", email: "outpatientlabs@williamoslerhs.ca", category: "Medical lab services", description: "Outpatient tests and specimen logistics"},
+                {name: "Wholesale Store – 44 Rexdale Blvd", address: "44 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "sales@44rexdalewholesale.ca", category: "General wholesale", description: "Small boxed merchandise to retailers"},
+                {name: "Wholesale Store – 3168 Rexdale Unit", address: "Unit in 3168 Rexdale Blvd, Etobicoke, ON M9W 1P6", website: "", email: "info@168rexdalebusiness.ca", category: "Wholesale store", description: "Convenience and retail outlets supplier"},
+                {name: "Etobicoke Cell Phones", address: "38 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "etobicokecellphones@gmail.com", category: "Phone accessories & electronics", description: "Phone accessories and device parts"},
+                {name: "Paging & Signalling Equipment – Rexdale", address: "38 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "paging@rexdalewholesale.com", category: "Communications equipment wholesaler", description: "Paging and signalling devices"},
+                {name: "Wireless Accessories – Widdicombe Hill", address: "73 Widdicombe Hill Blvd, Etobicoke, ON M9R 4B3", website: "", email: "widdicombewireless@gmail.com", category: "Cell phone accessories", description: "Mobile accessories and electronics"},
+                {name: "Staples Print – Business Services", address: "180 Queens Plate Dr, Etobicoke, ON M9W 6Y9", website: "https://stores.staplescopyandprint.ca", email: "businessprinting12@staples.ca", category: "B2B printing", description: "Business print team for corporate clients"},
+                {name: "LifeLabs – Mobile Service GTA West", address: "100 International Blvd, Etobicoke, ON M9W 6J6", website: "https://www.lifelabs.com", email: "mobileservice@lifelabs.com", category: "Mobile lab services", description: "Mobile phlebotomy and lab services"},
+                {name: "LifeLabs – Corporate / Occupational", address: "100 International Blvd, Etobicoke, ON M9W 6J6", website: "https://www.lifelabs.com", email: "corporate@lifelabs.com", category: "Occupational health lab", description: "Corporate wellness and drug testing"},
+                {name: "Osler Laboratory – Corporate Accounts", address: "2100 Bovaird Dr E Brampton, ON", website: "https://www.williamoslerhs.ca", email: "corporate.lab@williamoslerhs.ca", category: "Corporate lab services", description: "Specialized diagnostic testing"},
+                {name: "Etobicoke General – Point-of-Care Testing", address: "101 Humber College Blvd, Etobicoke, ON M9V 1R8", website: "https://www.williamoslerhs.ca", email: "poc.lab@williamoslerhs.ca", category: "Hospital lab support", description: "Point-of-care testing programs"},
+                {name: "Kesan Electronics – Wholesale Accessories", address: "44 Rexdale Blvd, Etobicoke, ON M9W 5Z3", website: "", email: "wholesale@kesanelectronics.ca", category: "Mobile accessories wholesaler", description: "Phone cases, screens and accessories"},
+                {name: "Rexdale Gadgets & Accessories", address: "Rexdale Blvd corridor, Etobicoke, ON", website: "", email: "info@rexdalegadgets.ca", category: "Electronics & gadgets wholesaler", description: "Small gadgets and Bluetooth speakers"},
+                {name: "EmerDepot – Etobicoke Warehouse", address: "21 Goodmark Pl, Unit 19, Etobicoke, ON M9W 6S9", website: "https://emerdepot.com/pages/wholesale", email: "wholesale@emerdepot.com", category: "Medical supplier (wholesale)", description: "Wholesale medical consumables"},
+                {name: "Graphic Print & Copies – Business Services", address: "142 Islington Ave, Etobicoke, ON M8V 3B6", website: "https://www.graphicprintandcopies.com", email: "orders@graphicprintandcopies.com", category: "Printing & office supplies", description: "Marketing materials and stationery"},
+                {name: "Access Abilities – B2B Accounts", address: "154 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://www.accessabilities.ca", email: "professional@accessabilities.ca", category: "Medical & mobility supplier", description: "Medical products to institutions"},
+                {name: "Asung Trading – Professional Accounts", address: "154 Norseman St, Etobicoke, ON M8Z 2R4", website: "https://asung.ca", email: "wholesale@asung.ca", category: "Beauty supply wholesaler", description: "Professional hair and beauty products"}
+            ];
+
+            loadFromStorage();
+            updateStats();
+            populateFilters();
+            filterAndDisplay();
+        }
+
+        function loadFromStorage() {
+            const saved = localStorage.getItem('b2bCompanies');
+            if (saved) {
+                companies = JSON.parse(saved);
+            }
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('b2bCompanies', JSON.stringify(companies));
+        }
+
+        function updateStats() {
+            document.getElementById('totalCompanies').textContent = companies.length;
+            
+            const categories = [...new Set(companies.map(c => c.category))];
+            document.getElementById('totalCategories').textContent = categories.length;
+            
+            const etobicoke = companies.filter(c => c.address.toLowerCase().includes('etobicoke')).length;
+            document.getElementById('etobicokeCount').textContent = etobicoke;
+            document.getElementById('otherCount').textContent = companies.length - etobicoke;
+        }
+
+        function populateFilters() {
+            const categories = [...new Set(companies.map(c => c.category))].sort();
+            const categoryFilter = document.getElementById('categoryFilter');
+            categoryFilter.innerHTML = '<option value="">All Categories</option>';
+            categories.forEach(cat => {
+                categoryFilter.innerHTML += `<option value="${cat}">${cat}</option>`;
+            });
+
+            const locations = [...new Set(companies.map(c => {
+                const match = c.address.match(/(Etobicoke|Toronto|North York|Mississauga)/i);
+                return match ? match[0] : 'Other';
+            }))].sort();
+            const locationFilter = document.getElementById('locationFilter');
+            locationFilter.innerHTML = '<option value="">All Locations</option>';
+            locations.forEach(loc => {
+                locationFilter.innerHTML += `<option value="${loc}">${loc}</option>`;
+            });
+        }
+
+        function filterAndDisplay() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const location = document.getElementById('locationFilter').value;
+
+            filteredCompanies = companies.filter(company => {
+                const matchesSearch = !search || 
+                    company.name.toLowerCase().includes(search) ||
+                    company.address.toLowerCase().includes(search) ||
+                    company.email.toLowerCase().includes(search) ||
+                    company.category.toLowerCase().includes(search);
+                
+                const matchesCategory = !category || company.category === category;
+                const matchesLocation = !location || company.address.includes(location);
+
+                return matchesSearch && matchesCategory && matchesLocation;
+            });
+
+            sortData();
+            displayPage(currentPage);
+            updatePagination();
+        }
+
+        function sortData() {
+            filteredCompanies.sort((a, b) => {
+                let aVal = a[sortColumn] || '';
+                let bVal = b[sortColumn] || '';
+                
+                if (sortDirection === 'asc') {
+                    return aVal.localeCompare(bVal);
+                } else {
+                    return bVal.localeCompare(aVal);
+                }
+            });
+        }
+
+        function sortTable(column) {
+            if (sortColumn === column) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortColumn = column;
+                sortDirection = 'asc';
+            }
+            filterAndDisplay();
+        }
+
+        function displayPage(page) {
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageData = filteredCompanies.slice(start, end);
+
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            pageData.forEach((company, index) => {
+                const globalIndex = companies.indexOf(company);
+                const row = `
+                    <tr>
+                        <td><strong>${company.name}</strong></td>
+                        <td><span class="category-badge">${company.category}</span></td>
+                        <td>${company.address}</td>
+                        <td>${company.email}</td>
+                        <td>${company.website ? `<a href="${company.website}" target="_blank">Visit</a>` : '-'}</td>
+                        <td>
+                            <button class="action-btn btn-view" onclick="viewCompany(${globalIndex})">View</button>
+                            <button class="action-btn btn-edit" onclick="editCompany(${globalIndex})">Edit</button>
+                            <button class="action-btn btn-delete" onclick="deleteCompany(${globalIndex})">Delete</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredCompanies.length / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.textContent = '← Previous';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    displayPage(currentPage);
+                    updatePagination();
+                }
+            };
+            pagination.appendChild(prevBtn);
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                    pageBtn.textContent = i;
+                    pageBtn.onclick = () => {
+                        currentPage = i;
+                        displayPage(currentPage);
+                        updatePagination();
+                    };
+                    pagination.appendChild(pageBtn);
+                } else if (i === currentPage - 3 || i === currentPage + 3) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 10px';
+                    pagination.appendChild(dots);
+                }
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.textContent = 'Next →';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    displayPage(currentPage);
+                    updatePagination();
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        function viewCompany(index) {
+            const company = companies[index];
+            const details = `
+                <div class="company-detail"><strong>Company:</strong> ${company.name}</div>
+                <div class="company-detail"><strong>Category:</strong> ${company.category}</div>
+                <div class="company-detail"><strong>Address:</strong> ${company.address}</div>
+                <div class="company-detail"><strong>Email:</strong> ${company.email}</div>
+                <div class="company-detail"><strong>Website:</strong> ${company.website ? `<a href="${company.website}" target="_blank">${company.website}</a>` : '-'}</div>
+                <div class="company-detail"><strong>Description:</strong> ${company.description || 'No description available'}</div>
+            `;
+            document.getElementById('companyDetails').innerHTML = details;
+            openModal('viewModal');
+        }
+
+        function openAddModal() {
+            editingIndex = -1;
+            document.getElementById('editModalTitle').textContent = 'Add Company';
+            document.getElementById('companyForm').reset();
+            openModal('editModal');
+        }
+
+        function editCompany(index) {
+            editingIndex = index;
+            const company = companies[index];
+            document.getElementById('editModalTitle').textContent = 'Edit Company';
+            document.getElementById('formName').value = company.name;
+            document.getElementById('formAddress').value = company.address;
+            document.getElementById('formWebsite').value = company.website || '';
+            document.getElementById('formEmail').value = company.email;
+            document.getElementById('formCategory').value = company.category;
+            document.getElementById('formDescription').value = company.description || '';
+            openModal('editModal');
+        }
+
+        function deleteCompany(index) {
+            if (confirm('Are you sure you want to delete this company?')) {
+                companies.splice(index, 1);
+                saveToStorage();
+                updateStats();
+                populateFilters();
+                filterAndDisplay();
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        document.getElementById('companyForm').onsubmit = (e) => {
+            e.preventDefault();
+            
+            const company = {
+                name: document.getElementById('formName').value,
+                address: document.getElementById('formAddress').value,
+                website: document.getElementById('formWebsite').value,
+                email: document.getElementById('formEmail').value,
+                category: document.getElementById('formCategory').value,
+                description: document.getElementById('formDescription').value
+            };
+
+            if (editingIndex === -1) {
+                companies.push(company);
+            } else {
+                companies[editingIndex] = company;
+            }
+
+            saveToStorage();
+            updateStats();
+            populateFilters();
+            filterAndDisplay();
+            closeModal('editModal');
+        };
+
+        function exportData() {
+            let csv = 'Company Name,Category,Address,Email,Website,Description\n';
+            companies.forEach(c => {
+                csv += `"${c.name}","${c.category}","${c.address}","${c.email}","${c.website || ''}","${c.description || ''}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'west-toronto-b2b-companies.csv';
+            a.click();
+        }
+
+        document.getElementById('searchInput').oninput = filterAndDisplay;
+        document.getElementById('categoryFilter').onchange = () => {
+            currentPage = 1;
+            filterAndDisplay();
+        };
+        document.getElementById('locationFilter').onchange = () => {
+            currentPage = 1;
+            filterAndDisplay();
+        };
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            };
+        });
+
+        initializeData();
+    </script>
+ </body>
+ </html>

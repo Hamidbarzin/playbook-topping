@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معماری سیستم Topping Express - پلتفرم لجستیک</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        * { font-family: 'Vazirmatn', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .phase-card { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .tech-card { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .role-card { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .module-card { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    </style>
+</head>
+<body class="hq-has-nav" class="bg-gray-50">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold text-center mb-4">🚚 سیستم Topping Express</h1>
+            <p class="text-center text-xl opacity-90">پلتفرم حرفه‌ای لجستیک با قابلیت‌های CRM + ERP + Billing</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-reverse space-x-8 py-4">
+                <a href="#architecture" class="text-blue-600 hover:text-blue-800 font-medium">معماری</a>
+                <a href="#roles" class="text-blue-600 hover:text-blue-800 font-medium">نقش‌ها</a>
+                <a href="#modules" class="text-blue-600 hover:text-blue-800 font-medium">ماژول‌ها</a>
+                <a href="#api" class="text-blue-600 hover:text-blue-800 font-medium">API فروشگاه‌ها</a>
+                <a href="#api-management" class="text-blue-600 hover:text-blue-800 font-medium">مدیریت API</a>
+                <a href="#saas" class="text-blue-600 hover:text-blue-800 font-medium">اپ اشتراکی (SaaS)</a>
+                <a href="#saas-phases" class="text-blue-600 hover:text-blue-800 font-medium">فازبندی SaaS</a>
+                <a href="#phases" class="text-blue-600 hover:text-blue-800 font-medium">فازها</a>
+                <a href="#database" class="text-blue-600 hover:text-blue-800 font-medium">دیتابیس</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🏗️ معماری کلی سیستم</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4">⚙️ Backend</h3>
+                    <p class="text-sm text-gray-600">Express.js + TypeScript + PostgreSQL + Redis</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold text-gray-700 mb-4">🎨 Frontend</h3>
+                    <p class="text-sm text-gray-600">React + TypeScript + TailwindCSS</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roles Section -->
+        <section id="roles" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🎭 نقش‌ها و پنل‌ها</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="role-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-3">👑 پنل ادمین</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• مدیریت کل سیستم</li>
+                        <li>• گزارش‌ها و آنالیز</li>
+                        <li>• مدیریت کاربران و نقش‌ها</li>
+                    </ul>
+                </div>
+                <div class="role-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-3">👤 پنل مشتری</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• ثبت و پیگیری سفارش</li>
+                        <li>• پرداخت و فاکتور</li>
+                        <li>• دفترچه آدرس</li>
+                    </ul>
+                </div>
+                <div class="role-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-3">🌐 پنل عمومی</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• استعلام قیمت سریع</li>
+                        <li>• رهگیری سفارش مهمان</li>
+                        <li>• معرفی خدمات</li>
+                    </ul>
+                </div>
+                <div class="role-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold mb-3">🚛 پنل راننده</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• دریافت مأموریت‌ها</li>
+                        <li>• اسکن بارکد و تحویل</li>
+                        <li>• مدیریت وضعیت آنلاین</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SaaS Section -->
+        <section id="saas" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🧩 اپ اشتراکی برای شرکت‌های حمل‌ونقل (SaaS Multi‑Tenant)</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6 space-y-4">
+                <p class="text-gray-700">به‌جای توسعه وب‌اپ اختصاصی، شرکت‌های پیک و ترابری می‌توانند در پلتفرم ما ثبت‌نام کنند و از نسخه سازمانی استفاده کنند. هزینه به‌صورت <strong>آبونمان ماهانه</strong> دریافت می‌شود.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-2">ویژگی‌های کلیدی سازمانی</h3>
+                        <ul class="list-disc pr-6 text-gray-700 space-y-1">
+                            <li>مدیریت چندسازمانی (Multi‑Tenant) با ایزولیشن داده</li>
+                            <li>دامنه اختصاصی و <span class=\"font-medium\">White‑Label</span> (لوگو، رنگ، ایمیل‌ها)</li>
+                            <li>تعریف نقش‌ها و سطوح دسترسی مخصوص هر سازمان</li>
+                            <li>اتصال به درگاه پرداخت سازمانی و تسویه‌ها</li>
+                            <li>گزارش‌های مالی/عملیاتی اختصاصی هر سازمان</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-800 mb-2">مدل تجاری و صورتحساب</h3>
+                        <ul class="list-disc pr-6 text-gray-700 space-y-1">
+                            <li>آبونمان ماهانه (پلن پایه/حرفه‌ای/Enterprise)</li>
+                            <li>قیمت‌گذاری براساس تعداد کاربر/سفارش (Seat/Usage‑Based)</li>
+                            <li>صدور فاکتور خودکار و پرداخت تکرارشونده (Stripe Subscriptions)</li>
+                            <li>آزمایش رایگان محدود (Trial) و کوپن تخفیف</li>
+                            <li>SLA و پشتیبانی در سطوح مختلف</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <h3 class="font-bold text-gray-800 mb-2">فرآیند راه‌اندازی برای شرکت‌ها</h3>
+                    <ol class="list-decimal pr-6 text-gray-700 space-y-1">
+                        <li>ثبت‌نام سازمان و تأیید مالکیت دامنه</li>
+                        <li>انتخاب پلن و تکمیل پرداخت ماهانه</li>
+                        <li>تنظیم برندینگ (لوگو، رنگ، ایمیل فرستنده)</li>
+                        <li>تعریف کاربران (ادمین سازمان، اپراتور، راننده)</li>
+                        <li>اتصال اختیاری به Shopify/WooCommerce و شروع ثبت سفارش</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        $1
+        <section id="modules" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">📱 ماژول‌های اصلی سیستم</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="module-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-4">📦 مدیریت سفارش‌ها</h3>
+                    <ul class="space-y-2">
+                        <li>• ثبت سفارش با مبدا، مقصد، وزن</li>
+                        <li>• تولید بارکد و لیبل PDF</li>
+                        <li>• رهگیری زنده</li>
+                        <li>• گزارش‌گیری کامل</li>
+                    </ul>
+                </div>
+                <div class="module-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-4">💳 ماژول مالی</h3>
+                    <ul class="space-y-2">
+                        <li>• پرداخت آنلاین (Stripe)</li>
+                        <li>• فاکتور PDF</li>
+                        <li>• محاسبه مالیات HST 13%</li>
+                    </ul>
+                </div>
+                <div class="module-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-4">🤖 موتور قیمت‌یابی هوشمند</h3>
+                    <ul class="space-y-2">
+                        <li>• مقایسه نرخ‌ها از Carrierها</li>
+                        <li>• توصیه بهترین گزینه</li>
+                        <li>• نمایش صرفه‌جویی تا 35%</li>
+                    </ul>
+                </div>
+                <div class="module-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-4">🔗 ماژول API فروشگاه‌ها</h3>
+                    <ul class="space-y-2">
+                        <li>• اتصال مستقیم به Shopify/WooCommerce</li>
+                        <li>• دریافت مستقیم سفارش‌ها از Webhook</li>
+                        <li>• تولید خودکار فاکتور و لیبل</li>
+                        <li>• مدیریت کلیدهای API و امنیت</li>
+                        <li>• همگام‌سازی وضعیت ارسال</li>
+                        <li>• گزارش‌گیری عملکرد API</li>
+                    </ul>
+                </div>
+            </div>
+                <!-- New SaaS Module Card -->
+                <div class="module-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-4">🏷️ اشتراک و مدیریت سازمان‌ها (SaaS)</h3>
+                    <ul class="space-y-2">
+                        <li>• چندسازمانی با جداسازی داده‌ها</li>
+                        <li>• پلن‌ها، آبونمان ماهانه و صورتحساب خودکار</li>
+                        <li>• White‑Label و دامنه اختصاصی</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SaaS Phases Section -->
+        <section id="saas-phases" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🗂️ فازبندی پیاده‌سازی اپ اشتراکی (SaaS) — هر فاز ۲ ماه</h2>
+            <div class="space-y-6">
+                 <div class="phase-card text-white rounded-lg p-6 card-hover">
+                     <h3 class="text-2xl font-bold mb-3">فاز 1: زیربنای چندسازمانی و هویت برند (۲ ماه)</h3>
+                     <ul class="text-sm space-y-1 md:columns-2">
+                         <li>• طراحی مدل داده چندسازمانی (Tenant Isolation)</li>
+                         <li>• ثبت‌نام سازمان، دعوت کاربر و نقش‌ها</li>
+                         <li>• White‑Label: لوگو، رنگ‌بندی، دامنه سفارشی</li>
+                         <li>• تنظیمات ایمیل فرستنده و الگوهای ایمیل</li>
+                         <li>• ماژول API فروشگاه‌ها: اتصال مستقیم به Shopify و WooCommerce</li>
+                         <li>• مدیریت کلیدهای API و وب‌هوک‌ها</li>
+                     </ul>
+                 </div>
+                <div class="phase-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-3">فاز 2: صورتحساب اشتراکی و پلن‌ها (۲ ماه)</h3>
+                    <ul class="text-sm space-y-1 md:columns-2">
+                        <li>• Stripe Subscriptions (پلن‌ها، Trial، کوپن)</li>
+                        <li>• صفحات انتخاب پلن و پرداخت تکرارشونده</li>
+                        <li>• صدور فاکتور خودکار و ایمیل پرداخت</li>
+                        <li>• محدودیت‌های پلن (Seats/Orders/Features)</li>
+                    </ul>
+                </div>
+                <div class="phase-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-3">فاز 3: اتصال فروشگاه‌ها و ورود سفارش (۲ ماه)</h3>
+                    <ul class="text-sm space-y-1 md:columns-2">
+                        <li>• اتصال Shopify/WooCommerce با وب‌هوک</li>
+                        <li>• ورود خودکار سفارش‌ها به ماژول Orders</li>
+                        <li>• محاسبه هزینه، تولید Label و Invoice</li>
+                        <li>• گزارش ورود سفارش و لاگ خطاها</li>
+                    </ul>
+                </div>
+                <div class="phase-card text-white rounded-lg p-6 card-hover">
+                    <h3 class="text-2xl font-bold mb-3">فاز 4: آنالیتیکس، SLA و مانیتورینگ (۲ ماه)</h3>
+                    <ul class="text-sm space-y-1 md:columns-2">
+                        <li>• داشبوردهای تحلیلی برای هر سازمان</li>
+                        <li>• KPIهای ارسال، تاخیر، هزینه واحد</li>
+                        <li>• SLA، اعلان‌ها و وضعیت سرویس</li>
+                        <li>• مانیتورینگ مصرف (usage) و اضافه‌مصرف</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Section -->
+        <section id="api" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🔗 ماژول API فروشگاه‌های آنلاین</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <p class="text-gray-700 mb-6 text-lg">این ماژول به فروشگاه‌های آنلاین اجازه می‌دهد تا سفارش‌های مشتریان خود را به‌صورت مستقیم و خودکار وارد پلتفرم ما کنند. این قابلیت در فاز 1 پیاده‌سازی می‌شود.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🛍️ پلتفرم‌های پشتیبانی شده</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-blue-800 mb-2">Shopify</h4>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• اتصال از طریق Shopify Admin API</li>
+                                    <li>• دریافت خودکار سفارش‌ها از Webhook</li>
+                                    <li>• همگام‌سازی وضعیت ارسال</li>
+                                    <li>• پشتیبانی از Shopify Plus</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-green-800 mb-2">WooCommerce</h4>
+                                <ul class="text-sm text-gray-700 space-y-1">
+                                    <li>• اتصال از طریق WooCommerce REST API</li>
+                                    <li>• وب‌هوک سفارشی برای سفارش‌ها</li>
+                                    <li>• همگام‌سازی موجودی و قیمت</li>
+                                    <li>• پشتیبانی از Multisite</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">⚙️ قابلیت‌های فنی</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">✓</span>
+                                <div>
+                                    <strong>مدیریت کلیدهای API:</strong> ذخیره امن کلیدهای دسترسی و وب‌هوک‌ها
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">✓</span>
+                                <div>
+                                    <strong>محاسبه خودکار هزینه:</strong> براساس وزن، مسافت و نوع سرویس
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">✓</span>
+                                <div>
+                                    <strong>تولید خودکار Label:</strong> PDF لیبل ارسال با بارکد
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">✓</span>
+                                <div>
+                                    <strong>همگام‌سازی وضعیت:</strong> بروزرسانی وضعیت ارسال در فروشگاه
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">✓</span>
+                                <div>
+                                    <strong>گزارش‌گیری کامل:</strong> آمار سفارش‌ها و عملکرد API
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">🔄 فرآیند یکپارچه‌سازی</h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2">1</div>
+                            <h4 class="font-bold text-sm">تنظیم API</h4>
+                            <p class="text-xs text-gray-600">وارد کردن کلیدهای API</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2">2</div>
+                            <h4 class="font-bold text-sm">دریافت سفارش</h4>
+                            <p class="text-xs text-gray-600">وب‌هوک سفارش جدید</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2">3</div>
+                            <h4 class="font-bold text-sm">پردازش</h4>
+                            <p class="text-xs text-gray-600">محاسبه هزینه و تولید لیبل</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mx-auto mb-2">4</div>
+                            <h4 class="font-bold text-sm">همگام‌سازی</h4>
+                            <p class="text-xs text-gray-600">بروزرسانی وضعیت</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Management Section -->
+        <section id="api-management" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">⚙️ مدیریت API و اتصالات</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🔐 امنیت و احراز هویت</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500 text-xl">🔑</span>
+                                <div>
+                                    <strong>کلیدهای API رمزگذاری شده:</strong> ذخیره امن در دیتابیس با encryption
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500 text-xl">🛡️</span>
+                                <div>
+                                    <strong>Rate Limiting:</strong> محدودیت درخواست برای جلوگیری از سوءاستفاده
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500 text-xl">✅</span>
+                                <div>
+                                    <strong>Webhook Verification:</strong> تأیید صحت درخواست‌های وب‌هوک
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-blue-500 text-xl">📊</span>
+                                <div>
+                                    <strong>Audit Log:</strong> ثبت تمام فعالیت‌های API
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">🔄 همگام‌سازی داده‌ها</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">📦</span>
+                                <div>
+                                    <strong>سفارش‌ها:</strong> دریافت خودکار از فروشگاه و ایجاد در سیستم
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">📋</span>
+                                <div>
+                                    <strong>وضعیت ارسال:</strong> بروزرسانی وضعیت در فروشگاه اصلی
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">📄</span>
+                                <div>
+                                    <strong>مستندات:</strong> ارسال فاکتور و لیبل به مشتری
+                                </div>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <span class="text-green-500 text-xl">⚠️</span>
+                                <div>
+                                    <strong>مدیریت خطا:</strong> سیستم retry و اعلان خطاها
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-8 bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">📈 آمار و مانیتورینگ API</h3>
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">99.9%</div>
+                            <div class="text-sm text-gray-600">Uptime</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">&lt;200ms</div>
+                            <div class="text-sm text-gray-600">Response Time</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600">1000+</div>
+                            <div class="text-sm text-gray-600">Requests/Day</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-orange-600">24/7</div>
+                            <div class="text-sm text-gray-600">Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Section -->
+        <section id="subscription" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">📦 اپلیکیشن اشتراکی برای شرکت‌ها</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <p class="text-gray-700 mb-4">ما قصد داریم یک اپلیکیشن اشتراکی ارائه دهیم مخصوص شرکت‌هایی که در زمینه تحویل و ترابری فعالیت دارند. به جای اینکه این شرکت‌ها مجبور باشند وب‌اپ اختصاصی برای خود بسازند، می‌توانند وارد پلتفرم ما شده و ثبت‌نام کنند. امکانات:</p>
+                <ul class="list-disc pr-6 space-y-2 text-gray-700">
+                    <li>ثبت‌نام شرکت‌ها و استفاده از وب‌اپ آماده</li>
+                    <li>پنل اختصاصی برای مدیریت سفارش‌ها</li>
+                    <li>پشتیبانی کامل از همه ماژول‌های سیستم</li>
+                    <li>پرداخت هزینه به‌صورت اشتراک ماهانه (Subscription)</li>
+                    <li>صدور فاکتور و تمدید خودکار</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Database Structure -->
+        <section id="database" class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">🗄️ ساختار دیتابیس</h2>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-blue-800 mb-2">users</h4>
+                        <p class="text-sm text-gray-600">_id, username, email, password, role</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-green-800 mb-2">customers</h4>
+                        <p class="text-sm text-gray-600">_id, company, contact, addresses</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-purple-800 mb-2">orders</h4>
+                        <p class="text-sm text-gray-600">_id, tracking, customer, route, package, status</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-red-800 mb-2">invoices</h4>
+                        <p class="text-sm text-gray-600">_id, customer, items, amounts, payment, pdf</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-yellow-800 mb-2">drivers</h4>
+                        <p class="text-sm text-gray-600">_id, user, vehicle, zone, status</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 mb-2">apiKeys</h4>
+                        <p class="text-sm text-gray-600">_id, tenant_id, store_name, platform, api_key, webhook_url, status, created_at</p>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-pink-800 mb-2">subscriptions</h4>
+                        <p class="text-sm text-gray-600">_id, company, plan, start_date, renewal_date, status</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+        <!-- Database: SaaS additions -->
+        <section class="mb-12">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-pink-800 mb-2">tenants</h4>
+                        <p class="text-sm text-gray-600">_id, name, domain, branding, owner_user, status</p>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-pink-800 mb-2">plans</h4>
+                        <p class="text-sm text-gray-600">_id, name, price_monthly, seats, features</p>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-pink-800 mb-2">subscriptions</h4>
+                        <p class="text-sm text-gray-600">_id, tenant_id, plan_id, stripe_sub_id, status, next_renewal</p>
+                    </div>
+                    <div class="bg-pink-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-pink-800 mb-2">usage</h4>
+                        <p class="text-sm text-gray-600">_id, tenant_id, period, orders_count, users_count, overage</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-2">🚚 Topping Express</h3>
+            <p class="text-gray-400">پلتفرم حرفه‌ای لجستیک برای آینده</p>
+        </div>
+    </footer>
+</body>
+</html>

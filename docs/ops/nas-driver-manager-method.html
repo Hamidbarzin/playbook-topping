@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAS Method — Driver & Driver Manager Method</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+      line-height: 1.9;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 45px;
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 4px solid #111827;
+      padding-bottom: 25px;
+      margin-bottom: 35px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #111827;
+    }
+    .header p {
+      font-size: 18px;
+      color: #4b5563;
+      margin-top: 12px;
+    }
+    h2 {
+      background: #111827;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 35px;
+      font-size: 22px;
+    }
+    h3 {
+      color: #111827;
+      border-right: 5px solid #2563eb;
+      padding-right: 12px;
+      margin-top: 25px;
+    }
+    ul {
+      padding-right: 25px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .goal {
+      background: #ecfdf5;
+      border-right: 5px solid #059669;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-weight: bold;
+    }
+    .box {
+      background: #eef2ff;
+      border-right: 5px solid #2563eb;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+    .warning {
+      background: #fff7ed;
+      border-right: 5px solid #ea580c;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-weight: bold;
+    }
+    .final {
+      background: #111827;
+      color: white;
+      padding: 25px;
+      border-radius: 16px;
+      margin-top: 40px;
+      font-size: 19px;
+      text-align: center;
+    }
+    .en {
+      direction: ltr;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 10px 0;
+      color: #374151;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      direction: rtl;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 12px;
+      text-align: right;
+    }
+    th {
+      background: #111827;
+      color: white;
+    }
+    td {
+      background: #ffffff;
+    }
+    .footer {
+      margin-top: 45px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+    }
+    @media print {
+      body { background: white; }
+      .container { box-shadow: none; margin: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>NAS Method — Driver & Driver Manager Method</h1>
+      <p>اساسنامه مدیریت راننده‌ها، کیفیت تحویل، دیسپچ و کنترل عملیات Topping Courier</p>
+      <div class="en">Driver, Dispatch, Performance, Delivery Quality and Driver Manager Operating Method</div>
+    </div>
+
+    <div class="goal">
+      هدف اصلی Driver Method: ساخت یک سیستم منظم برای مدیریت راننده‌ها، سفارش‌ها، کیفیت تحویل، زمان‌بندی، مسئولیت‌پذیری، گزارش‌دهی و کنترل عملکرد در Topping Courier.
+    </div>
+
+    <h2>فصل 1 — Driver Role Method</h2>
+    <p>راننده فقط حمل‌کننده بسته نیست؛ راننده نماینده برند Topping Courier در مقابل مشتری است.</p>
+    <ul>
+      <li>دریافت سفارش از سیستم یا دیسپچ</li>
+      <li>بررسی کامل آدرس Pickup و Drop-off</li>
+      <li>حضور به‌موقع در مبدا</li>
+      <li>رفتار حرفه‌ای با مشتری</li>
+      <li>تحویل سالم بسته</li>
+      <li>ثبت Proof of Delivery</li>
+      <li>آپدیت وضعیت سفارش</li>
+      <li>اطلاع‌رسانی سریع در صورت مشکل</li>
+    </ul>
+
+    <h2>فصل 2 — Driver Onboarding Method</h2>
+    <p>هر راننده قبل از شروع باید ثبت، بررسی و آموزش داده شود.</p>
+    <h3>مدارک لازم</h3>
+    <ul>
+      <li>Driver License</li>
+      <li>Vehicle Ownership</li>
+      <li>Insurance</li>
+      <li>Background Check در صورت نیاز</li>
+      <li>شماره تماس فعال</li>
+      <li>ایمیل</li>
+      <li>اطلاعات بانکی برای پرداخت</li>
+      <li>نوع وسیله نقلیه</li>
+    </ul>
+    <h3>آموزش اولیه</h3>
+    <ul>
+      <li>نحوه کار با اپ راننده</li>
+      <li>قوانین Pickup و Delivery</li>
+      <li>نحوه برخورد با مشتری</li>
+      <li>قوانین تأخیر</li>
+      <li>قوانین خسارت</li>
+      <li>نحوه ثبت عکس و امضا</li>
+      <li>قوانین 407، Round Trip و VIP</li>
+    </ul>
+
+    <h2>فصل 3 — Driver App Method</h2>
+    <p>تمام کار راننده باید داخل اپ یا پنل ثبت شود.</p>
+    <table>
+      <tr>
+        <th>وضعیت</th>
+        <th>معنی</th>
+      </tr>
+      <tr>
+        <td>Assigned</td>
+        <td>سفارش به راننده اختصاص داده شده است</td>
+      </tr>
+      <tr>
+        <td>Accepted</td>
+        <td>راننده سفارش را قبول کرده است</td>
+      </tr>
+      <tr>
+        <td>On the Way to Pickup</td>
+        <td>راننده به سمت مبدا حرکت کرده است</td>
+      </tr>
+      <tr>
+        <td>Picked Up</td>
+        <td>بسته تحویل گرفته شده است</td>
+      </tr>
+      <tr>
+        <td>On the Way to Drop-off</td>
+        <td>راننده به سمت مقصد حرکت کرده است</td>
+      </tr>
+      <tr>
+        <td>Delivered</td>
+        <td>بسته با موفقیت تحویل شده است</td>
+      </tr>
+      <tr>
+        <td>Failed Delivery</td>
+        <td>تحویل ناموفق بوده است</td>
+      </tr>
+      <tr>
+        <td>Issue Reported</td>
+        <td>مشکل عملیاتی ثبت شده است</td>
+      </tr>
+    </table>
+    <div class="box">
+      راننده موظف است هر مرحله را در لحظه آپدیت کند. بدون ثبت وضعیت، سفارش کامل‌شده محسوب نمی‌شود.
+    </div>
+
+    <h2>فصل 4 — Dispatch & Assignment Method</h2>
+    <p>مدیر راننده یا دیسپچ مسئول تقسیم درست سفارش‌هاست.</p>
+    <ul>
+      <li>موقعیت راننده</li>
+      <li>نوع وسیله نقلیه</li>
+      <li>ظرفیت خودرو</li>
+      <li>سابقه عملکرد راننده</li>
+      <li>فوریت سفارش</li>
+      <li>مسیر بهینه</li>
+      <li>سفارش‌های قبلی راننده</li>
+      <li>هزینه مسیر</li>
+    </ul>
+    <div class="warning">اصل مهم: سفارش VIP، فوری یا حساس باید فقط به راننده قابل اعتماد داده شود.</div>
+
+    <h2>فصل 5 — Driver Performance KPI Method</h2>
+    <p>عملکرد راننده باید با عدد و گزارش واقعی سنجیده شود.</p>
+    <table>
+      <tr>
+        <th>KPI</th>
+        <th>هدف</th>
+      </tr>
+      <tr>
+        <td>On-Time Pickup</td>
+        <td>بالاتر از 95%</td>
+      </tr>
+      <tr>
+        <td>On-Time Delivery</td>
+        <td>بالاتر از 95%</td>
+      </tr>
+      <tr>
+        <td>Completed Orders</td>
+        <td>تعداد سفارش موفق</td>
+      </tr>
+      <tr>
+        <td>Failed Delivery</td>
+        <td>کمتر از 2%</td>
+      </tr>
+      <tr>
+        <td>Customer Complaint</td>
+        <td>نزدیک صفر</td>
+      </tr>
+      <tr>
+        <td>App Update Accuracy</td>
+        <td>بالاتر از 98%</td>
+      </tr>
+      <tr>
+        <td>Proof of Delivery</td>
+        <td>100%</td>
+      </tr>
+      <tr>
+        <td>Communication Score</td>
+        <td>بالا و قابل قبول</td>
+      </tr>
+    </table>
+
+    <h2>فصل 6 — Driver Manager Method</h2>
+    <p>مدیر راننده مسئول کنترل کیفیت، نظم و عملکرد راننده‌هاست.</p>
+    <ul>
+      <li>جذب راننده مناسب</li>
+      <li>بررسی مدارک</li>
+      <li>آموزش اولیه</li>
+      <li>کنترل شیفت‌ها</li>
+      <li>تخصیص سفارش با دیسپچ</li>
+      <li>بررسی تأخیرها</li>
+      <li>بررسی شکایت‌ها</li>
+      <li>امتیازدهی به راننده</li>
+      <li>گزارش هفتگی عملکرد</li>
+      <li>پیشنهاد تشویق یا جریمه</li>
+    </ul>
+
+    <h2>فصل 7 — Communication Method</h2>
+    <p>ارتباط باید سریع، رسمی و قابل ثبت باشد.</p>
+    <ul>
+      <li>Driver App</li>
+      <li>WhatsApp Group</li>
+      <li>Phone Call برای موارد فوری</li>
+      <li>Email برای اخطار رسمی</li>
+      <li>CRM / Dispatch Notes</li>
+    </ul>
+    <div class="box">
+      هر مشکل مهم باید در سیستم ثبت شود؛ فقط گفت‌وگوی شفاهی کافی نیست.
+    </div>
+
+    <h2>فصل 8 — Pickup Method</h2>
+    <h3>قبل از Pickup</h3>
+    <ul>
+      <li>بررسی آدرس</li>
+      <li>بررسی زمان</li>
+      <li>بررسی نوع بسته</li>
+      <li>تماس فقط در صورت نیاز</li>
+      <li>حضور به‌موقع</li>
+    </ul>
+    <h3>هنگام Pickup</h3>
+    <ul>
+      <li>معرفی کوتاه و حرفه‌ای</li>
+      <li>بررسی تعداد بسته</li>
+      <li>بررسی ظاهر بسته</li>
+      <li>گرفتن عکس در صورت نیاز</li>
+      <li>ثبت Picked Up در اپ</li>
+    </ul>
+    <h3>بعد از Pickup</h3>
+    <ul>
+      <li>حرکت مستقیم به مقصد، مگر با اجازه دیسپچ</li>
+      <li>اطلاع‌رسانی فوری در صورت تأخیر</li>
+    </ul>
+
+    <h2>فصل 9 — Delivery Method</h2>
+    <h3>هنگام تحویل</h3>
+    <ul>
+      <li>تحویل به شخص درست</li>
+      <li>ثبت نام تحویل‌گیرنده</li>
+      <li>ثبت عکس یا امضا</li>
+      <li>ثبت Delivered در اپ</li>
+      <li>رفتار حرفه‌ای</li>
+    </ul>
+    <h3>اگر مشتری در محل نبود</h3>
+    <ul>
+      <li>تماس با مشتری</li>
+      <li>اطلاع به دیسپچ</li>
+      <li>گرفتن دستورالعمل</li>
+      <li>ثبت Failed Delivery</li>
+      <li>عکس از محل در صورت نیاز</li>
+    </ul>
+
+    <h2>فصل 10 — VIP / Rush Order Method</h2>
+    <p>سفارش‌های حساس باید با قانون جداگانه مدیریت شوند.</p>
+    <ul>
+      <li>راننده مطمئن انتخاب شود</li>
+      <li>مسیر سریع‌تر بررسی شود</li>
+      <li>استفاده از 407 در صورت تأیید سیستم یا دیسپچ</li>
+      <li>توقف اضافی ممنوع</li>
+      <li>آپدیت لحظه‌ای اجباری</li>
+      <li>تماس فوری در صورت مشکل</li>
+    </ul>
+
+    <h2>فصل 11 — 407 & Toll Method</h2>
+    <p>استفاده از 407 فقط وقتی قابل پرداخت است که:</p>
+    <ul>
+      <li>در سفارش VIP فعال شده باشد</li>
+      <li>دیسپچ تأیید کرده باشد</li>
+      <li>سیستم آن را ثبت کرده باشد</li>
+      <li>رسید یا مسیر قابل اثبات باشد</li>
+    </ul>
+    <div class="warning">بدون ثبت یا تأیید، هزینه 407 قابل پرداخت نیست.</div>
+
+    <h2>فصل 12 — Round Trip Method</h2>
+    <p>اگر سفارش نیاز به برگشت داشته باشد، باید از ابتدا به عنوان Round Trip ثبت شود.</p>
+    <ul>
+      <li>رفت به مقصد</li>
+      <li>برگشت کالا، سند یا پرداخت</li>
+      <li>زمان انتظار</li>
+      <li>کیلومتر اضافه</li>
+      <li>هزینه اضافی</li>
+    </ul>
+    <div class="box">
+      راننده نباید بدون تأیید دیسپچ Round Trip انجام دهد.
+    </div>
+
+    <h2>فصل 13 — Issue & Incident Method</h2>
+    <p>هر مشکل باید سریع گزارش شود.</p>
+    <h3>موارد مشکل</h3>
+    <ul>
+      <li>تأخیر</li>
+      <li>بسته آسیب‌دیده</li>
+      <li>آدرس اشتباه</li>
+      <li>مشتری در محل نیست</li>
+      <li>تصادف</li>
+      <li>مشکل خودرو</li>
+      <li>اختلاف با مشتری</li>
+      <li>بسته گم‌شده</li>
+    </ul>
+    <h3>فرآیند</h3>
+    <ol>
+      <li>توقف تصمیم شخصی</li>
+      <li>تماس با دیسپچ</li>
+      <li>ثبت مشکل در اپ</li>
+      <li>گرفتن عکس در صورت نیاز</li>
+      <li>اجرای دستور دیسپچ</li>
+    </ol>
+
+    <h2>فصل 14 — Payment & Settlement Method</h2>
+    <p>پرداخت راننده باید شفاف و بر اساس گزارش سیستم باشد.</p>
+    <ul>
+      <li>تعداد سفارش</li>
+      <li>کیلومتر</li>
+      <li>نوع سرویس</li>
+      <li>Bonus</li>
+      <li>Deduction</li>
+      <li>Toll تأییدشده</li>
+      <li>Waiting Time تأییدشده</li>
+    </ul>
+    <div class="box">
+      هر پرداخت باید با گزارش سیستم تطبیق داده شود.
+    </div>
+
+    <h2>فصل 15 — Discipline & Reward Method</h2>
+    <h3>تشویق</h3>
+    <ul>
+      <li>وقت‌شناسی</li>
+      <li>بدون شکایت</li>
+      <li>ثبت کامل Proof of Delivery</li>
+      <li>همکاری بالا</li>
+      <li>انجام موفق سفارش‌های حساس</li>
+    </ul>
+    <h3>جریمه یا اخطار</h3>
+    <ul>
+      <li>تأخیر بدون دلیل</li>
+      <li>آپدیت نکردن اپ</li>
+      <li>رفتار غیرحرفه‌ای</li>
+      <li>گم کردن بسته</li>
+      <li>عدم پاسخگویی</li>
+      <li>انجام کار خارج از سیستم</li>
+    </ul>
+    <div class="warning">
+      قانون سه اخطار: بعد از ۳ اخطار جدی، همکاری راننده قابل تعلیق یا قطع است.
+    </div>
+
+    <h2>فصل 16 — Driver Manager Weekly Report</h2>
+    <p>مدیر راننده باید هر هفته گزارش عملکرد ارائه دهد.</p>
+    <ul>
+      <li>تعداد راننده فعال</li>
+      <li>تعداد سفارش انجام‌شده</li>
+      <li>تأخیرها</li>
+      <li>شکایت‌ها</li>
+      <li>راننده‌های برتر</li>
+      <li>راننده‌های ضعیف</li>
+      <li>نیاز به جذب راننده جدید</li>
+      <li>مشکلات عملیاتی</li>
+      <li>پیشنهاد بهبود</li>
+    </ul>
+
+    <div class="final">
+      اصل نهایی Driver Method در NAS Method:<br />
+      راننده فقط نیروی حمل‌ونقل نیست؛ راننده بخشی از تجربه مشتری، اعتبار برند، کیفیت عملیات و رشد شرکت است.
+    </div>
+
+    <div class="footer">
+      Prepared for Topping Courier — NAS Method Constitution
+    </div>
+  </div>
+</body>
+</html>

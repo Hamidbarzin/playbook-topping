@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ساختار قیمت‌گذاری حرفه‌ای تاپینگ کوریر</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2933;
+      line-height: 1.9;
+    }
+    .page {
+      max-width: 1180px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a5f);
+      color: #ffffff;
+      padding: 48px 42px;
+      position: relative;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 850px;
+      color: #dbeafe;
+      font-size: 17px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #facc15;
+    }
+    .content { padding: 36px 42px 48px; }
+    .section {
+      margin-bottom: 34px;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 26px;
+      background: #ffffff;
+    }
+    .section h2 {
+      margin: 0 0 18px;
+      color: #0f172a;
+      font-size: 24px;
+      border-right: 5px solid #f59e0b;
+      padding-right: 12px;
+    }
+    .section h3 {
+      margin: 26px 0 12px;
+      color: #1e3a5f;
+      font-size: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card strong { color: #0f172a; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      overflow: hidden;
+      border-radius: 14px;
+      font-size: 15px;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 13px 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+    td {
+      border: 1px solid #e5e7eb;
+      padding: 12px 10px;
+      text-align: center;
+      background: #ffffff;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+    .success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #064e3b;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+    ul { margin: 8px 0 0; padding-right: 24px; }
+    li { margin-bottom: 6px; }
+    .formula {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      padding: 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 26px 42px;
+      font-size: 14px;
+    }
+    .footer strong { color: #facc15; }
+    @media print {
+      body { background: #ffffff; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="badge">Topping Courier Inc. | GTA Logistics Pricing System</div>
+      <h1>ساختار حرفه‌ای قیمت‌گذاری لجستیک تاپینگ کوریر</h1>
+      <p>
+        این سند برای طراحی سیستم قیمت‌گذاری هوشمند، فرم سفارش آنلاین، داشبورد ادمین و منطق محاسبه هزینه در خدمات دلیوری و لجستیک تاپینگ کوریر در منطقه GTA تهیه شده است.
+      </p>
+    </header>
+
+    <main class="content">
+      <section class="section">
+        <h2>1. فلسفه قیمت‌گذاری</h2>
+        <p>
+          قیمت‌گذاری تاپینگ کوریر نباید فقط بر اساس کیلومتر باشد. قیمت نهایی باید با توجه به نوع خودرو، فوریت، نوع کالا، وزن، ریسک، شرایط محل تحویل و زمان سرویس محاسبه شود.
+        </p>
+        <div class="grid">
+          <div class="card"><strong>مسافت:</strong> فاصله بین آدرس Pickup و Delivery</div>
+          <div class="card"><strong>نوع وسیله:</strong> Car، SUV، Cargo Van، Sprinter</div>
+          <div class="card"><strong>سطح فوریت:</strong> عادی، اکسپرس، فوری</div>
+          <div class="card"><strong>نوع کالا:</strong> عادی، حساس، غذایی، پزشکی، ارزشمند</div>
+          <div class="card"><strong>زمان سرویس:</strong> ساعات کاری، بعد از ساعت کاری، آخر هفته، تعطیلات</div>
+          <div class="card"><strong>محیط تحویل:</strong> مال، کاندو، برج اداری، Downtown</div>
+        </div>
+        <div class="note">هدف این مدل، ساخت یک شرکت ارزان نیست؛ هدف ساخت یک سرویس حرفه‌ای، قابل اعتماد، تکنولوژیک و سودآور است.</div>
+      </section>
+
+      <section class="section">
+        <h2>2. قیمت پایه بر اساس نوع وسیله نقلیه</h2>
+
+        <h3>A. سرویس با خودرو سواری — Car Job</h3>
+        <p>مناسب برای مدارک، بسته‌های کوچک، سفارش‌های سبک و کالاهای فروشگاهی.</p>
+        <table>
+          <thead>
+            <tr><th>مسافت</th><th>عادی Same Day</th><th>اکسپرس 3 ساعته</th><th>فوری 90 دقیقه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 تا 10 کیلومتر</td><td>$15</td><td>$22</td><td>$30</td></tr>
+            <tr><td>10 تا 20 کیلومتر</td><td>$19</td><td>$28</td><td>$38</td></tr>
+            <tr><td>20 تا 30 کیلومتر</td><td>$24</td><td>$35</td><td>$48</td></tr>
+            <tr><td>بیش از 30 کیلومتر</td><td>مبلغ پایه + $1.20/km</td><td>مبلغ پایه + $1.50/km</td><td>مبلغ پایه + $2/km</td></tr>
+          </tbody>
+        </table>
+        <div class="success">حداقل هزینه سفارش با خودرو: $15</div>
+
+        <h3>B. سرویس SUV</h3>
+        <p>مناسب برای کارتن متوسط، چند بسته، سفارش‌های بیزینسی و کالاهای حساس‌تر.</p>
+        <table>
+          <thead>
+            <tr><th>مسافت</th><th>عادی Same Day</th><th>اکسپرس 3 ساعته</th><th>فوری 90 دقیقه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 تا 10 کیلومتر</td><td>$20</td><td>$30</td><td>$40</td></tr>
+            <tr><td>10 تا 20 کیلومتر</td><td>$26</td><td>$38</td><td>$52</td></tr>
+            <tr><td>20 تا 30 کیلومتر</td><td>$34</td><td>$48</td><td>$65</td></tr>
+            <tr><td>بیش از 30 کیلومتر</td><td>مبلغ پایه + $1.50/km</td><td>مبلغ پایه + $2/km</td><td>مبلغ پایه + $2.50/km</td></tr>
+          </tbody>
+        </table>
+        <div class="success">حداقل هزینه سفارش با SUV: $22</div>
+
+        <h3>C. سرویس ون باری — Cargo Van Job</h3>
+        <p>مناسب برای بار تجاری، سفارش‌های عمده، انتقال بین انبارها و بسته‌های حجیم.</p>
+        <table>
+          <thead>
+            <tr><th>مسافت</th><th>عادی Same Day</th><th>اکسپرس 3 ساعته</th><th>فوری 90 دقیقه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 تا 10 کیلومتر</td><td>$35</td><td>$50</td><td>$65</td></tr>
+            <tr><td>10 تا 20 کیلومتر</td><td>$45</td><td>$65</td><td>$85</td></tr>
+            <tr><td>20 تا 30 کیلومتر</td><td>$58</td><td>$80</td><td>$105</td></tr>
+            <tr><td>بیش از 30 کیلومتر</td><td>مبلغ پایه + $2/km</td><td>مبلغ پایه + $2.50/km</td><td>مبلغ پایه + $3/km</td></tr>
+          </tbody>
+        </table>
+        <div class="success">حداقل هزینه سفارش با ون باری: $35</div>
+
+        <h3>D. اسپرینتر ون / بار سنگین</h3>
+        <p>برای پالت، بارهای صنعتی، سفارش‌های بزرگ و حمل‌های خاص باید قیمت اختصاصی صادر شود.</p>
+        <div class="note">حداقل هزینه پیشنهادی برای Sprinter / Large Freight: از $75 به بالا</div>
+      </section>
+
+      <section class="section">
+        <h2>3. دسته‌بندی کالا و هزینه اضافه</h2>
+        <table>
+          <thead>
+            <tr><th>نوع کالا</th><th>مثال</th><th>هزینه اضافه پیشنهادی</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>بسته عادی</td><td>کارتن کوچک، مدارک، پاکت</td><td>شامل قیمت پایه</td></tr>
+            <tr><td>کالای حساس Fragile</td><td>شیشه، الکترونیک، تجهیزات حساس</td><td>+$10</td></tr>
+            <tr><td>غذایی / فاسدشدنی</td><td>خاویار، کیک، غذا، محصولات دریایی</td><td>+$10 تا +$25</td></tr>
+            <tr><td>پزشکی</td><td>کلینیک، تجهیزات پزشکی، نمونه آزمایشگاهی</td><td>قیمت ویژه</td></tr>
+            <tr><td>کالای ارزشمند</td><td>جواهرات، کیف لوکس، کالای گران‌قیمت</td><td>بر اساس ارزش کالا</td></tr>
+            <tr><td>بار حجیم</td><td>مبلمان، تجهیزات صنعتی، بار بزرگ</td><td>قیمت اختصاصی</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>4. وزن و ابعاد</h2>
+        <table>
+          <thead>
+            <tr><th>وزن</th><th>هزینه اضافه</th><th>توضیح</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0 تا 5 کیلوگرم</td><td>$0</td><td>شامل قیمت پایه</td></tr>
+            <tr><td>5 تا 15 کیلوگرم</td><td>+$5</td><td>بسته نیمه‌سنگین</td></tr>
+            <tr><td>15 تا 30 کیلوگرم</td><td>+$10</td><td>بسته سنگین</td></tr>
+            <tr><td>بیش از 30 کیلوگرم</td><td>قیمت اختصاصی</td><td>نیازمند بررسی نوع خودرو و نیروی حمل</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>5. هزینه‌های محیطی و دسترسی</h2>
+        <table>
+          <thead>
+            <tr><th>شرایط محل</th><th>مثال</th><th>هزینه اضافه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pickup یا Delivery در مال</td><td>Yorkdale، Eaton Centre، Vaughan Mills</td><td>+$8 تا +$15</td></tr>
+            <tr><td>کاندو / برج مسکونی</td><td>Concierge، Elevator، Security</td><td>+$5 تا +$10</td></tr>
+            <tr><td>برج اداری Downtown</td><td>Office Tower، Loading Dock</td><td>+$5 تا +$12</td></tr>
+            <tr><td>Downtown Congestion</td><td>King، Bay، Front، Spadina</td><td>+$5 تا +$15</td></tr>
+            <tr><td>زمان انتظار</td><td>تاخیر مشتری، آسانسور، لودینگ</td><td>$12 برای هر 15 دقیقه</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2>6. هزینه‌های زمانی</h2>
+        <table>
+          <thead>
+            <tr><th>زمان سرویس</th><th>نحوه محاسبه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>بعد از ساعت کاری — After Hours</td><td>1.5 برابر قیمت عادی</td></tr>
+            <tr><td>آخر هفته — Weekend</td><td>1.5 برابر قیمت عادی</td></tr>
+            <tr><td>تعطیلات رسمی — Stat Holiday</td><td>2 برابر قیمت عادی</td></tr>
+            <tr><td>شرایط اضطراری / هوای بد</td><td>25% تا 40% اضافه</td></tr>
+          </tbody>
+        </table>
+        <div class="note">برای تعطیلات رسمی، سفارش فوری، یا شرایط خاص، قیمت پایین نباید ارائه شود؛ چون ریسک، کمبود راننده و هزینه عملیاتی بالا می‌رود.</div>
+      </section>
+
+      <section class="section">
+        <h2>7. منطق محاسبه برای دولوپر</h2>
+        <p>فرم سفارش باید ابتدا قیمت پایه را بر اساس Vehicle Type + Distance + Service Level پیدا کند، سپس هزینه‌های اضافه را جمع کند و در پایان ضریب زمانی را اعمال کند.</p>
+        <div class="formula">
+          قیمت نهایی = (قیمت پایه + هزینه کالا + هزینه وزن + هزینه دسترسی + هزینه Downtown + زمان انتظار) × ضریب زمانی + مالیات
+        </div>
+        <h3>فیلدهای ضروری در فرم سفارش</h3>
+        <div class="grid">
+          <div class="card">Pickup Address</div>
+          <div class="card">Delivery Address</div>
+          <div class="card">Distance KM</div>
+          <div class="card">Vehicle Type</div>
+          <div class="card">Service Level</div>
+          <div class="card">Package Category</div>
+          <div class="card">Weight</div>
+          <div class="card">Package Size</div>
+          <div class="card">Mall Pickup / Delivery</div>
+          <div class="card">Condo / Office Tower</div>
+          <div class="card">Downtown Zone</div>
+          <div class="card">After Hours / Weekend / Holiday</div>
+          <div class="card">Wait Time</div>
+          <div class="card">Corporate Discount</div>
+          <div class="card">Tax Calculation</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>8. تخفیف شرکتی و مشتریان B2B</h2>
+        <p>
+          برای مشتریان شرکتی، قیمت بهتر است به صورت اختصاصی و بر اساس حجم سفارش، تعداد سفارش ماهانه، مسیرهای ثابت و نوع همکاری تعیین شود.
+        </p>
+        <div class="note">بهتر است در سایت نوشته شود: «قیمت شرکتی و تخفیف حجمی بر اساس نوع همکاری قابل ارائه است.» نه اینکه تخفیف ثابت عمومی اعلام شود.</div>
+      </section>
+
+      <section class="section">
+        <h2>9. جایگاه برند</h2>
+        <p>
+          تاپینگ کوریر نباید خود را فقط یک شرکت کوریر ارزان معرفی کند. جایگاه درست برند باید این باشد:
+        </p>
+        <div class="formula">Topping Courier = Intelligent, Fast & Premium Logistics Infrastructure</div>
+        <ul>
+          <li>تمرکز روی سرعت، اعتماد و کیفیت سرویس</li>
+          <li>استفاده از تکنولوژی، داشبورد، اتوماسیون و سیستم راننده</li>
+          <li>تمرکز روی مشتریان B2B، فروشگاه‌ها، انبارها، مال‌ها، کلینیک‌ها و برندهای خاص</li>
+          <li>حفظ حاشیه سود سالم برای رشد بلندمدت</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>نسخه پیشنهادی برای توسعه‌دهنده:</strong> این سند می‌تواند مبنای طراحی Pricing Engine، فرم سفارش آنلاین، داشبورد ادمین، محاسبه خودکار قیمت و قوانین عملیاتی تاپینگ کوریر باشد.
+    </footer>
+  </div>
+</body>
+</html>

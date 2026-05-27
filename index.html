@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topping HQ — داشبورد Playbook</title>
+  <meta name="description" content="مرکز فرمان تاپینگ کوریر — متد NAS، مأموریت و Playbook عملیاتی">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070b;
+      --sidebar: #0a0c12;
+      --panel: #0e1119;
+      --panel2: #131722;
+      --border: rgba(255,255,255,.06);
+      --border2: rgba(255,255,255,.1);
+      --gold: #d4a017;
+      --gold-soft: rgba(212,160,23,.12);
+      --text: #c8ced9;
+      --muted: #6b7385;
+      --bright: #eef1f7;
+      --green: #3ecf8e;
+      --blue: #5b9cf5;
+      --purple: #9b87f5;
+      --rose: #f07178;
+      --sidebar-w: 260px;
+      --top-h: 56px;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--top-h);
+      background: rgba(6,7,11,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      padding: 0 20px 0 calc(var(--sidebar-w) + 20px);
+    }
+    .topbar-brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: inherit;
+    }
+    .topbar-logo {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold), #f0c040);
+      color: #111; font-weight: 900; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .topbar-title { font-size: 15px; font-weight: 800; color: var(--bright); }
+    .topbar-badge {
+      margin-right: auto;
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid rgba(212,160,23,.25);
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .menu-btn {
+      display: none; background: none; border: 1px solid var(--border2);
+      color: var(--bright); border-radius: 8px; padding: 6px 10px;
+      font-family: inherit; cursor: pointer; font-size: 16px;
+    }
+
+    /* ── Sidebar / فهرست ── */
+    .sidebar {
+      position: fixed; top: var(--top-h); right: 0; bottom: 0;
+      width: var(--sidebar-w); z-index: 250;
+      background: var(--sidebar);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px 12px 32px;
+    }
+    .toc-label {
+      font-size: 10px; font-weight: 800; letter-spacing: .06em;
+      color: var(--muted); padding: 0 10px 10px;
+      text-transform: uppercase;
+    }
+    .toc-group { margin-bottom: 18px; }
+    .toc-group-title {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      padding: 8px 10px 6px;
+    }
+    .toc-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 10px; border-radius: 8px;
+      color: var(--text); text-decoration: none;
+      font-size: 13px; font-weight: 600;
+      transition: background .15s, color .15s;
+    }
+    .toc-link:hover { background: rgba(255,255,255,.04); color: var(--bright); }
+    .toc-link.active { background: var(--gold-soft); color: var(--gold); }
+    .toc-link .count {
+      font-size: 10px; font-weight: 800; color: var(--muted);
+      background: rgba(255,255,255,.05); padding: 2px 7px; border-radius: 999px;
+    }
+    .toc-link.active .count { color: var(--gold); background: rgba(212,160,23,.15); }
+    .toc-divider { height: 1px; background: var(--border); margin: 12px 8px; }
+
+    /* ── Main ── */
+    .main {
+      margin-right: var(--sidebar-w);
+      margin-top: var(--top-h);
+      padding: 28px 28px 60px;
+      max-width: 960px;
+    }
+
+    /* ── Panel base ── */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .panel-head h2 {
+      font-size: 17px; font-weight: 800; color: var(--bright);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .panel-head h2 .num {
+      font-size: 10px; font-weight: 900; color: var(--gold);
+      border: 1px solid rgba(212,160,23,.3);
+      background: var(--gold-soft);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .panel-head p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel-body { padding: 20px 22px; }
+
+    /* ── Dashboard hero ── */
+    .dash-hero { margin-bottom: 24px; }
+    .dash-hero h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900; color: var(--bright);
+      line-height: 1.35; margin-bottom: 8px;
+    }
+    .dash-hero h1 span { color: var(--gold); }
+    .dash-hero .lead { font-size: 14px; color: var(--muted); max-width: 560px; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 18px; font-weight: 900; color: var(--green); }
+    .kpi-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+
+    /* ── Mission compact ── */
+    .mission-text {
+      font-size: 14px; color: var(--text);
+      border-right: 3px solid var(--gold);
+      padding: 4px 16px 4px 0;
+      line-height: 1.85;
+    }
+    .mission-text strong { color: var(--gold); }
+
+    /* ── NAS row ── */
+    .nas-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    .nas-item {
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px;
+    }
+    .nas-item .letter {
+      font-size: 20px; font-weight: 900; margin-bottom: 6px;
+    }
+    .nas-item:nth-child(1) .letter { color: var(--blue); }
+    .nas-item:nth-child(2) .letter { color: var(--gold); }
+    .nas-item:nth-child(3) .letter { color: var(--green); }
+    .nas-item h3 { font-size: 13px; font-weight: 800; color: var(--bright); margin-bottom: 4px; }
+    .nas-item p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .checklist {
+      margin-top: 14px; padding: 14px 16px;
+      background: var(--panel2); border-radius: 10px;
+      border: 1px dashed rgba(212,160,23,.2);
+      font-size: 12px; color: var(--muted);
+    }
+    .checklist strong { color: var(--gold); }
+
+    /* ── Phases table ── */
+    .phase-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .phase-table th {
+      text-align: right; font-size: 10px; font-weight: 800;
+      color: var(--muted); text-transform: uppercase;
+      padding: 0 12px 10px; border-bottom: 1px solid var(--border);
+    }
+    .phase-table td {
+      padding: 12px; border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .phase-table tr:last-child td { border-bottom: none; }
+    .phase-table td:first-child {
+      width: 36px; font-weight: 900; color: var(--gold); text-align: center;
+    }
+    .phase-table .name { font-weight: 700; color: var(--bright); }
+    .phase-table .desc { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    /* ── Rules list ── */
+    .rules-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-row {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 12px 14px; background: var(--panel2);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .rule-row .icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+    .rule-row h4 { font-size: 13px; font-weight: 800; color: var(--bright); }
+    .rule-row p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── Playbook fehrest ── */
+    .lib-search-wrap { padding: 16px 22px; border-bottom: 1px solid var(--border); }
+    .lib-search {
+      width: 100%; background: var(--panel2);
+      border: 1px solid var(--border2); border-radius: 10px;
+      padding: 10px 14px; color: var(--bright);
+      font-family: inherit; font-size: 13px; outline: none;
+    }
+    .lib-search:focus { border-color: rgba(212,160,23,.4); }
+    .lib-search::placeholder { color: var(--muted); }
+    .lib-meta {
+      padding: 10px 22px; font-size: 11px; color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-section { border-bottom: 1px solid var(--border); }
+    .cat-section:last-child { border-bottom: none; }
+    .cat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px; cursor: pointer;
+      background: rgba(255,255,255,.015);
+      user-select: none;
+    }
+    .cat-header:hover { background: rgba(255,255,255,.03); }
+    .cat-header h3 {
+      font-size: 14px; font-weight: 800; color: var(--bright);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .cat-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .cat-dot.core { background: var(--gold); }
+    .cat-dot.roadmap { background: var(--blue); }
+    .cat-dot.ops { background: var(--green); }
+    .cat-dot.sales { background: var(--purple); }
+    .cat-dot.legal { background: var(--rose); }
+    .cat-header .badge {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+    }
+    .cat-header .chevron {
+      color: var(--muted); font-size: 12px; transition: transform .2s;
+    }
+    .cat-section.open .chevron { transform: rotate(180deg); }
+    .cat-body { display: none; padding: 0 12px 12px; }
+    .cat-section.open .cat-body { display: block; }
+
+    .doc-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 8px;
+      text-decoration: none; color: inherit;
+      transition: background .15s;
+    }
+    .doc-row:hover { background: rgba(255,255,255,.04); }
+    .doc-row.hidden { display: none; }
+    .doc-row-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .doc-row:hover .doc-row-title { color: var(--bright); }
+    .doc-row-action {
+      font-size: 11px; font-weight: 700; color: var(--gold);
+      white-space: nowrap; opacity: .7;
+    }
+    .doc-row:hover .doc-row-action { opacity: 1; }
+
+    footer {
+      margin-right: var(--sidebar-w);
+      padding: 20px 28px 32px;
+      text-align: center; font-size: 11px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--gold); }
+
+    .overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.5); z-index: 240;
+    }
+    .overlay.show { display: block; }
+
+    @media (max-width: 900px) {
+      .kpi-row { grid-template-columns: repeat(3, 1fr); }
+      .nas-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 0 16px; }
+      .menu-btn { display: block; margin-left: 12px; }
+      .sidebar {
+        transform: translateX(100%);
+        transition: transform .25s;
+        top: 0; padding-top: calc(var(--top-h) + 12px);
+        box-shadow: -8px 0 30px rgba(0,0,0,.4);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main, footer { margin-right: 0; padding-left: 16px; padding-right: 16px; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="فهرست">☰</button>
+  <a class="topbar-brand" href="#dashboard">
+    <div class="topbar-logo">T</div>
+    <span class="topbar-title">Topping HQ</span>
+  </a>
+  <span class="topbar-badge" id="topBadge">Playbook Dashboard</span>
+</header>
+
+<aside class="sidebar" id="sidebar">
+  <div class="toc-label">فهرست مطالب</div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">تیم‌ها</div>
+    <a class="toc-link" href="/strategic-marketing" style="color:var(--gold);background:var(--gold-soft)">📣 تیم مارکتینگ</a>
+  </div>
+
+  <div class="toc-divider"></div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">داشبورد</div>
+    <a class="toc-link active" href="#dashboard" data-section="dashboard">🏠 خانه</a>
+    <a class="toc-link" href="#mission" data-section="mission">🎯 مأموریت</a>
+    <a class="toc-link" href="#nas" data-section="nas">⚡ متد NAS</a>
+    <a class="toc-link" href="#phases" data-section="phases">📍 فازهای رشد</a>
+    <a class="toc-link" href="#rules" data-section="rules">📋 قوانین عملیاتی</a>
+  </div>
+
+  <div class="toc-divider"></div>
+
+  <div class="toc-group">
+    <div class="toc-group-title">فهرست Playbook</div>
+    <a class="toc-link" href="#library" data-section="library">📚 همه اسناد <span class="count" id="tocTotal">—</span></a>
+    <a class="toc-link" href="#cat-core" data-section="cat-core">NAS & هسته <span class="count" id="tocCore">0</span></a>
+    <a class="toc-link" href="#cat-roadmap" data-section="cat-roadmap">نقشه راه <span class="count" id="tocRoadmap">0</span></a>
+    <a class="toc-link" href="#cat-ops" data-section="cat-ops">عملیات <span class="count" id="tocOps">0</span></a>
+    <a class="toc-link" href="#cat-sales" data-section="cat-sales">فروش & مارکتینگ <span class="count" id="tocSales">0</span></a>
+    <a class="toc-link" href="#cat-legal" data-section="cat-legal">قیمت & قرارداد <span class="count" id="tocLegal">0</span></a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- ۰ — Dashboard -->
+  <div class="dash-hero" id="dashboard">
+    <h1>داشبورد <span>Playbook</span> تاپینگ</h1>
+    <p class="lead">مرکز فرمان — مأموریت، متد NAS، نقشه راه و تمام اسناد عملیاتی در یک‌جا.</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val" id="kpiDocs">—</div><div class="kpi-lbl">سند Playbook</div></div>
+    <div class="kpi"><div class="kpi-val">NAS™</div><div class="kpi-lbl">DNA عملیاتی</div></div>
+    <div class="kpi"><div class="kpi-val">۵</div><div class="kpi-lbl">فاز رشد</div></div>
+    <div class="kpi"><div class="kpi-val">B2B</div><div class="kpi-lbl">تمرکز بازار</div></div>
+    <div class="kpi"><div class="kpi-val">95%</div><div class="kpi-lbl">هدف SLA</div></div>
+  </div>
+
+  <!-- ۱ — Mission -->
+  <section class="panel" id="mission">
+    <div class="panel-head">
+      <div>
+        <h2><span class="num">۰۱</span> مأموریت</h2>
+        <p>چرا تاپینگ وجود دارد</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p class="mission-text">
+        <strong>مأموریت:</strong>
+        تاپینگ کوریر یک شبکه لجستیک B2B لایه‌ای، هوشمند و مقیاس‌پذیر است.
+        با متد NAS™ از GTA شروع می‌کنیم، SLA را تثبیت می‌کنیم، و مرحله‌به‌مرحله
+        به شبکه‌ای جهانی تبدیل می‌شویم — بدون رشد هیجانی.
+      </p>
+    </div>
+  </section>
+
+  <!-- ۲ — NAS -->
+  <section class="panel" id="nas">
+    <div class="panel-head">
+      <div>
+        <h2><span class="num">۰۲</span> متد NAS™</h2>
+        <p>Network · AI · Secure & Swift</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="nas-row">
+        <div class="nas-item">
+          <div class="letter">N</div>
+          <h3>Network — شبکه</h3>
+          <p>نود شهری، هاب منطقه‌ای، پل بین‌شهری، گیت‌وی بین‌المللی.</p>
+        </div>
+        <div class="nas-item">
+          <div class="letter">A</div>
+          <h3>AI — هوش مصنوعی</h3>
+          <p>مسیریابی، تخصیص، پیش‌بینی تقاضا، قیمت‌گذاری، کنترل SLA.</p>
+        </div>
+        <div class="nas-item">
+          <div class="letter">S</div>
+          <h3>Secure & Swift</h3>
+          <p>تحویل امن و سریع با استانداردهای Playbook.</p>
+        </div>
+      </div>
+      <div class="checklist">
+        <strong>چک‌لیست NAS:</strong>
+        N: شبکه قوی‌تر؟ · A: AI تقویت؟ · S: امنیت و سرعت بیشتر؟
+        — تصمیم بدون NAS = رد · پروژه بدون KPI = تعلیق
+      </div>
+    </div>
+  </section>
+
+  <!-- ۳ — Phases -->
+  <section class="panel" id="phases">
+    <div class="panel-head">
+      <div>
+        <h2><span class="num">۰۳</span> فازهای رشد</h2>
+        <p>مسیر جغرافیایی GTA → جهان</p>
+      </div>
+    </div>
+    <div class="panel-body" style="padding:0">
+      <table class="phase-table">
+        <thead><tr><th>#</th><th>فاز</th><th>توضیح</th></tr></thead>
+        <tbody>
+          <tr><td>۱</td><td><div class="name">GTA — فتح منطقه‌ای</div></td><td><div class="desc">یک نود، تثبیت سود و SLA، گسترش در شهر</div></td></tr>
+          <tr><td>۲</td><td><div class="name">Ontario — بین‌شهری</div></td><td><div class="desc">پل بین شهرها بدون توسعه عجولانه</div></td></tr>
+          <tr><td>۳</td><td><div class="name">Canada — شبکه ملی</div></td><td><div class="desc">تورنتو هاب مادر + شهرهای کلیدی</div></td></tr>
+          <tr><td>۴</td><td><div class="name">North America</div></td><td><div class="desc">ورود هوشمند به آمریکا — یک نود</div></td></tr>
+          <tr><td>۵</td><td><div class="name">Worldwide</div></td><td><div class="desc">گیت‌وی بین‌المللی — پل جهانی</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ۴ — Rules -->
+  <section class="panel" id="rules">
+    <div class="panel-head">
+      <div>
+        <h2><span class="num">۰۴</span> قوانین عملیاتی</h2>
+        <p>سیستم قبل از فرد</p>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="rules-list">
+        <div class="rule-row"><span class="icon">👤</span><div><h4>تخصص، نه عمومی</h4><p>هر بخش توسط متخصص همان حوزه + یک امین مورد اعتماد.</p></div></div>
+        <div class="rule-row"><span class="icon">⚙️</span><div><h4>سیستم‌محور</h4><p>KPI و Playbook — نه تصمیم فردمحور. Slack = HQ.</p></div></div>
+        <div class="rule-row"><span class="icon">📊</span><div><h4>KPI شفاف</h4><p>Efficiency · Speed · Coverage · Integration</p></div></div>
+        <div class="rule-row"><span class="icon">🔒</span><div><h4>کنترل مرکزی + استقلال نود</h4><p>HQ مغز شبکه؛ نودها مستقل با استاندارد یکپارچه.</p></div></div>
+        <div class="rule-row"><span class="icon">💰</span><div><h4>رشد بدون هیجان</h4><p>هر فاز باید سودآوری را اثبات کند قبل از فاز بعد.</p></div></div>
+        <div class="rule-row"><span class="icon">🤖</span><div><h4>AI-First</h4><p>اول اتوماسیون، بعد استخدام.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۵ — Playbook Library -->
+  <section class="panel" id="library">
+    <div class="panel-head">
+      <div>
+        <h2><span class="num">۰۵</span> فهرست Playbook</h2>
+        <p>تمام اسناد — دسته‌بندی شده</p>
+      </div>
+    </div>
+    <div class="lib-search-wrap">
+      <input type="search" class="lib-search" id="search" placeholder="جستجو در عنوان یا نام فایل…" autocomplete="off">
+    </div>
+    <div class="lib-meta" id="docCount">در حال بارگذاری…</div>
+    <div id="catalog"></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Topping Courier Inc.</strong> · NAS Method™ · © 2026
+</footer>
+
+<script>
+  const CATEGORIES = [
+    { id: 'core', label: 'NAS & هسته', dot: 'core' },
+    { id: 'roadmap', label: 'نقشه راه', dot: 'roadmap' },
+    { id: 'ops', label: 'عملیات', dot: 'ops' },
+    { id: 'sales', label: 'فروش & مارکتینگ', dot: 'sales' },
+    { id: 'legal', label: 'قیمت & قرارداد', dot: 'legal' }
+  ];
+
+  const TITLE_FA = {
+    'metud nas': 'متد NAS™ — قانون اساسی',
+    'nas propazal': 'پروپوزال متد NAS',
+    'roadmao': 'نقشه راه امپراتوری — کامل',
+    'sumery road': 'خلاصه نقشه راه',
+    'plan toronto': 'پلان پایلوت تورنتو',
+    'topping courier strategic marketing': 'برنامه استراتژیک مارکتینگ',
+    'topping marketing dna final': 'Marketing DNA — Final',
+    'topping veloxa scalable sales roadmap': 'فروش مقیاس‌پذیر Veloxa',
+    'namayandeha': 'شبکه نمایندگان',
+    'topping small parcel strategy': 'استراتژی Small Parcel'
+  };
+
+  let manifest = [];
+  const catalog = document.getElementById('catalog');
+  const search = document.getElementById('search');
+  const countEl = document.getElementById('docCount');
+
+  function displayTitle(doc) {
+    const key = doc.title.toLowerCase();
+    for (const [k, v] of Object.entries(TITLE_FA)) {
+      if (key.includes(k) || doc.keywords.includes(k.replace(/ /g, '-'))) return v;
+    }
+    return doc.title.replace(/\b\w/g, c => c); // keep as-is but could prettify
+  }
+
+  function buildCatalog() {
+    catalog.innerHTML = '';
+    CATEGORIES.forEach(cat => {
+      const docs = manifest.filter(d => d.cat === cat.id);
+      if (!docs.length) return;
+
+      const section = document.createElement('div');
+      section.className = 'cat-section open';
+      section.id = 'cat-' + cat.id;
+
+      section.innerHTML = `
+        <div class="cat-header" data-cat="${cat.id}">
+          <h3><span class="cat-dot ${cat.dot}"></span>${cat.label}</h3>
+          <span><span class="badge">${docs.length} سند</span> <span class="chevron">▼</span></span>
+        </div>
+        <div class="cat-body"></div>`;
+
+      const body = section.querySelector('.cat-body');
+      docs.forEach(doc => {
+        const a = document.createElement('a');
+        a.className = 'doc-row';
+        a.href = '/' + doc.path;
+        a.dataset.search = (displayTitle(doc) + ' ' + doc.title + ' ' + doc.source + ' ' + doc.keywords).toLowerCase();
+        a.innerHTML = `<span class="doc-row-title">${displayTitle(doc)}</span><span class="doc-row-action">مشاهده ←</span>`;
+        body.appendChild(a);
+      });
+
+      section.querySelector('.cat-header').addEventListener('click', () => {
+        section.classList.toggle('open');
+      });
+
+      catalog.appendChild(section);
+    });
+
+    updateCounts();
+  }
+
+  function updateCounts() {
+    const counts = { core: 0, roadmap: 0, ops: 0, sales: 0, legal: 0 };
+    manifest.forEach(d => { if (counts[d.cat] !== undefined) counts[d.cat]++; });
+    document.getElementById('kpiDocs').textContent = manifest.length;
+    document.getElementById('tocTotal').textContent = manifest.length;
+    document.getElementById('tocCore').textContent = counts.core;
+    document.getElementById('tocRoadmap').textContent = counts.roadmap;
+    document.getElementById('tocOps').textContent = counts.ops;
+    document.getElementById('tocSales').textContent = counts.sales;
+    document.getElementById('tocLegal').textContent = counts.legal;
+  }
+
+  function filterDocs() {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll('.doc-row').forEach(row => {
+      const show = !q || row.dataset.search.includes(q);
+      row.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    countEl.textContent = q
+      ? visible + ' نتیجه از ' + manifest.length + ' سند'
+      : manifest.length + ' سند در ' + CATEGORIES.filter(c => manifest.some(d => d.cat === c.id)).length + ' دسته';
+  }
+
+  fetch('/manifest.json')
+    .then(r => r.json())
+    .then(data => {
+      manifest = data.filter(d => !d.path.endsWith('/index.html'));
+      buildCatalog();
+      filterDocs();
+    })
+    .catch(() => { countEl.textContent = 'خطا در بارگذاری'; });
+
+  search.addEventListener('input', filterDocs);
+
+  // Sidebar scroll spy
+  const tocLinks = document.querySelectorAll('.toc-link[data-section]');
+  const sections = ['dashboard','mission','nas','phases','rules','library','cat-core','cat-roadmap','cat-ops','cat-sales','cat-legal'];
+
+  function onScroll() {
+    let current = 'dashboard';
+    for (const id of sections) {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 90) current = id;
+    }
+    tocLinks.forEach(a => {
+      a.classList.toggle('active', a.dataset.section === current || a.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll);
+
+  // Mobile menu
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  document.getElementById('menuBtn').addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+  });
+  overlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  });
+  tocLinks.forEach(a => a.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    overlay.classList.remove('show');
+  }));
+</script>
+</body>
+</html>

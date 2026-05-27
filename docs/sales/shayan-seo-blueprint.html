@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Toopin Courier — Shayan's SEO & Local Growth Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080d;
+  --surface:#0e0f17;
+  --card:#13141e;
+  --card2:#191a27;
+  --border:rgba(255,255,255,.07);
+  --border2:rgba(255,255,255,.13);
+  --text:#dde2f0;
+  --muted:#8a879e;
+  --muted2:#55526a;
+  --orange:#fb923c;
+  --yellow:#fbbf24;
+  --green:#34d399;
+  --blue:#818cf8;
+  --purple:#c084fc;
+  --red:#fb7185;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background: var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  line-height:1.8;
+  min-height:100vh;
+  position:relative;
+}
+
+/* animated mesh background */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 5% 5%, rgba(129,140,248,.1), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 95% 15%, rgba(251,146,60,.09), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(192,132,252,.06), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+/* subtle dot grid */
+body::after{
+  content:"";
+  position:fixed;inset:0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+  z-index:0;
+}
+
+.container{
+  width:min(1100px,calc(100% - 32px));
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+
+/* ── HERO ── */
+.hero{
+  padding:80px 0 52px;
+  position:relative;
+  border-bottom:1px solid var(--border);
+  animation: fadeUp .6s ease both;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(129,140,248,.3);
+  background:rgba(129,140,248,.09);
+  color:#a5b4fc;
+  border-radius:999px;
+  padding:6px 14px;
+  font:700 11px 'IBM Plex Mono',monospace;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+.badge::before{content:"◈ ";font-size:10px}
+h1{
+  font-size:clamp(2rem,5vw,4rem);
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-.03em;
+  margin-bottom:18px;
+}
+h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg, #c7d2fe 0%, #818cf8 40%, #c084fc 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-desc{
+  max-width:720px;
+  color:var(--muted);
+  font-size:.97rem;
+  line-height:1.75;
+}
+
+.metrics-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:36px;
+}
+.metric{
+  background:linear-gradient(160deg, rgba(255,255,255,.038), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px 18px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color .2s, transform .2s;
+}
+.metric:hover{border-color:var(--border2);transform:translateY(-2px)}
+.metric::before{
+  content:"";
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  opacity:.6;
+}
+.metric strong{
+  display:block;
+  font-size:2rem;
+  font-weight:900;
+  color:#fff;
+  line-height:1;
+  margin-bottom:8px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.metric span{font-size:.78rem;color:var(--muted2);line-height:1.4}
+
+/* ── NAV ── */
+.nav-wrap{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(20px) saturate(1.4);
+  background:rgba(7,8,13,.88);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  width:min(1100px,calc(100% - 24px));
+  margin:auto;
+  display:flex;
+  overflow-x:auto;
+  gap:2px;
+  padding:7px 0;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  color:var(--muted);
+  text-decoration:none;
+  white-space:nowrap;
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:.82rem;
+  font-weight:500;
+  transition:.18s ease;
+  display:flex;align-items:center;gap:6px;
+}
+.nav a:hover{background:rgba(129,140,248,.1);color:#a5b4fc}
+
+/* ── SECTIONS ── */
+section{
+  scroll-margin-top:72px;
+  padding:56px 0;
+  border-bottom:1px solid var(--border);
+}
+.section-head{
+  display:flex;gap:16px;align-items:flex-start;
+  margin-bottom:28px;
+  animation: fadeUp .5s ease both;
+}
+.num{
+  min-width:46px;height:46px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:rgba(129,140,248,.1);
+  border:1px solid rgba(129,140,248,.22);
+  color:#a5b4fc;
+  font:700 13px 'IBM Plex Mono',monospace;
+  flex-shrink:0;
+}
+h2{font-size:1.6rem;font-weight:800;line-height:1.3}
+.sub{color:var(--muted);font-size:.91rem;margin-top:5px}
+
+/* ── CARDS ── */
+.card{
+  background:linear-gradient(160deg, rgba(255,255,255,.042), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s, transform .2s;
+}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+/* focus principle cards */
+.principle{
+  position:relative;
+  overflow:hidden;
+  min-height:170px;
+  padding-top:26px;
+}
+.principle::before{
+  content:"";
+  position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+}
+.principle .icon{font-size:1.5rem;margin-bottom:12px;display:block}
+.principle h3{font-size:.98rem;font-weight:700;color:#fff;margin-bottom:6px}
+.principle p{font-size:.83rem;color:var(--muted);line-height:1.65}
+
+/* ── TAGS ── */
+.tag{
+  display:inline-block;
+  font:600 11px 'IBM Plex Mono',monospace;
+  padding:4px 10px;
+  border-radius:999px;
+  letter-spacing:.03em;
+}
+.t-orange{background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.25)}
+.t-green{background:rgba(52,211,153,.09);color:var(--green);border:1px solid rgba(52,211,153,.22)}
+.t-yellow{background:rgba(251,191,36,.09);color:var(--yellow);border:1px solid rgba(251,191,36,.22)}
+.t-red{background:rgba(251,113,133,.1);color:var(--red);border:1px solid rgba(251,113,133,.25)}
+.t-blue{background:rgba(129,140,248,.1);color:#a5b4fc;border:1px solid rgba(129,140,248,.25)}
+.t-purple{background:rgba(192,132,252,.1);color:var(--purple);border:1px solid rgba(192,132,252,.25)}
+
+/* ── ALERTS ── */
+.alert{
+  border-radius:14px;
+  padding:18px 20px;
+  margin:18px 0;
+  border:1px solid var(--border);
+  background:var(--card);
+  font-size:.9rem;
+}
+.alert strong{color:#fff}
+.alert.blue{
+  background:rgba(129,140,248,.07);
+  border-color:rgba(129,140,248,.2);
+  color:#c7d2fe;
+}
+.alert.red{
+  background:rgba(251,113,133,.07);
+  border-color:rgba(251,113,133,.25);
+  color:#fecdd3;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.alert.red::before{
+  content:"⚠";
+  font-size:1.2rem;
+  flex-shrink:0;
+  color:var(--red);
+  margin-top:1px;
+}
+
+/* ── FORMULA ── */
+.formula{
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:8px;
+  margin-top:16px;
+}
+.fs{
+  padding:10px 16px;border-radius:12px;
+  background:rgba(255,255,255,.055);
+  border:1px solid var(--border);
+  font-weight:700;font-size:.88rem;
+  color:#fff;
+}
+.arr{color:var(--blue);font-size:1.2rem;font-weight:700}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th,td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:middle;text-align:right}
+th{
+  color:var(--muted2);
+  font-size:.73rem;
+  font-family:'IBM Plex Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  background:rgba(255,255,255,.02);
+}
+td:first-child{color:#fff;font-weight:700}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ── LISTS ── */
+ul{padding-right:0;list-style:none;color:var(--muted);font-size:.88rem}
+li{
+  margin:8px 0;
+  padding-right:18px;
+  position:relative;
+  line-height:1.65;
+}
+li::before{
+  content:"—";
+  position:absolute;right:0;
+  color:var(--muted2);
+}
+li strong{color:var(--text)}
+
+/* ── DNA STRIP ── */
+.dna-strip{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-top:22px;
+  justify-content:center;
+}
+.dna-pill{
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(129,140,248,.09);
+  border:1px solid rgba(129,140,248,.22);
+  color:#c7d2fe;
+  font-weight:700;
+  font-size:.84rem;
+  transition:.2s;
+}
+.dna-pill:hover{background:rgba(129,140,248,.16);border-color:rgba(129,140,248,.4)}
+
+/* ── PAY SECTION ── */
+.pay-intro{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+.pay-stat{
+  background:linear-gradient(160deg, rgba(255,255,255,.038), rgba(255,255,255,.015));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+}
+.pay-stat .pval{
+  font-size:1.6rem;
+  font-weight:900;
+  font-family:'IBM Plex Mono',monospace;
+  line-height:1;
+  margin-bottom:6px;
+}
+.pay-stat span{font-size:.75rem;color:var(--muted2)}
+.pay-stat.c-green .pval{color:var(--green)}
+.pay-stat.c-orange .pval{color:var(--orange)}
+.pay-stat.c-purple .pval{color:var(--purple)}
+
+/* ── FOOTER ── */
+.footer{
+  padding:40px 0 64px;
+  text-align:center;
+  color:var(--muted2);
+  font-size:.8rem;
+  line-height:1.9;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.section-head{animation-delay:.05s}
+.card{animation:fadeUp .5s ease both}
+
+@media(max-width:860px){
+  .metrics-row,.grid-4,.grid-3,.grid-2,.pay-intro{grid-template-columns:1fr}
+  h1{font-size:2rem}
+  .hero{padding:50px 0 36px}
+  section{padding:40px 0}
+}
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+
+<header class="hero container" id="top">
+  <div class="badge">Shayan · Growth & Local SEO Engine</div>
+  <h1>ماموریت شایان در<br><em>Toopin Courier</em></h1>
+  <p class="hero-desc">
+    این سند، شرح وظایف جدید، متمرکز و ضربتی شایان در فاز ۱ استارتاپ است. هدف: حذف ۱۰۰٪ شاخ‌وبرگ‌های اضافه و تمرکز کامل روی گوگل، سئو و استخراج لید داغ B2B.
+  </p>
+  <div class="metrics-row">
+    <div class="metric"><strong>۱۰۰٪</strong><span>تمرکز روی لیدهای ارگانیک</span></div>
+    <div class="metric"><strong>۰٪</strong><span>محتوای متفرقه سوشال</span></div>
+    <div class="metric"><strong>۳۰</strong><span>لید روزانه برای ماشین فروش</span></div>
+    <div class="metric"><strong>۱</strong><span>هدف: رشد نقدینگی لوکال</span></div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="toopin-courier-roadmap.html">🗺️ هسته تمرکز (نقشه راه)</a>
+    <a href="#tasks">وظایف روزانه</a>
+    <a href="#kpi">شاخص‌ها (KPI)</a>
+    <a href="#forbidden">قوانین آهنین</a>
+    <a href="#shayan-pay">💰 مدل پرداخت</a>
+  </nav>
+</div>
+
+<main class="container">
+
+<!-- ── 01 FOCUS ── -->
+<section id="focus">
+  <div class="section-head">
+    <div class="num">01</div>
+    <div>
+      <h2>هسته تمرکز جدید شایان</h2>
+      <div class="sub">نقطه قوت شایان رشد محلی و سئو است — انرژی او نباید پخش شود. &nbsp;<a href="toopin-courier-roadmap.html" style="color:var(--blue);font-size:.82rem;text-decoration:none;border:1px solid rgba(129,140,248,.3);background:rgba(129,140,248,.08);padding:3px 10px;border-radius:999px;font-weight:700;transition:.15s" onmouseover="this.style.background='rgba(129,140,248,.18)'" onmouseout="this.style.background='rgba(129,140,248,.08)'">مشاهده نقشه راه کامل ←</a></div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card principle">
+      <span class="icon">🗺️</span>
+      <h3>Local SEO Engine</h3>
+      <p>بالا آوردن تاپین کوریر در کلمات کلیدی کلیدی انتاریو و لوکال مپس تا هر کس لجستیک خواست ما را پیدا کند.</p>
+    </div>
+    <div class="card principle">
+      <span class="icon">🎯</span>
+      <h3>Lead Generation</h3>
+      <p>استخراج روزانه داتا و لیدهای گرم B2B (صاحبان کسب‌وکار، انبارها، کترینگ‌ها) برای تغذیه تیم فروش حضوری.</p>
+    </div>
+    <div class="card principle">
+      <span class="icon">⚡</span>
+      <h3>Conversion Optimization</h3>
+      <p>بهینه‌سازی لندینگ پیج‌ها برای تبدیل ورودی‌های گوگل به تماس مستقیم یا فرم ثبت سفارش.</p>
+    </div>
+    <div class="card principle">
+      <span class="icon">🗂️</span>
+      <h3>CRM Data Support</h3>
+      <p>تضمین اینکه داتاها تمیز وارد سیستم می‌شوند تا هیچ لیدی در فالوآپ گم نشود.</p>
+    </div>
+  </div>
+
+  <div class="alert blue">
+    <strong>فرمول خروجی شایان:</strong>
+    <div class="formula">
+      <span class="fs">Local Keyword Rank</span>
+      <span class="arr">→</span>
+      <span class="fs">Inbound Leads</span>
+      <span class="arr">+</span>
+      <span class="fs">Target List</span>
+      <span class="arr">→</span>
+      <span class="fs">Sales Team Ammo 🎯</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02 TASKS ── -->
+<section id="tasks">
+  <div class="section-head">
+    <div class="num">02</div>
+    <div>
+      <h2>برنامه اجرایی و وظایف شایان</h2>
+      <div class="sub">تفکیک تسک‌های مجاز و ضروری در فاز ضربتی کنترل Burn Rate.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="color:#fff;font-weight:700;margin-bottom:16px;font-size:1rem">✅ تسک‌های اجباری و روزانه</h3>
+      <ul>
+        <li><strong>بهینه‌سازی مستمر Google Maps / GMB:</strong> دریافت ریویو، آپدیت لوکیشن و رنک محلی در ریجن‌های انتاریو.</li>
+        <li><strong>تغذیه ماشین فروش (Outbound List):</strong> استخراج ۳۰ کسب‌وکار B2B واجد شرایط روزانه (تلفن، نام مدیر، آدرس).</li>
+        <li><strong>On-Page SEO و محتوای هدفمند:</strong> کار روی کلمات کلیدی تجاری مانند "B2B courier Ontario".</li>
+        <li><strong>ثبت داتا در CRM:</strong> ایجاد پایپ‌لاین شفاف لیدها به همراه تیم فروش.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);font-weight:700;margin-bottom:16px;font-size:1rem">🚫 بخش‌های حذف‌شده از دوش شایان</h3>
+      <ul>
+        <li>تولید محتوای سنگین و مستمر برای اینستاگرام و فیسبوک.</li>
+        <li>مدیریت کمپین‌های پولی متا و ادز (فریز ماهی ۷۰۰ دلار هزینه).</li>
+        <li>برندینگ گسترده بدون بازگشت سرمایه مستقیم.</li>
+        <li>کارهای متفرقه Outreach بدون هماهنگی با پایپ‌لاین فروش.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── 03 KPI ── -->
+<section id="kpi">
+  <div class="section-head">
+    <div class="num">03</div>
+    <div>
+      <h2>شاخص‌های ارزیابی عملکرد (KPIs)</h2>
+      <div class="sub">متریک‌های شفاف برای سنجش خروجی واقعی، نه صرفاً ساعت حضور.</div>
+    </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>عنوان شاخص (KPI)</th>
+          <th>تارگت فاز ۱</th>
+          <th>توضیح و تأثیر مستقیم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>رشد رتبه لوکال مپس</td>
+          <td><span class="tag t-green">Top 3</span></td>
+          <td>قرار گرفتن در ۳ رتبه اول نقشه گوگل در سرچ‌های کلیدی منطقه عملیاتی.</td>
+        </tr>
+        <tr>
+          <td>لیدهای گرم ورودی (Inbound)</td>
+          <td><span class="tag t-blue">رشد ماهانه</span></td>
+          <td>تعداد تماس‌ها یا فرم‌های پرشده توسط مشتریان B2B واقعی از طریق سایت.</td>
+        </tr>
+        <tr>
+          <td>استخراج لیست هدف (Target List)</td>
+          <td><span class="tag t-orange">۱۵۰ لید / هفته</span></td>
+          <td>ارائه لیست تمیز از کسب‌وکارهای B2B به بازاریاب حضوری جهت تماس.</td>
+        </tr>
+        <tr>
+          <td>نظم داتا و CRM Discipline</td>
+          <td><span class="tag t-red">۱۰۰٪ بدون خطا</span></td>
+          <td>ثبت دقیق دیتا در CRM داخلی بدون اتکا به حافظه شخصی.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── 04 FORBIDDEN ── -->
+<section id="forbidden">
+  <div class="section-head">
+    <div class="num">04</div>
+    <div>
+      <h2>قوانین آهنین نقش شایان</h2>
+      <div class="sub">این قوانین تضمین می‌کنند که تمرکز شرکت در فاز اول هرگز از بین نرود.</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="color:var(--green);font-weight:700;margin-bottom:14px;font-size:.95rem">بایدها</h3>
+      <ul>
+        <li>هر تلاش باید مستقیماً به لید ارگانیک یا تغذیه بازاریاب حضوری متصل باشد.</li>
+        <li>کانال‌های سوشال در وضعیت Maintenance قرار می‌گیرند.</li>
+        <li>گزارش هفتگی بر اساس رنکینگ گوگل و تعداد داتای تحویل‌شده به فروش است.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);font-weight:700;margin-bottom:14px;font-size:.95rem">نبایدها</h3>
+      <ul>
+        <li>ایجاد هرگونه کمپین پولی بدون تایید مستقیم Founder ممنوع است.</li>
+        <li>پخش انرژی روی شاخ‌وبرگ‌های مدیریتی پیچیده ممنوع است.</li>
+        <li>صرف زمان برای محتوای فاقد پتانسیل جذب مشتری B2B ممنوع است.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dna-strip">
+    <span class="dna-pill">Focus on Google Search</span>
+    <span class="dna-pill">Feed the Sales Engine</span>
+    <span class="dna-pill">Zero Waste Content</span>
+    <span class="dna-pill">Data Over Intuition</span>
+  </div>
+</section>
+
+<!-- ── 05 PAY ── -->
+<section id="shayan-pay">
+  <div class="section-head">
+    <div class="num">05</div>
+    <div>
+      <h2>مدل پرداخت شرطی و بونس‌های شایان</h2>
+      <div class="sub">پرداخت برای خروجی ملموس و داتا — نه برای زمان صرف‌شده یا تلاش فاقد نتیجه.</div>
+    </div>
+  </div>
+
+  <div class="pay-intro">
+    <div class="pay-stat c-orange">
+      <div class="pval">$10</div>
+      <span>بونس به ازای هر لید ارگانیک ورودی</span>
+    </div>
+    <div class="pay-stat c-green">
+      <div class="pval">$15</div>
+      <span>بونس برای هر جلسه فروش رزرو‌شده</span>
+    </div>
+    <div class="pay-stat c-purple">
+      <div class="pval">$50–$100</div>
+      <span>بونس بستن قرارداد نهایی</span>
+    </div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>نوع فعالیت / خروجی</th>
+          <th>ساختار پرداخت</th>
+          <th>شرط لازم برای تایید و واریز</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>سئو و لوکال رنکینگ</td>
+          <td><span class="tag t-green">حقوق پایه / ساعتی محدود</span></td>
+          <td>فقط برای ساعات بلاک‌شده و تاییدشده که خروجی آن رشد رنک گوگل یا بهینه‌سازی لندینگ پیج باشد.</td>
+        </tr>
+        <tr>
+          <td>استخراج لیست هدف B2B</td>
+          <td><span class="tag t-blue">کردیت به ازای هر لید تمیز</span></td>
+          <td>لیست ۳۰ تایی روزانه (نام بیزینس، شماره تلفن، آدرس، نام مدیر) بدون دیتای فیک، ثبت‌شده در CRM.</td>
+        </tr>
+        <tr>
+          <td>لید ارگانیک ورودی (Inbound)</td>
+          <td><span class="tag t-orange">$10 Bonus</span></td>
+          <td>به ازای هر لید داغ B2B که از گوگل مپس یا سایت تماس بگیرد، فرم پر کند و آماده پرزنت باشد.</td>
+        </tr>
+        <tr>
+          <td>جلسه موفق فروش (Meeting Booked)</td>
+          <td><span class="tag t-yellow">$15 Bonus</span></td>
+          <td>اگر لیدهای استخراج‌شده منجر به رزرو جلسه حضوری یا آنلاین معتبر برای Founder شود.</td>
+        </tr>
+        <tr>
+          <td>بستن قرارداد نهایی (Client Signed)</td>
+          <td><span class="tag t-purple">$50–$100 Bonus</span></td>
+          <td>وقتی لید ارگانیک یا لید استخراجی توسط تیم فروش کلوز شود و اولین Order ثبت شود.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert red">
+    <strong>قانون آهنین پرداخت:</strong> اگر لیدهای استخراج‌شده فیک باشند، یا سئو ورودی واقعی ایجاد نکند، هیچ بونسی تعلق نمی‌گیرد. حقوق پایه کاملاً مشروط به تأیید روزانه کیفیت داتا در CRM است تا ریسک Burn Rate برای شرکت صفر شود.
+  </div>
+</section>
+
+</main>
+
+<footer class="footer container">
+  <p>© 2026 Toopin Courier / Veloxa — Shayan's Alignment Strategy</p>
+  <p style="margin-top:4px">این سند مکمل سند اصلی Marketing DNA بوده و ملاک ارزیابی و همکاری شایان در فاز اول است.</p>
+</footer>
+
+</body>
+</html>

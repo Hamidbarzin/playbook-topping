@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topping Courier - NAS Playbook 2027–2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel:wght@600;800;900&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="nas-glassmorphic-theme.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --bg-2:#0f0f14;
+      --gold:#d4af37;
+      --gold-soft:#e2c766;
+      --muted:#bfbfbf;
+      --text:#f2f2f2;
+      --accent:linear-gradient(90deg, #b88a1b, #e7d089, #b88a1b);
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    html,body{height:100%;}
+    body{
+      margin:0; background:radial-gradient(80% 120% at 20% 10%, #12121a 0%, var(--bg) 40%),
+                              radial-gradient(60% 90% at 120% -10%, #17171f 0%, var(--bg) 50%);
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.7; letter-spacing:.2px;
+    }
+    .hero{position:relative; padding:56px 24px 28px; text-align:center; border-bottom:1px solid rgba(212,175,55,.2);
+      background:radial-gradient(1200px 400px at 50% -60%, rgba(212,175,55,.15), transparent 60%),
+                 linear-gradient(180deg, rgba(255,255,255,.02), transparent 30%);
+    }
+    .brand{font-family:Cinzel, serif; font-weight:900; letter-spacing:.6px;}
+    .gold-text{background:var(--accent); -webkit-background-clip:text; background-clip:text; color:transparent;}
+    .subtitle{color:var(--muted); max-width:1000px; margin:10px auto 0;}
+    .wrap{max-width:1400px; margin:0 auto; padding:30px 18px 80px;}
+    .bi{display:grid; gap:18px;}
+    @media(min-width:980px){ .bi{grid-template-columns:1fr 1fr;} }
+    .card{background:var(--bg-2); border:1px solid rgba(212,175,55,.18); border-radius:var(--radius); padding:22px 20px; box-shadow:var(--shadow);}
+    .section-title{font-family:Cinzel, serif; font-weight:800; font-size:24px; letter-spacing:.4px; margin:0 0 10px;}
+    .rule{display:block; height:3px; background:var(--accent); border-radius:6px; margin-top:8px; opacity:.9;}
+    h2{font-family:Cinzel, serif; font-weight:800; font-size:22px; margin:0 0 16px; color:var(--gold);}
+    h3{font-weight:800; margin:16px 0 8px; color:var(--gold-soft);}
+    p{margin:10px 0;}
+    ul{margin:10px 0 10px 22px;}
+    li{margin:6px 0;}
+    .i18n-fa{direction:rtl; font-family:Vazirmatn, Tahoma, sans-serif;}
+    .i18n-fa ul{margin:10px 22px 10px 0;}
+    .callout{border:1px solid rgba(226,199,102,.45); background:linear-gradient(180deg, rgba(226,199,102,.08), rgba(226,199,102,.03)); padding:14px 16px; border-radius:14px;}
+    .grid{display:grid; gap:12px;}
+    @media(min-width:760px){ .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:1fr 1fr 1fr;} }
+    .pill {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      background: rgba(15, 15, 20, 0.9);
+      padding: 8px 12px;
+      border-radius: 30px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+    }
+    .pill button { background: none; border: 1px solid var(--gold); color: var(--gold-soft); padding: 6px 15px; border-radius: 15px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+    .pill button:hover { background: rgba(212, 175, 55, 0.1); }
+    .pill button.active { background: var(--gold); color: #0b0b0f; }
+    
+    /* Sidebar Navigation */
+    .layout { display: flex; min-height: 100vh; }
+    aside { width: 260px; background: var(--bg-2); border-right: 1px solid rgba(212,175,55,.2); padding: 20px 0; position: fixed; left: 0; top: 0; height: 100vh; overflow-y: auto; z-index: 100; }
+    aside .logo { padding: 0 20px 15px; border-bottom: 1px solid rgba(212,175,55,.15); margin-bottom: 15px; }
+    aside .logo h1 { font-size: 18px; margin: 0; font-family: Cinzel, serif; }
+    aside .sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    aside .nav { display: flex; flex-direction: column; gap: 6px; padding: 0 12px; }
+    aside .nav a { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 14px; transition: all 0.2s; border: 1px solid transparent; }
+    aside .nav a:hover { background: rgba(212,175,55,.1); border-color: rgba(212,175,55,.3); }
+    aside .nav a.active { background: rgba(212,175,55,.15); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+    aside .hr { height: 1px; background: rgba(212,175,55,.15); margin: 12px 0; }
+    main.content-with-sidebar { flex: 1; margin-left: 260px; width: calc(100% - 260px); }
+    
+    .progress { height: 8px; background: rgba(212,175,55,.15); border-radius: 4px; overflow: hidden; margin: 10px 0; }
+    .bar { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); transition: width 0.6s ease; }
+    .soft { color: var(--muted); font-size: 14px; }
+    .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    
+    footer{color:#b9b9b9; text-align:center; padding:30px 20px 60px;}
+    .small{font-size:13px; color:#a9a9a9;}
+    html{scroll-behavior:smooth;}
+  </style>
+</head>
+
+<body class="hq-has-nav" class="lang-fa">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+  <div class="layout">
+    
+    <!-- Sidebar -->
+    <aside>
+      <div class="logo">
+        <h1>
+          <span class="i18n i18n-en gold-text">NAS Playbook 2027–2028</span>
+          <span class="i18n i18n-fa gold-text" dir="rtl">پلی‌بوک NAS ۲۰۲۷–۲۰۲۸</span>
+        </h1>
+        <div class="sub">
+          <span class="i18n i18n-en">Global Expansion (EU + MENA)</span>
+          <span class="i18n i18n-fa" dir="rtl">توسعه جهانی (اروپا + منا)</span>
+        </div>
+      </div>
+      
+      <div class="pill">
+        <button id="btn-en" aria-pressed="false">EN</button>
+        <button id="btn-fa" class="active" aria-pressed="true">FA</button>
+      </div>
+      
+      <div class="hr"></div>
+      
+      <nav class="nav">
+        <a href="index.html" style="background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #000; font-weight: 700;">
+          <span class="i18n i18n-en">🏠 Dashboard</span>
+          <span class="i18n i18n-fa" dir="rtl">🏠 داشبورد</span>
+        </a>
+        
+        <div class="hr"></div>
+        
+        <a href="NAS-Plan-Toronto-Pilot-Fasle1.html">
+          <span class="i18n i18n-en">📋 Phase 1 — Toronto Pilot</span>
+          <span class="i18n i18n-fa" dir="rtl">📋 فصل ۱ — پایلوت تورنتو</span>
+        </a>
+        
+        <a href="NAS_Playbook_2026-2027.html">
+          <span class="i18n i18n-en">📅 Playbook 2026-27</span>
+          <span class="i18n i18n-fa" dir="rtl">📅 پلی‌بوک ۲۶-۲۷</span>
+        </a>
+        
+        <div class="hr"></div>
+        
+        <a href="#exec">
+          <span class="i18n i18n-en">📊 Executive Summary</span>
+          <span class="i18n i18n-fa" dir="rtl">📊 خلاصه اجرایی</span>
+        </a>
+        
+        <a href="#nas">
+          <span class="i18n i18n-en">🎯 NAS Framework</span>
+          <span class="i18n i18n-fa" dir="rtl">🎯 چارچوب NAS</span>
+        </a>
+        
+        <a href="#kpis">
+          <span class="i18n i18n-en">📈 KPIs Dashboard</span>
+          <span class="i18n i18n-fa" dir="rtl">📈 داشبورد KPI</span>
+        </a>
+        
+        <a href="#esg">
+          <span class="i18n i18n-en">🌱 ESG & Sustainability</span>
+          <span class="i18n i18n-fa" dir="rtl">🌱 ESG و پایداری</span>
+        </a>
+      </nav>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="content-with-sidebar">
+      <header class="hero">
+        <h1 class="brand"><span class="gold-text">Topping Courier</span> — NAS Playbook 2027–2028</h1>
+        <p class="subtitle">
+          <span class="i18n i18n-en">Global Expansion (EU + MENA Hubs) | <span class="gold-text">Network · AI · Secure & Swift</span></span>
+          <span class="i18n i18n-fa" dir="rtl">توسعه جهانی (هاب‌های اروپا + منا) | <span class="gold-text">شبکه · هوش مصنوعی · امن و سریع</span></span>
+        </p>
+      </header>
+      
+      <div class="wrap">
+        
+        <!-- Executive Summary -->
+        <section id="exec" class="card">
+          <h2>
+            <span class="i18n i18n-en">Executive Summary</span>
+            <span class="i18n i18n-fa" dir="rtl">خلاصه اجرایی</span>
+          </h2>
+          <div class="grid g2">
+            <div class="i18n i18n-en">
+              <p><strong>Goal:</strong> Global Expansion (EU + MENA Hubs). Execute by strict Year → Quarter → Month cadence.</p>
+              <ul>
+                <li>Q1 — Build/secure capacity & structure</li>
+                <li>Q2 — Scale lanes/process or AI features</li>
+                <li>Q3 — Operationalize & measure</li>
+                <li>Q4 — Optimize, govern, and prep next-year capital</li>
+              </ul>
+            </div>
+            <div class="i18n i18n-fa" dir="rtl">
+              <p><strong>هدف:</strong> توسعه جهانی (هاب‌های اروپا + منا). اجرای دقیق بر اساس سال→فصل→ماه.</p>
+              <ul>
+                <li>فصل ۱ — ایجاد/تأمین ظرفیت و ساختار</li>
+                <li>فصل ۲ — مقیاس‌پذیری مسیرها یا قابلیت‌های AI</li>
+                <li>فصل ۳ — عملیاتی‌سازی و اندازه‌گیری</li>
+                <li>فصل ۴ — بهینه‌سازی، حاکمیت و آمادگی سرمایه سال بعد</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        
+        <!-- NAS Framework -->
+        <section id="nas" class="cards">
+          <div class="card">
+            <h3>N — Network</h3>
+            <p class="soft">
+              <span class="i18n i18n-en">Partnerships, reps, hubs.</span>
+              <span class="i18n i18n-fa" dir="rtl">مشارکت‌ها، نمایندگان، هاب‌ها.</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>A — AI</h3>
+            <p class="soft">
+              <span class="i18n i18n-en">Dispatch, routing, predictive ETA, analytics.</span>
+              <span class="i18n i18n-fa" dir="rtl">اعزام، مسیریابی، ETA پیش‌بینی، تحلیل‌ها.</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>S — Secure</h3>
+            <p class="soft">
+              <span class="i18n i18n-en">Compliance, data protection, ESG governance.</span>
+              <span class="i18n i18n-fa" dir="rtl">انطباق، حفاظت داده، حاکمیت ESG.</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Swift</h3>
+            <p class="soft">
+              <span class="i18n i18n-en">Speed/SLA, latency cuts, delivery excellence.</span>
+              <span class="i18n i18n-fa" dir="rtl">سرعت/SLA، کاهش تأخیر، تحویل عالی.</span>
+            </p>
+          </div>
+        </section>
+        
+        <!-- Q1 -->
+        <section class="card">
+          <h2>
+            <span class="i18n i18n-en">Q1 — Regional Contracts & Lane Scaling</span>
+            <span class="i18n i18n-fa" dir="rtl">فصل ۱ — قراردادهای منطقه‌ای و مقیاس‌پذیری مسیرها</span>
+          </h2>
+          <div class="grid g3">
+            <div class="card">
+              <h3>
+                <span class="i18n i18n-en">M1 — Regional Contracts</span>
+                <span class="i18n i18n-fa" dir="rtl">ماه ۱ — قراردادهای منطقه‌ای</span>
+              </h3>
+              <p class="soft">
+                <span class="i18n i18n-en">Sign second-region rep agreements (EU or MENA). Rep scoring, facility audits, lane costing.</span>
+                <span class="i18n i18n-fa" dir="rtl">امضای قراردادهای نماینده منطقه دوم. امتیازدهی نماینده، ممیزی تسهیلات، هزینه‌یابی مسیر.</span>
+              </p>
+              <p><strong>KPIs:</strong> Rep score ≥85 • SLA ≥98% • 5 active lanes</p>
+            </div>
+            <div class="card">
+              <h3>
+                <span class="i18n i18n-en">M2 — Lane Scaling</span>
+                <span class="i18n i18n-fa" dir="rtl">ماه ۲ — مقیاس‌پذیری مسیرها</span>
+              </h3>
+              <p class="soft">
+                <span class="i18n i18n-en">Scale lanes & capacity. Block space contracts, peak planning, SLA enforcement.</span>
+                <span class="i18n i18n-fa" dir="rtl">مقیاس‌پذیری مسیرها و ظرفیت. قراردادهای فضای بلوکی، برنامه‌ریزی پیک، اجرای SLA.</span>
+              </p>
+              <p><strong>KPIs:</strong> On-time ≥97% • Cost/stop ↓5%</p>
+            </div>
+            <div class="card">
+              <h3>
+                <span class="i18n i18n-en">M3 — Playbooks v2</span>
+                <span class="i18n i18n-fa" dir="rtl">ماه ۳ — پلی‌بوک‌ها نسخه ۲</span>
+              </h3>
+              <p class="soft">
+                <span class="i18n i18n-en">Harmonize EU/MENA SOPs. Unified SOP, escalation, audits.</span>
+                <span class="i18n i18n-fa" dir="rtl">هماهنگ‌سازی SOPهای اروپا/منا. SOP یکپارچه، تشدید، ممیزی‌ها.</span>
+              </p>
+              <p><strong>KPIs:</strong> SOP coverage 100% • Breach ≤1%</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Q2-Q4 Similar Structure -->
+        <section class="card">
+          <h2>
+            <span class="i18n i18n-en">Q2–Q4 — AI Scaling & Optimization</span>
+            <span class="i18n i18n-fa" dir="rtl">فصل ۲–۴ — مقیاس‌پذیری و بهینه‌سازی AI</span>
+          </h2>
+          <div class="callout">
+            <p>
+              <span class="i18n i18n-en"><strong>Q2:</strong> Dynamic pricing engine, demand forecasting, automation boost (RPA, e-docs)</span>
+              <span class="i18n i18n-fa" dir="rtl"><strong>فصل ۲:</strong> موتور قیمت‌گذاری پویا، پیش‌بینی تقاضا، تقویت اتوماسیون (RPA، اسناد الکترونیکی)</span>
+            </p>
+            <p>
+              <span class="i18n i18n-en"><strong>Q3:</strong> Predictive analytics, capacity planning, ML model refinement</span>
+              <span class="i18n i18n-fa" dir="rtl"><strong>فصل ۳:</strong> تحلیل‌های پیش‌بینی، برنامه‌ریزی ظرفیت، اصلاح مدل ML</span>
+            </p>
+            <p>
+              <span class="i18n i18n-en"><strong>Q4:</strong> ESG audit, profitability review, investor readiness</span>
+              <span class="i18n i18n-fa" dir="rtl"><strong>فصل ۴:</strong> ممیزی ESG، بررسی سودآوری، آمادگی سرمایه‌گذار</span>
+            </p>
+          </div>
+        </section>
+        
+        <!-- KPIs Dashboard -->
+        <section id="kpis" class="card">
+          <h2>
+            <span class="i18n i18n-en">KPIs Dashboard</span>
+            <span class="i18n i18n-fa" dir="rtl">داشبورد KPI</span>
+          </h2>
+          <div class="grid g3">
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">On-time Delivery</span>
+                <span class="i18n i18n-fa" dir="rtl">تحویل به‌موقع</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="98"></div></div>
+              <p class="soft">Target ≥ 98%</p>
+            </div>
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">Margin</span>
+                <span class="i18n i18n-fa" dir="rtl">حاشیه</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="43"></div></div>
+              <p class="soft">Target ≥ 43%</p>
+            </div>
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">Automation</span>
+                <span class="i18n i18n-fa" dir="rtl">اتوماسیون</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="65"></div></div>
+              <p class="soft">Target ≥ 65%</p>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ESG & Sustainability -->
+        <section id="esg" class="card">
+          <h2>
+            <span class="i18n i18n-en">ESG & Sustainability</span>
+            <span class="i18n i18n-fa" dir="rtl">ESG و پایداری</span>
+          </h2>
+          <div class="grid g3">
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">CO₂ Reduction</span>
+                <span class="i18n i18n-fa" dir="rtl">کاهش CO₂</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="22"></div></div>
+              <p class="soft">
+                <span class="i18n i18n-en">Target 22% via AI routing</span>
+                <span class="i18n i18n-fa" dir="rtl">هدف ۲۲٪ از طریق مسیریابی AI</span>
+              </p>
+            </div>
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">Compliance</span>
+                <span class="i18n i18n-fa" dir="rtl">انطباق</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="100"></div></div>
+              <p class="soft">
+                <span class="i18n i18n-en">Audit readiness</span>
+                <span class="i18n i18n-fa" dir="rtl">آمادگی ممیزی</span>
+              </p>
+            </div>
+            <div class="card">
+              <strong>
+                <span class="i18n i18n-en">Safety & Quality</span>
+                <span class="i18n i18n-fa" dir="rtl">ایمنی و کیفیت</span>
+              </strong>
+              <div class="progress"><div class="bar" data-val="97"></div></div>
+              <p class="soft">Damage ≤0.5%</p>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <script>
+    // Language toggle
+    (function() {
+      const html = document.documentElement;
+      const body = document.body;
+      const btnEn = document.getElementById('btn-en');
+      const btnFa = document.getElementById('btn-fa');
+      
+      function applyLang(lang) {
+        const isFA = lang === 'fa';
+        body.classList.toggle('lang-fa', isFA);
+        body.classList.toggle('lang-en', !isFA);
+        html.setAttribute('lang', isFA ? 'fa' : 'en');
+        html.setAttribute('dir', isFA ? 'rtl' : 'ltr');
+        
+        if (btnEn && btnFa) {
+          btnEn.classList.toggle('active', !isFA);
+          btnEn.setAttribute('aria-pressed', String(!isFA));
+          btnFa.classList.toggle('active', isFA);
+          btnFa.setAttribute('aria-pressed', String(isFA));
+        }
+        
+        // Initialize progress bars
+        document.querySelectorAll('.bar').forEach(el => {
+          const v = Number(el.dataset.val || 0);
+          el.style.width = Math.max(0, Math.min(100, v)) + '%';
+        });
+        
+        try {
+          localStorage.setItem('lang', lang);
+        } catch(e) {}
+      }
+      
+      let storedLang = 'fa';
+      try {
+        storedLang = localStorage.getItem('lang') || 'fa';
+      } catch(e) {}
+      applyLang(storedLang);
+      
+      if (btnEn) btnEn.addEventListener('click', () => applyLang('en'));
+      if (btnFa) btnFa.addEventListener('click', () => applyLang('fa'));
+    })();
+    
+    // Active navigation highlighting
+    (function() {
+      const navLinks = document.querySelectorAll('aside .nav a[href^="#"]');
+      
+      function updateActiveLink() {
+        const scrollPos = window.scrollY + 150;
+        let currentSection = null;
+        let closestDistance = Infinity;
+        
+        document.querySelectorAll('[id]').forEach(element => {
+          if (!element.id) return;
+          const rect = element.getBoundingClientRect();
+          const elementTop = window.scrollY + rect.top;
+          const elementBottom = elementTop + element.offsetHeight;
+          
+          if (scrollPos >= elementTop && scrollPos < elementBottom) {
+            const distance = Math.abs(scrollPos - elementTop);
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              currentSection = element.id;
+            }
+          }
+        });
+        
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            const targetId = href.substring(1);
+            if (targetId === currentSection) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          }
+        });
+      }
+      
+      let scrollTimeout;
+      window.addEventListener('scroll', function() {
+        if (scrollTimeout) clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateActiveLink, 50);
+      });
+      
+      window.addEventListener('hashchange', updateActiveLink);
+      setTimeout(updateActiveLink, 100);
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const targetId = href.substring(1);
+            const target = document.getElementById(targetId);
+            if (target) {
+              const targetTop = window.scrollY + target.getBoundingClientRect().top - 80;
+              window.scrollTo({ top: targetTop, behavior: 'smooth' });
+              history.pushState(null, null, href);
+              setTimeout(updateActiveLink, 500);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+  
+  <footer>
+    <div>© <span class="gold-text">Topping Courier Inc.</span> · NAS Playbook 2027–2028</div>
+    <div class="small">Black & Gold — Bilingual (EN/FA)</div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تیم مارکتینگ — Strategic Marketing | Topping HQ</title>
+  <meta name="description" content="مرکز تیم مارکتینگ تاپینگ — برنامه استراتژیک، SOP، DNA و SEO">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070b; --panel: #0e1119; --panel2: #131722;
+      --border: rgba(255,255,255,.06); --gold: #d4a017;
+      --gold-soft: rgba(212,160,23,.12); --text: #c8ced9;
+      --muted: #6b7385; --bright: #eef1f7; --green: #3ecf8e;
+      --purple: #9b87f5; --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.75;
+      min-height: 100vh;
+      background-image: radial-gradient(ellipse 60% 40% at 80% 0%, rgba(212,160,23,.07), transparent 50%);
+    }
+    .top {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(6,7,11,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .top a { color: var(--gold); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .top h1 { font-size: 15px; font-weight: 800; color: var(--bright); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,160,23,.1), rgba(155,135,245,.06));
+      border: 1px solid rgba(212,160,23,.25);
+      border-radius: 16px; padding: 32px 28px; margin-bottom: 24px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid rgba(212,160,23,.3);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hero h2 { font-size: 24px; font-weight: 900; color: var(--bright); margin-bottom: 10px; }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 480px; margin: 0 auto 24px; }
+    .btn-main {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #f0c040);
+      color: #111; font-weight: 800; font-size: 15px;
+      padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 8px 24px rgba(212,160,23,.25);
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(212,160,23,.35); }
+
+    .steps {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 24px;
+    }
+    .steps h3 { font-size: 14px; font-weight: 800; color: var(--bright); margin-bottom: 14px; }
+    .steps ol { padding-right: 20px; font-size: 13px; color: var(--muted); }
+    .steps li { margin-bottom: 8px; }
+    .steps li strong { color: var(--gold); }
+
+    .section-label {
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      letter-spacing: .04em; margin: 28px 0 12px; padding-right: 4px;
+    }
+    .doc-list { display: flex; flex-direction: column; gap: 8px; }
+    .doc-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 18px;
+      text-decoration: none; color: inherit; transition: border-color .15s, background .15s;
+    }
+    .doc-item:hover { border-color: rgba(212,160,23,.3); background: var(--panel2); }
+    .doc-item.featured { border-color: rgba(212,160,23,.35); background: var(--gold-soft); }
+    .doc-item .left { flex: 1; }
+    .doc-item .title { font-size: 14px; font-weight: 700; color: var(--bright); }
+    .doc-item .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .doc-item .tag {
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,255,255,.05); color: var(--muted); white-space: nowrap;
+    }
+    .doc-item.featured .tag { background: rgba(212,160,23,.2); color: var(--gold); }
+    .doc-item .arrow { color: var(--gold); font-size: 14px; font-weight: 700; }
+
+    .share-box {
+      margin-top: 28px; padding: 18px 20px;
+      background: var(--panel2); border: 1px dashed rgba(212,160,23,.25);
+      border-radius: var(--radius); font-size: 12px; color: var(--muted);
+    }
+    .share-box code {
+      display: block; margin-top: 8px; padding: 10px 12px;
+      background: rgba(0,0,0,.3); border-radius: 8px;
+      color: var(--green); font-size: 11px; word-break: break-all;
+      direction: ltr; text-align: left;
+    }
+    footer { text-align: center; padding: 24px; font-size: 11px; color: var(--muted); }
+    footer a { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <a href="/">← Topping HQ</a>
+  <h1>تیم مارکتینگ</h1>
+  <span style="font-size:11px;color:var(--muted)">Internal</span>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-tag">STRATEGIC MARKETING · TOPPING COURIER</div>
+    <h2>مرکز تیم مارکتینگ</h2>
+    <p>از اینجا وارد برنامه استراتژیک لیدگیری و جذب مشتری شو — به‌همراه SOP، DNA و ابزارهای SEO/NFC.</p>
+    <a class="btn-main" href="/docs/sales/topping-courier-strategic-marketing-plan-fa.html">
+      باز کردن برنامه استراتژیک مارکتینگ
+    </a>
+  </div>
+
+  <div class="steps">
+    <h3>📌 ترتیب استفاده برای تیم</h3>
+    <ol>
+      <li><strong>اول:</strong> برنامه استراتژیک مارکتینگ (سند اصلی — طلایی‌مشکی)</li>
+      <li><strong>دوم:</strong> Marketing DNA — هویت و پیام برند</li>
+      <li><strong>سوم:</strong> SOP تیم مارکتینگ NAS — قوانین اجرایی روزانه</li>
+      <li><strong>چهارم:</strong> SEO / Social / NFC — بر اساس نقش هر نفر</li>
+    </ol>
+  </div>
+
+  <div class="section-label">سند اصلی</div>
+  <div class="doc-list">
+    <a class="doc-item featured" href="/docs/sales/topping-courier-strategic-marketing-plan-fa.html">
+      <div class="left">
+        <div class="title">برنامه استراتژیک لیدگیری و جذب مشتری</div>
+        <div class="sub">Strategic Marketing Plan — سند طلایی‌مشکی</div>
+      </div>
+      <span class="tag">اصلی</span>
+      <span class="arrow">←</span>
+    </a>
+  </div>
+
+  <div class="section-label">DNA و استراتژی</div>
+  <div class="doc-list">
+    <a class="doc-item" href="/docs/sales/topping-marketing-dna-final-v1.html">
+      <div class="left">
+        <div class="title">Marketing DNA & Growth Roadmap</div>
+        <div class="sub">هویت برند، کانال‌ها، رشد</div>
+      </div>
+      <span class="tag">DNA</span>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/topping-marketing-dna-general.html">
+      <div class="left">
+        <div class="title">Marketing DNA — نسخه عمومی</div>
+        <div class="sub">خلاصه برای اشتراک خارجی</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/nas-marketing-team-sop.html">
+      <div class="left">
+        <div class="title">SOP تیم مارکتینگ NAS</div>
+        <div class="sub">دستورالعمل عملیاتی روزانه</div>
+      </div>
+      <span class="tag">SOP</span>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/aram-marketing-bilingual-guide.html">
+      <div class="left">
+        <div class="title">راهنمای مارکتینگ — دوزبانه</div>
+        <div class="sub">راهنمای عملیاتی تیم</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+  </div>
+
+  <div class="section-label">SEO · Social · NFC</div>
+  <div class="doc-list">
+    <a class="doc-item" href="/docs/sales/topping-social-seo-strategy-fa.html">
+      <div class="left">
+        <div class="title">استراتژی Social & SEO</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/shayan-seo-blueprint.html">
+      <div class="left">
+        <div class="title">SEO Blueprint</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/topping-aram-nfc-roadmap.html">
+      <div class="left">
+        <div class="title">NFC Marketing Roadmap</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/topping-nfc-marketing-instruction-fa-v1-v1.html">
+      <div class="left">
+        <div class="title">دستورالعمل مارکتینگ NFC</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+    <a class="doc-item" href="/docs/sales/topping-nfc-developer-handover.html">
+      <div class="left">
+        <div class="title">NFC Developer Handover</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+  </div>
+
+  <div class="section-label">فروش (مرتبط)</div>
+  <div class="doc-list">
+    <a class="doc-item" href="/docs/sales/topping-veloxa-scalable-sales-roadmap-v1.html">
+      <div class="left">
+        <div class="title">نقشه راه فروش مقیاس‌پذیر</div>
+        <div class="sub">هماهنگی مارکتینگ + فروش</div>
+      </div>
+      <span class="arrow">←</span>
+    </a>
+  </div>
+
+  <div class="share-box">
+    <strong style="color:var(--gold)">لینک برای تیم — همین را در Slack پین کن:</strong>
+    <code id="shareUrl">https://topping-hq-playbook.vercel.app/strategic-marketing</code>
+  </div>
+
+</main>
+
+<footer>
+  <a href="/">داشبورد کامل HQ</a> · Topping Courier · NAS Method™
+</footer>
+
+<script>
+  if (location.origin !== 'https://topping-hq-playbook.vercel.app') {
+    document.getElementById('shareUrl').textContent = location.origin + '/strategic-marketing';
+  }
+</script>
+</body>
+</html>

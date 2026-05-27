@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقدمه‌ای بر مدیریت لجستیک</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255,255,255,0.03) 2px,
+                rgba(255,255,255,0.03) 4px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translateX(-50px) translateY(-50px); }
+            100% { transform: translateX(50px) translateY(50px); }
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .toc {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid #007bff;
+        }
+        
+        .toc h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .chapter {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .chapter h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .chapter h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+        }
+        
+        .chapter h4 {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #17a2b8;
+            border-radius: 4px;
+        }
+        
+        .chapter ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+        
+        .chapter li {
+            margin: 8px 0;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .chapter li::before {
+            content: "▶";
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: #3498db;
+            font-size: 0.8em;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border: 1px solid #b8daff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+        
+        .formula-box {
+            background: #f8f9fa;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .navigation {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        .nav-button {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .chapter {
+                padding: 20px;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📚 مقدمه‌ای بر مدیریت لجستیک</h1>
+            <p>راهنمای جامع عملیات مدرن زنجیره تأمین</p>
+        </div>
+        
+        <div class="content">
+            <div class="toc">
+                <h2>📋 فهرست مطالب</h2>
+                <ul>
+                    <li>فصل ۱: مبانی لجستیک</li>
+                    <li>فصل ۲: اصول مدیریت زنجیره تأمین</li>
+                    <li>فصل ۳: حمل‌ونقل و توزیع</li>
+                    <li>فصل ۴: سیستم‌های مدیریت انبار</li>
+                    <li>فصل ۵: کنترل و بهینه‌سازی موجودی</li>
+                    <li>فصل ۶: فناوری در لجستیک</li>
+                    <li>فصل ۷: لجستیک جهانی و تجارت</li>
+                    <li>فصل ۸: شیوه‌های لجستیک پایدار</li>
+                </ul>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۱: مبانی لجستیک</h2>
+                
+                <h3>مقدمه‌ای بر لجستیک</h3>
+                <p>مدیریت لجستیک فرآیند برنامه‌ریزی، اجرا و کنترل جریان کارآمد و ذخیره‌سازی کالاها، خدمات و اطلاعات مرتبط از نقطه مبدأ تا نقطه مصرف است. هدف اصلی برآوردن نیازهای مشتری با به حداقل رساندن هزینه‌ها و به حداکثر رساندن کارایی است.</p>
+                
+                <h3>اجزای کلیدی لجستیک</h3>
+                
+                <h4>مدیریت حمل‌ونقل:</h4>
+                <p>حمل‌ونقل بزرگترین هزینه واحد لجستیک برای اکثر سازمان‌ها محسوب می‌شود و معمولاً ۶۰-۷۰٪ از کل هزینه‌های لجستیک را تشکیل می‌دهد. مدیریت مؤثر حمل‌ونقل شامل انتخاب روش، حمل‌کننده و مسیریابی مناسب برای بهینه‌سازی هزینه، سرعت و قابلیت اطمینان است.</p>
+                
+                <h4>انبارداری و ذخیره‌سازی:</h4>
+                <p>انبارداری با ذخیره محصولات در زمان و مکان مورد نیاز، مطلوبیت زمانی و مکانی فراهم می‌کند. انبارهای مدرن چندین عملکرد را انجام می‌دهند از جمله تجمیع، عملیات شکستن بار، cross-docking و خدمات ارزش‌افزوده مانند مونتاژ و سفارشی‌سازی.</p>
+                
+                <h4>مدیریت موجودی:</h4>
+                <p>مدیریت موجودی بین هزینه‌های نگهداری موجودی و مزایای در دسترس بودن محصول توازن برقرار می‌کند. این شامل تعیین سطوح بهینه موجودی، نقاط سفارش مجدد و نیازهای موجودی ایمنی برای به حداقل رساندن کل هزینه‌ها با حفظ سطوح خدمات است.</p>
+                
+                <h4>سیستم‌های اطلاعاتی:</h4>
+                <p>لجستیک مدرن بشدت بر فناوری اطلاعات برای هماهنگی فعالیت‌ها، ردیابی محموله‌ها، مدیریت موجودی و ارائه شفافیت در سراسر زنجیره تأمین متکی است. سیستم‌هایی مانند ERP، WMS و TMS برای عملیات مؤثر لجستیک ضروری هستند.</p>
+                
+                <h3>تکامل لجستیک</h3>
+                <p>لجستیک از یک عملکرد صرفاً عملیاتی به یک قابلیت استراتژیک که مزیت رقابتی ایجاد می‌کند، تکامل یافته است. این تکامل را می‌توان در چندین مرحله دنبال کرد:</p>
+                
+                <div class="highlight-box">
+                    <ul>
+                        <li><strong>عصر توزیع فیزیکی (دهه ۱۹۶۰-۱۹۷۰):</strong> تمرکز بر کاهش هزینه در حمل‌ونقل و انبارداری</li>
+                        <li><strong>عصر لجستیک یکپارچه (دهه ۱۹۸۰-۱۹۹۰):</strong> یکپارچگی فعالیت‌ها و عملکردهای لجستیک</li>
+                        <li><strong>عصر مدیریت زنجیره تأمین (دهه ۲۰۰۰-حال):</strong> همکاری در سراسر شبکه تأمین</li>
+                    </ul>
+                </div>
+                
+                <h3>معیارهای عملکرد</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">نرخ تحویل به موقع</div>
+                    <div class="metric-card">دقت سفارش</div>
+                    <div class="metric-card">هزینه‌های حمل‌ونقل به عنوان درصدی از فروش</div>
+                    <div class="metric-card">گردش موجودی</div>
+                    <div class="metric-card">بهره‌وری انبار</div>
+                    <div class="metric-card">امتیازات رضایت مشتری</div>
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۲: اصول مدیریت زنجیره تأمین</h2>
+                
+                <h3>درک شبکه‌های زنجیره تأمین</h3>
+                <p>زنجیره تأمین شامل تمام فعالیت‌های درگیر در تولید و تحویل محصول یا خدمت به مشتری نهایی است. این شامل تأمین‌کنندگان، تولیدکنندگان، توزیع‌کنندگان، خرده‌فروشان و مشتریان، همراه با جریان مواد، اطلاعات و مالی بین آن‌ها می‌شود.</p>
+                
+                <h3>استراتژی زنجیره تأمین</h3>
+                <p>استراتژی مؤثر زنجیره تأمین قابلیت‌های لجستیک را با اهداف کسب‌وکار هم‌راستا می‌کند. شرکت‌ها باید تصمیم بگیرند که بر رهبری هزینه، تمایز یا استراتژی‌های تمرکز رقابت کنند و زنجیره‌های تأمین خود را بر این اساس طراحی کنند.</p>
+                
+                <h4>استراتژی رهبری هزینه:</h4>
+                <ul>
+                    <li>تأکید بر کارایی و به حداقل رساندن هزینه</li>
+                    <li>محصولات و فرآیندهای استاندارد</li>
+                    <li>عملیات حجم بالا و تنوع کم</li>
+                    <li>استفاده گسترده از اتوماسیون و صرفه‌جویی‌های مقیاس</li>
+                </ul>
+                
+                <h4>استراتژی تمایز:</h4>
+                <ul>
+                    <li>تمرکز بر انعطاف‌پذیری و پاسخگویی</li>
+                    <li>محصولات و خدمات سفارشی</li>
+                    <li>پاسخ سریع به تغییرات بازار</li>
+                    <li>قیمت‌گذاری مطلوب با پشتیبانی خدمات برتر</li>
+                </ul>
+                
+                <h3>برنامه‌ریزی تقاضا و پیش‌بینی</h3>
+                <p>پیش‌بینی دقیق تقاضا برای مدیریت مؤثر زنجیره تأمین بحرانی است. پیش‌بینی‌های ضعیف منجر به موجودی اضافی یا کمبود موجودی می‌شود که هر دو پرهزینه هستند. تکنیک‌های مدرن پیش‌بینی شامل:</p>
+                <ul>
+                    <li>روش‌های آماری (میانگین‌های متحرک، هموارسازی نمایی)</li>
+                    <li>مدل‌های علّی (تحلیل رگرسیون)</li>
+                    <li>رویکردهای یادگیری ماشین</li>
+                    <li>برنامه‌ریزی مشارکتی با مشتریان و تأمین‌کنندگان</li>
+                </ul>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۳: حمل‌ونقل و توزیع</h2>
+                
+                <h3>روش‌های حمل‌ونقل</h3>
+                <p>روش‌های مختلف حمل‌ونقل ترکیب‌های متفاوتی از هزینه، سرعت، قابلیت اطمینان و ظرفیت ارائه می‌دهند:</p>
+                
+                <h4>حمل‌ونقل جاده‌ای:</h4>
+                <ul>
+                    <li>انعطاف‌پذیری و دسترسی بالا</li>
+                    <li>قابلیت خدمات درب به درب</li>
+                    <li>هزینه و سرعت متوسط</li>
+                    <li>مناسب برای اکثر انواع محصولات</li>
+                </ul>
+                
+                <h4>حمل‌ونقل ریلی:</h4>
+                <ul>
+                    <li>ظرفیت بالا برای کالاهای فله</li>
+                    <li>مقرون‌به‌صرفه برای مسافت‌های طولانی</li>
+                    <li>انعطاف‌پذیری کمتر از حمل‌ونقل جاده‌ای</li>
+                    <li>گزینه دوستدار محیط زیست</li>
+                </ul>
+                
+                <h4>حمل‌ونقل هوایی:</h4>
+                <ul>
+                    <li>سریع‌ترین روش برای مسافت‌های طولانی</li>
+                    <li>هزینه بالا اما هزینه نگهداری موجودی کم</li>
+                    <li>محدودیت‌های ظرفیت و وزن</li>
+                    <li>ضروری برای محموله‌های حساس به زمان</li>
+                </ul>
+                
+                <h4>حمل‌ونقل آبی:</h4>
+                <ul>
+                    <li>کمترین هزینه برای کالاهای فله</li>
+                    <li>ظرفیت بسیار بالا</li>
+                    <li>سرعت کم کاربردها را محدود می‌کند</li>
+                    <li>مهم برای تجارت بین‌المللی</li>
+                </ul>
+                
+                <h3>طراحی شبکه توزیع</h3>
+                <p>طراحی شبکه توزیع مؤثر شامل تعیین موارد زیر است:</p>
+                <ul>
+                    <li>تعداد و مکان مراکز توزیع</li>
+                    <li>تخصیص مشتریان به تسهیلات</li>
+                    <li>پیوندهای حمل‌ونقل بین تسهیلات</li>
+                    <li>استراتژی‌های استقرار موجودی</li>
+                </ul>
+                
+                <h3>بهینه‌سازی مسیر</h3>
+                <p>بهینه‌سازی مسیر هزینه‌های حمل‌ونقل را با برآوردن نیازهای خدمات مشتری به حداقل می‌رساند. نرم‌افزار مسیریابی مدرن موارد زیر را در نظر می‌گیرد:</p>
+                <ul>
+                    <li>محدودیت‌های ظرفیت وسیله نقلیه</li>
+                    <li>محدودیت‌های بازه زمانی</li>
+                    <li>مقررات ساعت خدمت راننده</li>
+                    <li>الگوهای ترافیک و شرایط جاده</li>
+                </ul>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۴: سیستم‌های مدیریت انبار</h2>
+                
+                <h3>عملیات انبار</h3>
+                <p>انبارهای مدرن عملکردهای متعددی فراتر از ذخیره‌سازی ساده انجام می‌دهند:</p>
+                
+                <h4>عملیات دریافت:</h4>
+                <ul>
+                    <li>تخلیه و بازرسی محموله‌های ورودی</li>
+                    <li>کنترل کیفیت و مستندسازی</li>
+                    <li>جایگذاری در مکان‌های ذخیره‌سازی</li>
+                </ul>
+                
+                <h4>عملیات ذخیره‌سازی:</h4>
+                <ul>
+                    <li>مدیریت و کنترل موجودی</li>
+                    <li>تخصیص مکان و بهینه‌سازی</li>
+                    <li>شمارش چرخه‌ای و موجودی‌های فیزیکی</li>
+                </ul>
+                
+                <h4>تکمیل سفارش:</h4>
+                <ul>
+                    <li>انتخاب و مونتاژ سفارش</li>
+                    <li>بسته‌بندی و آماده‌سازی ارسال</li>
+                    <li>تولید مستندات</li>
+                </ul>
+                
+                <h3>خودکارسازی انبار</h3>
+                <p>فناوری‌های خودکارسازی انبار بهره‌وری و دقت را بهبود می‌بخشند:</p>
+                <ul>
+                    <li>سیستم‌های ذخیره‌سازی و بازیابی خودکار (AS/RS)</li>
+                    <li>سیستم‌های نوار نقاله و تجهیزات مرتب‌سازی</li>
+                    <li>انتخاب با نور و صوت</li>
+                    <li>روباتیک و وسایل نقلیه خودمختار</li>
+                </ul>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۵: کنترل و بهینه‌سازی موجودی</h2>
+                
+                <h3>عملکردهای موجودی</h3>
+                <p>موجودی چندین عملکرد مهم در سیستم‌های لجستیک ایفا می‌کند:</p>
+                <ul>
+                    <li>جداسازی عرضه و تقاضا</li>
+                    <li>امکان صرفه‌جویی‌های مقیاس در تولید و حمل‌ونقل</li>
+                    <li>ارائه محافظت در برابر عدم قطعیت</li>
+                    <li>پشتیبانی از سطوح خدمات مشتری</li>
+                </ul>
+                
+                <h3>مدل‌های موجودی</h3>
+                
+                <h4>مقدار سفارش اقتصادی (EOQ):</h4>
+                <p>مدل EOQ مقدار سفارش بهینه‌ای را تعیین می‌کند که کل هزینه‌های موجودی را به حداقل می‌رساند.</p>
+                
+                <div class="formula-box">
+                    <strong>EOQ = √(2DS/H)</strong><br>
+                    D = تقاضای سالانه<br>
+                    S = هزینه سفارش به ازای هر سفارش<br>
+                    H = هزینه نگهداری به ازای هر واحد در سال
+                </div>
+                
+                <h4>سیستم‌های نقطه سفارش مجدد:</h4>
+                <p>سیستم‌های نقطه سفارش مجدد زمانی تجدید تأمین را آغاز می‌کنند که موجودی به سطح از پیش تعیین شده‌ای برسد:</p>
+                
+                <div class="formula-box">
+                    <strong>ROP = (میانگین تقاضا × زمان تحویل) + موجودی ایمنی</strong>
+                </div>
+                
+                <h4>تحلیل ABC:</h4>
+                <p>تحلیل ABC اقلام موجودی را بر اساس ارزش و اهمیت‌شان طبقه‌بندی می‌کند:</p>
+                <ul>
+                    <li>اقلام A: ارزش بالا، کنترل دقیق</li>
+                    <li>اقلام B: ارزش متوسط، کنترل متوسط</li>
+                    <li>اقلام C: ارزش کم، کنترل ساده</li>
+                </ul>
+            </div>
+
+            <div class="chapter">
+                <h2>فصل ۶: فناوری در لجستیک</h2>
+                
+                <h3>معماری سیستم‌های اطلاعاتی</h3>
+                <p>لجستیک مدرن بر سیستم‌های اطلاعاتی یکپارچه متکی است:</p>
+                
+                <h4>برنامه‌ریزی منابع سازمان (ERP):</h4>
+                <ul>
+                    <li>یکپارچگی تمام فرآیندهای کسب‌وکار</li>
+                    <li>ارائه شفافیت در زمان واقعی</li>
+                    <li>امکان تصمیم‌گیری مبتنی بر داده</li>
+                </ul>
+                
+                <h4>سیستم‌های مدیریت انبار (WMS):</h4>
+                <ul>
+                    <li>بهینه‌سازی عملیات انبار</li>
+                    <li>مدیریت موجودی و نیروی کار</li>
+                    <li>یکپارچگی با سایر سیستم‌ها</li>
+                </ul>
+                
+                <h3>فناوری‌های نوظهور</h3>
+                
+                <h4>اینترنت اشیاء (IoT):</h4>
+                <ul>
+                    <li>ردیابی و نظارت در زمان واقعی</li>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NAS CRM – Wholesale & Pharmacy Distributors (GTA)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --bg:#050507;
+      --card:#111218;
+      --card2:#181a22;
+      --gold:#f0b90b;
+      --gold-soft:#dba800;
+      --text:#f5f5f5;
+      --muted:#9a9a9a;
+      --border:#252733;
+      --danger:#ff4d4f;
+      --success:#27ae60;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background: radial-gradient(circle at top,#1d202f 0, #050507 55%);
+      color:var(--text);
+      padding:24px;
+    }
+    .wrap{
+      max-width:1400px;
+      margin:0 auto;
+    }
+    h1{
+      font-size:26px;
+      margin-bottom:6px;
+      color:var(--gold);
+      letter-spacing:0.03em;
+      text-transform:uppercase;
+    }
+    .subtitle{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:14px;
+      align-items:center;
+    }
+    .tag{
+      border-radius:999px;
+      border:1px solid var(--border);
+      padding:4px 10px;
+      font-size:11px;
+      color:var(--muted);
+    }
+    .tag strong{
+      color:var(--gold);
+      margin-right:4px;
+    }
+    .search{
+      margin-left:auto;
+      display:flex;
+      gap:6px;
+      align-items:center;
+      background:var(--card);
+      border-radius:999px;
+      padding:4px 10px;
+      border:1px solid var(--border);
+    }
+    .search input{
+      border:none;
+      background:transparent;
+      color:var(--text);
+      font-size:12px;
+      min-width:160px;
+      outline:none;
+    }
+    .search input::placeholder{
+      color:var(--muted);
+    }
+    tbody tr.hidden{
+      display:none;
+    }
+    .search span{
+      font-size:11px;
+      color:var(--muted);
+    }
+    .card{
+      background:var(--card);
+      border-radius:16px;
+      border:1px solid var(--border);
+      padding:12px;
+      overflow:auto;
+      box-shadow:0 18px 45px rgba(0,0,0,.55);
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:11px;
+      min-width:900px;
+    }
+    thead{
+      background:linear-gradient(90deg,#181a22,#14151d);
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+    th,td{
+      padding:7px 8px;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      text-align:left;
+      vertical-align:top;
+    }
+    th{
+      font-weight:600;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:0.04em;
+      font-size:10px;
+      white-space:nowrap;
+    }
+    tbody tr:nth-child(even){
+      background-color:rgba(255,255,255,0.01);
+    }
+    tbody tr:hover{
+      background:rgba(240,185,11,0.03);
+    }
+    td a{
+      color:var(--gold-soft);
+      text-decoration:none;
+    }
+    td a:hover{
+      text-decoration:underline;
+    }
+    .status-cell{
+      white-space:nowrap;
+      min-width:90px;
+      color:var(--muted);
+    }
+    .status-pill{
+      display:inline-block;
+      border-radius:999px;
+      border:1px solid var(--border);
+      padding:2px 6px;
+      font-size:10px;
+      color:var(--muted);
+    }
+    .notes{
+      color:#d2d2d2;
+      max-width:260px;
+    }
+    .small{
+      font-size:10px;
+      color:var(--muted);
+      margin-top:6px;
+    }
+    @media (max-width:768px){
+      body{padding:12px;}
+      h1{font-size:20px;}
+      .card{padding:8px;}
+    }
+  </style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+<div class="wrap">
+  <h1>NAS CRM – Wholesale & Pharmacy / OTC Distributors</h1>
+  <div class="subtitle">
+    GTA & Ontario | Topping Courier – B2B Same-Day / Next-Day Delivery Targets
+  </div>
+
+  <div class="toolbar">
+    <div class="tag"><strong>Segment:</strong> OTC, Supplements, Spices, Snacks, Health & Wellness</div>
+    <div class="tag"><strong>Region:</strong> GTA, Mississauga, Toronto, Concord, Vaughan, Scarborough</div>
+    <div class="tag"><strong>Use:</strong> Lead list for outreach (email, phone, visit)</div>
+    <div class="search">
+      <span>Search (Ctrl+F)</span>
+      <input placeholder="Company / city / category …">
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company</th>
+          <th>Contact / Role</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Website</th>
+          <th>Address</th>
+          <th>Notes / Why Suitable</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- 1. TROYES + first 10 -->
+        <tr>
+          <td>1</td>
+          <td>TROYES Canada</td>
+          <td>Rashwan Butrus – Director</td>
+          <td><a href="mailto:rashwan@troyescanada.com">rashwan@troyescanada.com</a></td>
+          <td>+1 416 824 4740</td>
+          <td><a href="https://troyescanada.com" target="_blank">troyescanada.com</a></td>
+          <td>1-5585 McAdam Rd, Mississauga, ON L4Z 1P1</td>
+          <td class="notes">Wholesale medical, OTC, pharmacy & gas-station goods; perfect for daily routes.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>2</td>
+          <td>Zura Trading Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:info@zuratrading.com">info@zuratrading.com</a></td>
+          <td>–</td>
+          <td><a href="https://zuratrading.com" target="_blank">zuratrading.com</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Wholesale snacks, OTC, foods; good candidate for B2B delivery.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>3</td>
+          <td>Al-Inter Continental Trading</td>
+          <td>–</td>
+          <td><a href="mailto:info@alinter.ca">info@alinter.ca</a></td>
+          <td>–</td>
+          <td><a href="https://alinter.ca" target="_blank">alinter.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Spices, foods, convenience; McAdam / industrial zone style customer.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>4</td>
+          <td>MS Medicine / MS Health Supplies</td>
+          <td>–</td>
+          <td>
+            <a href="mailto:sales@msmedicine.ca">sales@msmedicine.ca</a>,
+            <a href="mailto:info@msmedicine.ca">info@msmedicine.ca</a>
+          </td>
+          <td>–</td>
+          <td><a href="https://msmedicine.ca" target="_blank">msmedicine.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">OTC, vitamins, health supplies; pharmacy-focused orders.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>5</td>
+          <td>Viva Trading Canada</td>
+          <td>–</td>
+          <td><a href="mailto:info@vivatrading.ca">info@vivatrading.ca</a></td>
+          <td>–</td>
+          <td><a href="https://vivatrading.ca" target="_blank">vivatrading.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Health products, snacks & OTC to small retailers.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>6</td>
+          <td>AJ Wholesale Club</td>
+          <td>–</td>
+          <td><a href="mailto:info@ajwholesale.ca">info@ajwholesale.ca</a></td>
+          <td>–</td>
+          <td><a href="https://ajwholesale.ca" target="_blank">ajwholesale.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Convenience & grocery wholesale for small stores & pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>7</td>
+          <td>S&amp;S Trading Co.</td>
+          <td>–</td>
+          <td><a href="mailto:sales@sstradingco.com">sales@sstradingco.com</a></td>
+          <td>–</td>
+          <td><a href="https://sstradingco.com" target="_blank">sstradingco.com</a></td>
+          <td>Brampton, ON</td>
+          <td class="notes">Spices & dry foods; strong ethnic retail network.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>8</td>
+          <td>Libra Food Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:info@librafoods.ca">info@librafoods.ca</a></td>
+          <td>–</td>
+          <td><a href="https://librafoods.ca" target="_blank">librafoods.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Spices, packaged foods for small groceries & pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>9</td>
+          <td>Magnum Importers &amp; Distributors Ltd.</td>
+          <td>–</td>
+          <td><a href="mailto:info@magnumimporters.com">info@magnumimporters.com</a></td>
+          <td>–</td>
+          <td><a href="https://magnumimporters.com" target="_blank">magnumimporters.com</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">OTC & health products; importer / distributor profile.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>10</td>
+          <td>Paramount Trading</td>
+          <td>–</td>
+          <td><a href="mailto:info@paramounttrading.ca">info@paramounttrading.ca</a></td>
+          <td>–</td>
+          <td><a href="https://paramounttrading.ca" target="_blank">paramounttrading.ca</a></td>
+          <td>Scarborough / GTA</td>
+          <td class="notes">Household & OTC; good for zone-based courier service.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>11</td>
+          <td>Sunrise Wholesale Canada</td>
+          <td>–</td>
+          <td><a href="mailto:info@sunrisewholesale.ca">info@sunrisewholesale.ca</a></td>
+          <td>–</td>
+          <td><a href="https://sunrisewholesale.ca" target="_blank">sunrisewholesale.ca</a></td>
+          <td>Mississauga, ON</td>
+          <td class="notes">Convenience & snacks distributor for gas-stations / small stores.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <!-- 12+ : the 50-company list you pasted (Canadian Supplement Distribution → Marigold Foods) -->
+
+        <tr>
+          <td>12</td>
+          <td>Canadian Supplement Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@canadiansupplementdistribution.com">info@canadiansupplementdistribution.com</a></td>
+          <td>–</td>
+          <td><a href="https://canadiansupplementdistribution.com" target="_blank">canadiansupplementdistribution.com</a></td>
+          <td>Toronto, ON</td>
+          <td class="notes">Vitamins, dietary supplements, OTC &amp; health foods for retailers and pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>13</td>
+          <td>Purity Life Health Products</td>
+          <td>–</td>
+          <td><a href="mailto:info@puritylife.com">info@puritylife.com</a></td>
+          <td>–</td>
+          <td><a href="https://puritylife.com" target="_blank">puritylife.com</a></td>
+          <td>6 Commerce Crescent, Acton, ON L7J 2X3</td>
+          <td class="notes">Natural health, OTC, vitamins, packaged foods &amp; snacks for pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>14</td>
+          <td>LCG Foods Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@lcgfoods.com">info@lcgfoods.com</a></td>
+          <td>(905) 760-9284</td>
+          <td><a href="https://lcgfoods.com" target="_blank">lcgfoods.com</a></td>
+          <td>150 Jardin Dr, Concord, ON L4K 1M6</td>
+          <td class="notes">Dry foods, health products, snacks, bulk spices; reach into small pharmacies &amp; health stores.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>15</td>
+          <td>CJR Wholesale Grocers</td>
+          <td>–</td>
+          <td><a href="mailto:contactus@cjrwholesale.com">contactus@cjrwholesale.com</a></td>
+          <td>(905) 361-1081</td>
+          <td><a href="https://cjrwholesale.com" target="_blank">cjrwholesale.com</a></td>
+          <td>7455 Tranmere Dr, Mississauga, ON L5S 1L4</td>
+          <td class="notes">Groceries, OTC, health &amp; beauty, spices; continuous deliveries.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>16</td>
+          <td>East India Company (Wholesale)</td>
+          <td>–</td>
+          <td><a href="mailto:info@eastindia.ca">info@eastindia.ca</a></td>
+          <td>(416) 757-6477</td>
+          <td><a href="https://eastindia.ca" target="_blank">eastindia.ca</a></td>
+          <td>2190 Midland Ave, Scarborough, ON M1P 3E9</td>
+          <td class="notes">Spices, packaged foods, teas; strong ethnic retail network.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>17</td>
+          <td>Chens Enterprises Corp</td>
+          <td>–</td>
+          <td><a href="mailto:sales@chensec.com">sales@chensec.com</a></td>
+          <td>(416) 292-0339</td>
+          <td><a href="https://chensec.com" target="_blank">chensec.com</a></td>
+          <td>80 Dynamic Dr, Scarborough, ON M1V 2V1</td>
+          <td class="notes">Spices, teas, Asian food staples; deliveries to small groceries &amp; pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>18</td>
+          <td>Symington Pharmacy Ltd. / Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:info@symingtonpharmacy.ca">info@symingtonpharmacy.ca</a></td>
+          <td>(416) 516-6337</td>
+          <td><a href="https://symingtonpharmacy.ca" target="_blank">symingtonpharmacy.ca</a></td>
+          <td>1371 Dundas St W, Toronto, ON M6J 1Y3</td>
+          <td class="notes">Pharmacy with wholesale arm; OTC &amp; vitamins; high-frequency deliveries.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>19</td>
+          <td>Canada Candy Connection</td>
+          <td>–</td>
+          <td><a href="mailto:orders@canadacandyconnection.com">orders@canadacandyconnection.com</a></td>
+          <td>(416) 530-3333</td>
+          <td><a href="https://canadacandyconnection.com" target="_blank">canadacandyconnection.com</a></td>
+          <td>80 Galaxy Blvd Suite 1, Etobicoke, ON M9W 4Y8</td>
+          <td class="notes">Packaged sweets &amp; snacks for pharmacies &amp; convenience stores.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>20</td>
+          <td>Akita Wholesale Ltd.</td>
+          <td>–</td>
+          <td><a href="mailto:info@akitawholesale.com">info@akitawholesale.com</a></td>
+          <td>(416) 674-6645</td>
+          <td><a href="https://akitawholesale.com" target="_blank">akitawholesale.com</a></td>
+          <td>650 Rexdale Blvd Unit A, Etobicoke, ON M9W 0B5</td>
+          <td class="notes">Ethnic groceries, teas, spices, packaged foods for small stores.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>21</td>
+          <td>L&amp;K Trading Canada Ltd.</td>
+          <td>–</td>
+          <td><a href="mailto:info@lktrading.ca">info@lktrading.ca</a></td>
+          <td>(905) 696-0337</td>
+          <td><a href="https://lktrading.ca" target="_blank">lktrading.ca</a></td>
+          <td>2701 Matheson Blvd E, Mississauga, ON L4W 4V9</td>
+          <td class="notes">Indian spices, dry foods; access to small groceries &amp; pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>22</td>
+          <td>United Natural Foods Canada (UNFI)</td>
+          <td>–</td>
+          <td><a href="mailto:customerservice@unfi.ca">customerservice@unfi.ca</a></td>
+          <td>(905) 696-1900</td>
+          <td><a href="https://unfi.ca" target="_blank">unfi.ca</a></td>
+          <td>5905 Kennedy Rd, Mississauga, ON L4Z 2E6</td>
+          <td class="notes">Bulk dry goods, organic, health &amp; wellness, vitamins; national distributor.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>23</td>
+          <td>Dandee Donut Factory Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:orders@dandeedonuts.com">orders@dandeedonuts.com</a></td>
+          <td>(905) 669-0281</td>
+          <td><a href="https://dandeedonuts.com" target="_blank">dandeedonuts.com</a></td>
+          <td>100 Drumlin Cir, Concord, ON L4K 3E5</td>
+          <td class="notes">Packaged sweets &amp; snacks delivered to small stores &amp; pharmacies.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>24</td>
+          <td>Gourmet Trading Co.</td>
+          <td>–</td>
+          <td><a href="mailto:info@gourmettrading.com">info@gourmettrading.com</a></td>
+          <td>(416) 285-4023</td>
+          <td><a href="https://gourmettrading.com" target="_blank">gourmettrading.com</a></td>
+          <td>22 Cranfield Rd, East York, ON M4B 3H1</td>
+          <td class="notes">Specialty groceries, snacks, spices; strong B2B route potential.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>25</td>
+          <td>Nature’s Source Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:customerservice@natures-source.com">customerservice@natures-source.com</a></td>
+          <td>(905) 889-7337</td>
+          <td><a href="https://natures-source.com" target="_blank">natures-source.com</a></td>
+          <td>2943 Major Mackenzie Dr, Vaughan, ON L6A 3N9</td>
+          <td class="notes">Natural products, vitamins, wellness foods for pharmacies &amp; health shops.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>26</td>
+          <td>Gourmet Trading International</td>
+          <td>–</td>
+          <td><a href="mailto:info@gourmettrading.com">info@gourmettrading.com</a></td>
+          <td>(416) 285-4023</td>
+          <td><a href="https://gourmettrading.com" target="_blank">gourmettrading.com</a></td>
+          <td>22 Cranfield Rd, East York, ON M4B 3H1</td>
+          <td class="notes">Tea, spices, ethnic groceries; same hub as Gourmet Trading Co.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>27</td>
+          <td>Sunshine Tea &amp; Spice Co.</td>
+          <td>–</td>
+          <td><a href="mailto:contact@sunshinesteaco.com">contact@sunshinesteaco.com</a></td>
+          <td>(416) 742-4959</td>
+          <td><a href="https://sunshinesteaco.com" target="_blank">sunshinesteaco.com</a></td>
+          <td>1061 Arrow Rd, North York, ON M9M 2Z1</td>
+          <td class="notes">Loose teas, herbs, raw spices; perfect for urban routes.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>28</td>
+          <td>Shah Trading Company</td>
+          <td>–</td>
+          <td><a href="mailto:info@shahtrading.com">info@shahtrading.com</a></td>
+          <td>(416) 665-4313</td>
+          <td><a href="https://shahtrading.com" target="_blank">shahtrading.com</a></td>
+          <td>328 Nantucket Blvd, Scarborough, ON M1P 2P4</td>
+          <td class="notes">Major supplier of bulk spices, lentils, grains; high-volume shipping.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>29</td>
+          <td>Universal Trade Food Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:info@universaltradefood.com">info@universaltradefood.com</a></td>
+          <td>(416) 742-3333</td>
+          <td><a href="https://universaltradefood.com" target="_blank">universaltradefood.com</a></td>
+          <td>106 Deerhide Crescent, North York, ON M9M 2Z2</td>
+          <td class="notes">Ethnic groceries, snacks, frozen foods; regular deliveries.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>30</td>
+          <td>Istanbul Food Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:info@istanbulfoodwholesale.ca">info@istanbulfoodwholesale.ca</a></td>
+          <td>(416) 740-7414</td>
+          <td><a href="https://istanbulfoodwholesale.ca" target="_blank">istanbulfoodwholesale.ca</a></td>
+          <td>200 Toryork Dr, North York, ON M9L 2Y1</td>
+          <td class="notes">Mediterranean groceries, canned foods, spices &amp; sweets.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>31</td>
+          <td>Gemaro Distributors</td>
+          <td>–</td>
+          <td><a href="mailto:sales@gemaro.ca">sales@gemaro.ca</a></td>
+          <td>(416) 748-3882</td>
+          <td><a href="https://gemaro.ca" target="_blank">gemaro.ca</a></td>
+          <td>61 Dynamic Dr, Scarborough, ON M1V 2W2</td>
+          <td class="notes">Brand-name snacks, confectionery &amp; convenience foods.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>32</td>
+          <td>SNACKLAND Distributors</td>
+          <td>–</td>
+          <td><a href="mailto:orders@snackland.ca">orders@snackland.ca</a></td>
+          <td>(416) 291-4835</td>
+          <td><a href="https://snackland.ca" target="_blank">snackland.ca</a></td>
+          <td>350 Progress Ave Unit 6, Scarborough, ON M1P 2Z4</td>
+          <td class="notes">Chips, candy, beverages; classic gas-station supplier.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>33</td>
+          <td>MacGregor Meat &amp; Seafood Ltd.</td>
+          <td>–</td>
+          <td><a href="mailto:sales@macgregormeats.com">sales@macgregormeats.com</a></td>
+          <td>(416) 638-2333</td>
+          <td><a href="https://macgregormeats.com" target="_blank">macgregormeats.com</a></td>
+          <td>6020 Atlantic Dr, Mississauga, ON L4W 1N6</td>
+          <td class="notes">Frozen proteins &amp; seafood; interesting for temperature-sensitive routes later.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>34</td>
+          <td>TORQ Distribution Canada</td>
+          <td>–</td>
+          <td><a href="mailto:info@torqcanada.ca">info@torqcanada.ca</a></td>
+          <td>(647) 946-3719</td>
+          <td><a href="https://torqcanada.ca" target="_blank">torqcanada.ca</a></td>
+          <td>167 Applewood Crescent, Concord, ON L4K 4K7</td>
+          <td class="notes">Energy drinks &amp; sports nutrition; recurring deliveries to gyms &amp; stores.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>35</td>
+          <td>Blue Sky Distributors</td>
+          <td>–</td>
+          <td><a href="mailto:info@blueskydistributors.com">info@blueskydistributors.com</a></td>
+          <td>(416) 740-8881</td>
+          <td><a href="https://blueskydistributors.com" target="_blank">blueskydistributors.com</a></td>
+          <td>84 Fenmar Dr, North York, ON M9L 1M5</td>
+          <td class="notes">Dairy, juices, packaged foods; strong convenience channel.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>36</td>
+          <td>Purearth Organics Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:orders@purearthorganics.com">orders@purearthorganics.com</a></td>
+          <td>(905) 669-9003</td>
+          <td><a href="https://purearthorganics.com" target="_blank">purearthorganics.com</a></td>
+          <td>365 Applewood Crescent, Vaughan, ON L4K 5A7</td>
+          <td class="notes">Organic foods, seeds, wellness snacks; health-oriented client.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>37</td>
+          <td>Star F&amp;B Imports</td>
+          <td>–</td>
+          <td><a href="mailto:info@starfnimports.com">info@starfnimports.com</a></td>
+          <td>(416) 623-2928</td>
+          <td><a href="https://starfnimports.com" target="_blank">starfnimports.com</a></td>
+          <td>122 Trowers Rd, Vaughan, ON L4L 6A6</td>
+          <td class="notes">Beverages, imported foods &amp; snacks.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>38</td>
+          <td>SnackSmart Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@snacksmart.ca">info@snacksmart.ca</a></td>
+          <td>(416) 727-4733</td>
+          <td><a href="https://snacksmart.ca" target="_blank">snacksmart.ca</a></td>
+          <td>114 Viceroy Rd Unit 2, Concord, ON L4K 2M1</td>
+          <td class="notes">Snacks, protein bars, grab-and-go drinks for retail &amp; pharmacy front.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>39</td>
+          <td>Hush Boutique Supply</td>
+          <td>–</td>
+          <td><a href="mailto:hello@hushboutiquesupply.ca">hello@hushboutiquesupply.ca</a></td>
+          <td>(416) 792-0399</td>
+          <td><a href="https://hushboutiquesupply.ca" target="_blank">hushboutiquesupply.ca</a></td>
+          <td>569 College St, Toronto, ON M6G 1B2</td>
+          <td class="notes">Boutique beauty &amp; cosmetics; crossover with pharmacy cosmetics aisle.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>40</td>
+          <td>Esthetics Plus</td>
+          <td>–</td>
+          <td><a href="mailto:info@estheticsplus.com">info@estheticsplus.com</a></td>
+          <td>(905) 856-3083</td>
+          <td><a href="https://estheticsplus.com" target="_blank">estheticsplus.com</a></td>
+          <td>200 Edgeley Blvd, Concord, ON L4K 3Y8</td>
+          <td class="notes">Spa skincare &amp; beauty supplies; potential beauty-pharmacy hybrid routes.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>41</td>
+          <td>Vape Meet Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:wholesale@vapemeet.ca">wholesale@vapemeet.ca</a></td>
+          <td>(647) 350-8273</td>
+          <td><a href="https://vapemeet.ca" target="_blank">vapemeet.ca</a></td>
+          <td>1450 Lodestar Rd #7, North York, ON M3J 3C1</td>
+          <td class="notes">E-cigs &amp; vapes; frequent, regulated deliveries.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>42</td>
+          <td>Canadian Vape Company</td>
+          <td>–</td>
+          <td><a href="mailto:info@canadianvapeco.ca">info@canadianvapeco.ca</a></td>
+          <td>(289) 597-9000</td>
+          <td><a href="https://canadianvapeco.ca" target="_blank">canadianvapeco.ca</a></td>
+          <td>1080 Meyerside Dr Unit #12, Mississauga, ON L5T 1J4</td>
+          <td class="notes">Vape hardware &amp; e-liquids; high-frequency B2B shipments.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>43</td>
+          <td>Toronto Food Service Ltd.</td>
+          <td>–</td>
+          <td><a href="mailto:info@torontofoodservice.ca">info@torontofoodservice.ca</a></td>
+          <td>(416) 241-4914</td>
+          <td><a href="https://torontofoodservice.ca" target="_blank">torontofoodservice.ca</a></td>
+          <td>55 Westside Dr, Toronto, ON M9C 1B6</td>
+          <td class="notes">Restaurant supply &amp; packaging; potential for packaging / cups to pharmacies later.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>44</td>
+          <td>EasyGo Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@easygodistribution.ca">info@easygodistribution.ca</a></td>
+          <td>(416) 551-5865</td>
+          <td><a href="https://easygodistribution.ca" target="_blank">easygodistribution.ca</a></td>
+          <td>400 Signet Dr Unit 2, North York, ON M9L 1V2</td>
+          <td class="notes">Candy, snacks, beverages; typical gas-station / C-store distributor.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>45</td>
+          <td>Premium Wholesale Florist</td>
+          <td>–</td>
+          <td><a href="mailto:sales@premiumwholesaleflorist.com">sales@premiumwholesaleflorist.com</a></td>
+          <td>(416) 740-8157</td>
+          <td><a href="https://premiumwholesaleflorist.com" target="_blank">premiumwholesaleflorist.com</a></td>
+          <td>330 Wildcat Rd, North York, ON M3J 2N5</td>
+          <td class="notes">Flowers &amp; gift-shop items; seasonal pharmacy front displays.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>46</td>
+          <td>The Cup Store</td>
+          <td>–</td>
+          <td><a href="mailto:info@thecupstore.ca">info@thecupstore.ca</a></td>
+          <td>(416) 352-0647</td>
+          <td><a href="https://thecupstore.ca" target="_blank">thecupstore.ca</a></td>
+          <td>2515 Stanfield Rd, Mississauga, ON L4Y 1R6</td>
+          <td class="notes">Cups &amp; drinkware; packaging for drinks / pharmacies with cafés.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>47</td>
+          <td>Crown Products</td>
+          <td>–</td>
+          <td><a href="mailto:info@crownproducts.ca">info@crownproducts.ca</a></td>
+          <td>(416) 293-5757</td>
+          <td><a href="https://crownproducts.ca" target="_blank">crownproducts.ca</a></td>
+          <td>4001 Chesswood Dr, North York, ON M3J 2R8</td>
+          <td class="notes">Retail packaging &amp; gift boxes; synergy with NAS packaging plans.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>48</td>
+          <td>Faithfull Fish Co.</td>
+          <td>–</td>
+          <td><a href="mailto:sales@faithfullfishco.com">sales@faithfullfishco.com</a></td>
+          <td>(416) 332-1111</td>
+          <td><a href="https://faithfullfishco.com" target="_blank">faithfullfishco.com</a></td>
+          <td>190 Wilkinson Rd #12, Brampton, ON L6T 4W3</td>
+          <td class="notes">Seafood supplier; useful once you add cold-chain services.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>49</td>
+          <td>Fana Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:info@fanawholesale.com">info@fanawholesale.com</a></td>
+          <td>(416) 661-3955</td>
+          <td><a href="https://fanawholesale.com" target="_blank">fanawholesale.com</a></td>
+          <td>5610 Finch Ave E #1, Scarborough, ON M1B 1T1</td>
+          <td class="notes">Kitchenware &amp; housewares; general-merch pharmacy partners.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>50</td>
+          <td>Tiffany Gifts Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:info@tiffanygifts.com">info@tiffanygifts.com</a></td>
+          <td>(416) 715-9153</td>
+          <td><a href="https://tiffanygifts.com" target="_blank">tiffanygifts.com</a></td>
+          <td>1111 Flint Rd Unit 2, North York, ON M3J 3C7</td>
+          <td class="notes">Gift items &amp; décor; potential NAS “gift-plus-delivery” combos.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>51</td>
+          <td>Al-Shamas Food Products</td>
+          <td>–</td>
+          <td><a href="mailto:info@alshamasfood.com">info@alshamasfood.com</a></td>
+          <td>(416) 745-9000</td>
+          <td><a href="https://alshamasfood.com" target="_blank">alshamasfood.com</a></td>
+          <td>8045 Dixie Rd Unit 5, Brampton, ON L6T 5G8</td>
+          <td class="notes">Ethnic groceries &amp; snacks; strong in Middle-Eastern segment.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>52</td>
+          <td>Nature’s Source (Retail)</td>
+          <td>–</td>
+          <td><a href="mailto:customerservice@natures-source.com">customerservice@natures-source.com</a></td>
+          <td>(905) 889-7337</td>
+          <td><a href="https://natures-source.com" target="_blank">natures-source.com</a></td>
+          <td>2943 Major Mackenzie Dr, Vaughan, ON L6A 3N9</td>
+          <td class="notes">Retail health store; potential pilot customer for same-day NAS.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>53</td>
+          <td>Comfy Moda Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@comfymoda.com">info@comfymoda.com</a></td>
+          <td>(416) 840-3113</td>
+          <td><a href="https://comfymoda.com" target="_blank">comfymoda.com</a></td>
+          <td>250 Consumers Rd #1205, North York, ON M2J 4V6</td>
+          <td class="notes">Footwear &amp; accessories; good fit with Topping clothing / fashion focus later.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>54</td>
+          <td>Decor Wholesalers</td>
+          <td>–</td>
+          <td><a href="mailto:info@decorwholesalers.com">info@decorwholesalers.com</a></td>
+          <td>(416) 633-6066</td>
+          <td><a href="https://decorwholesalers.com" target="_blank">decorwholesalers.com</a></td>
+          <td>330 Wildcat Rd, North York, ON M3J 2N5</td>
+          <td class="notes">Home décor &amp; variety goods; non-pharma but good volume shipper.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>55</td>
+          <td>DollarMax Wholesale</td>
+          <td>–</td>
+          <td><a href="mailto:info@dollarmax.com">info@dollarmax.com</a></td>
+          <td>(416) 752-4388</td>
+          <td><a href="https://dollarmax.com" target="_blank">dollarmax.com</a></td>
+          <td>120 Industry St, North York, ON M6M 4L8</td>
+          <td class="notes">Variety store supplier; giant potential for multi-stop NAS routes.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>56</td>
+          <td>Dollar Tree Canada Distribution</td>
+          <td>–</td>
+          <td><a href="mailto:info@dollartree.ca">info@dollartree.ca</a></td>
+          <td>(905) 602-8437</td>
+          <td><a href="https://www.dollartree.ca" target="_blank">dollartree.ca</a></td>
+          <td>3715 Laird Rd, Mississauga, ON L5L 5Z8</td>
+          <td class="notes">National dollar-store chain; long-term strategic target.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>57</td>
+          <td>JJ Distributors</td>
+          <td>–</td>
+          <td><a href="mailto:info@jjdistributors.ca">info@jjdistributors.ca</a></td>
+          <td>(416) 743-4116</td>
+          <td><a href="http://jjdistributors.ca" target="_blank">jjdistributors.ca</a></td>
+          <td>1130 Weston Rd, Toronto, ON M6N 3S4</td>
+          <td class="notes">Confectionery, snacks, beverages; classic NAS B2B delivery profile.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>58</td>
+          <td>Noble Gifts Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:info@noblegifts.com">info@noblegifts.com</a></td>
+          <td>(416) 661-7862</td>
+          <td><a href="https://noblegifts.com" target="_blank">noblegifts.com</a></td>
+          <td>670 Rivermede Rd #7, Vaughan, ON L4K 2H7</td>
+          <td class="notes">Gift baskets &amp; gourmet gifts; seasonal NAS campaigns possible.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+        <tr>
+          <td>59</td>
+          <td>Marigold Foods Inc.</td>
+          <td>–</td>
+          <td><a href="mailto:info@marigoldfoodsinc.com">info@marigoldfoodsinc.com</a></td>
+          <td>(905) 677-6391</td>
+          <td><a href="https://marigoldfoodsinc.com" target="_blank">marigoldfoodsinc.com</a></td>
+          <td>6810 Kitimat Rd, Mississauga, ON L5N 5M2</td>
+          <td class="notes">Specialty &amp; organic snacks; fits health-oriented NAS routes.</td>
+          <td class="status-cell"><span class="status-pill">Not contacted</span></td>
+        </tr>
+
+      </tbody>
+    </table>
+    <div class="small">
+      Tip: در هر ردیف، وضعیت را دستی عوض کن (مثلاً بنویس “Emailed 21-Nov”, “Called – follow-up Monday” و این فایل را به‌عنوان CRM اولیه NAS نگه دار.
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.querySelector('.search input');
+    const tableRows = document.querySelectorAll('tbody tr');
+    
+    if (searchInput && tableRows.length > 0) {
+      searchInput.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        
+        tableRows.forEach(function(row) {
+          const text = row.textContent.toLowerCase();
+          if (searchTerm === '' || text.includes(searchTerm)) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+      
+      // Support Ctrl+F to focus search
+      document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سند استراتژیک طلایی-مشکی | برنامه لیدگیری و جذب مشتری - Topping Courier</title>
+<style>
+    /* ====== Base & Print ====== */
+    :root{
+        --gold:#f0b90b;
+        --gold-soft:#e6a700;
+        --ink:#000000;
+        --ink2:#0b0b0b;
+        --ink3:#141414;
+        --muted:#9a9a9a;
+        --paper:#0d0d0d;
+        --border:#2b2b2b;
+    }
+    @page { size: A4; margin: 18mm 14mm 18mm 14mm; }
+    @media print {
+        body { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .page { break-inside: avoid; page-break-inside: avoid; }
+        .no-print { display:none !important; }
+    }
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+        margin:0;
+        font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+        background:
+          radial-gradient(1200px 600px at 80% -10%, rgba(240,185,11,0.08), transparent 60%),
+          radial-gradient(900px 500px at -10% 110%, rgba(240,185,11,0.07), transparent 60%),
+          #000;
+        color:var(--gold);
+        line-height:1.9;
+    }
+    .container{
+        max-width:980px;
+        margin:24px auto 64px;
+        background: linear-gradient(180deg, rgba(240,185,11,0.06), rgba(0,0,0,0.0)) , var(--paper);
+        border:1px solid rgba(240,185,11,0.25);
+        border-radius:16px;
+        box-shadow: 0 24px 80px rgba(240,185,11,0.14), inset 0 0 0 1px rgba(240,185,11,0.06);
+        overflow:hidden;
+    }
+    .header{
+        padding:36px 28px 28px;
+        text-align:center;
+        background:
+          linear-gradient(180deg, rgba(240,185,11,0.12), rgba(240,185,11,0.02));
+        border-bottom:1px solid rgba(240,185,11,0.25);
+        position:relative;
+    }
+    .logo{
+        width:68px; height:68px; margin:0 auto 12px;
+        border-radius:16px;
+        display:grid; place-items:center;
+        background:
+          radial-gradient(64px 64px at 50% 20%, rgba(240,185,11,0.45), rgba(240,185,11,0.05)),
+          linear-gradient(135deg, rgba(240,185,11,0.22), rgba(240,185,11,0.06));
+        border:1px solid rgba(240,185,11,0.35);
+        box-shadow: 0 8px 26px rgba(240,185,11,0.28), inset 0 0 18px rgba(240,185,11,0.18);
+        font-weight:800; font-size:34px; color:#000;
+    }
+    h1{
+        margin:6px 0 6px; font-size:26px; letter-spacing:0.2px;
+        text-shadow:0 0 22px rgba(240,185,11,0.35);
+    }
+    .subtitle{ color:#e7c748; opacity:0.92; font-size:14px; }
+    .divider{
+        margin:18px auto 0; width:140px; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent);
+        opacity:0.7;
+    }
+
+    /* ====== Sections ====== */
+    .section{
+        padding:26px 26px 12px;
+        border-bottom:1px dashed rgba(240,185,11,0.18);
+    }
+    .section:last-child{ border-bottom:0; }
+    .title{
+        display:flex; align-items:center; gap:10px;
+        font-size:18px; font-weight:800; margin-bottom:14px;
+    }
+    .title:before{
+        content:""; width:8px; height:22px; border-radius:2px;
+        background:linear-gradient(180deg, var(--gold), var(--gold-soft));
+        box-shadow:0 0 12px rgba(240,185,11,0.55);
+    }
+    .kicker{ color:#ffef9a; font-size:13px; opacity:0.9; margin-top:-6px; }
+
+    /* ====== Cards / Blocks ====== */
+    .grid{ display:grid; gap:14px; }
+    .g2{ grid-template-columns: repeat(2, 1fr); }
+    .g3{ grid-template-columns: repeat(3, 1fr); }
+    @media (max-width:900px){ .g2,.g3{ grid-template-columns:1fr; } }
+    .card{
+        background: linear-gradient(180deg, rgba(255,215,64,0.03), rgba(255,215,64,0.0));
+        border:1px solid rgba(240,185,11,0.22);
+        border-radius:14px; padding:16px 16px 14px;
+        box-shadow: inset 0 0 0 1px rgba(240,185,11,0.06);
+    }
+    .card h3{ margin:0 0 8px; font-size:16px; }
+    .muted{ color:var(--muted); font-size:13px; }
+
+    /* ====== Lists ====== */
+    ul{ margin:8px 0 0 0; padding:0; list-style:none; }
+    li{ margin:6px 0; position:relative; padding-right:18px; }
+    li:before{
+        content:"◆"; position:absolute; right:0; top:0; font-size:10px; color:var(--gold);
+        opacity:0.9;
+    }
+
+    /* ====== Tables ====== */
+    table{ width:100%; border-collapse:collapse; margin-top:6px; }
+    th,td{ text-align:center; padding:10px; }
+    th{
+        background: linear-gradient(180deg, rgba(240,185,11,0.22), rgba(240,185,11,0.08));
+        color:#000; border:1px solid rgba(240,185,11,0.4);
+    }
+    td{
+        border:1px solid rgba(240,185,11,0.14);
+        color:#f1d367;
+    }
+    tr:hover td{ background:rgba(240,185,11,0.06); }
+
+    /* ====== Badges / Pills ====== */
+    .pill{
+        display:inline-block; padding:4px 10px; border-radius:999px;
+        border:1px solid rgba(240,185,11,0.35); background:rgba(240,185,11,0.08);
+        margin:4px 6px 0 0; font-size:12px;
+    }
+
+    /* ====== CTA / Footer ====== */
+    .cta{
+        margin:22px 0 4px; padding:16px; text-align:center;
+        border:1px solid rgba(240,185,11,0.28); border-radius:12px;
+        background:linear-gradient(180deg, rgba(240,185,11,0.08), rgba(240,185,11,0.0));
+    }
+    .footer{
+        padding:18px; text-align:center; color:#c9b05a; font-size:12px;
+        border-top:1px solid rgba(240,185,11,0.25);
+        background:linear-gradient(0deg, rgba(240,185,11,0.06), rgba(0,0,0,0));
+    }
+
+    /* ====== Accents ====== */
+    .highlight{
+        border-bottom:1px dashed var(--gold); padding-bottom:0px;
+    }
+</style>
+</head>
+<body class="hq-has-nav">
+<link rel="stylesheet" href="/assets/hq-back.css">
+<div class="hq-back-bar"><a href="/">← Topping HQ</a><span class="hq-label">Playbook</span></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header page">
+            <div class="logo">T</div>
+            <h1>برنامه‌ی استراتژیک لیدگیری، تبلیغات و جذب مشتری</h1>
+            <div class="subtitle">Topping Courier — Strategic B2B Growth Framework (2025)</div>
+            <div class="divider"></div>
+        </header>
+
+        <!-- 1. Executive Summary -->
+        <section class="section page">
+            <div class="title">۱) خلاصه‌ی اجرایی (Executive Summary)</div>
+            <div class="grid g2">
+                <div class="card">
+                    <h3>ماموریت</h3>
+                    <ul>
+                        <li>ارائه‌ی تحویل B2B سریع، شفاف و مقرون‌به‌صرفه برای کسب‌وکارهای GTA.</li>
+                        <li>ایجاد تجربه‌ای که سبب <span class="highlight">بازگشت مشتری</span> و معرفی دهان‌به‌دهان شود.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>اهداف ۹۰ روزه</h3>
+                    <ul>
+                        <li>۲۵–۳۰ مشتری فعال با نگه‌داری &gt; ۸۰٪</li>
+                        <li>۳ کیس‌استادی معتبر با عدد و سند</li>
+                        <li>شبکه‌ی ۱۵–۱۸ راننده‌ی تاییدشده</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid g3" style="margin-top:10px">
+                <div class="card"><h3>پیشنهاد کلیدی (USP)</h3><p class="muted">«تحویل همان‌روز با ۳۰٪ هزینه کمتر، بدون قرارداد بلندمدت»</p></div>
+                <div class="card"><h3>CTA پایه</h3><p class="muted">تست ۲ هفته‌ای + محاسبه‌ی صرفه‌جویی اختصاصی</p></div>
+                <div class="card"><h3>متریک‌های موفقیت</h3><p class="muted">نرخ تبدیل، نگه‌داری، NPS، به‌موقع بودن تحویل</p></div>
+            </div>
+        </section>
+
+        <!-- 2. ICP & Value -->
+        <section class="section page">
+            <div class="title">۲) مخاطب ایده‌آل (ICP) و ارزش پیشنهادی</div>
+            <div class="grid g3">
+                <div class="card">
+                    <h3>فروشگاه‌های آنلاین کوچک/متوسط</h3>
+                    <ul>
+                        <li>۱۰–۱۰۰ سفارش روزانه</li>
+                        <li>درد: هزینه‌ی تحویل بالا، تأخیر</li>
+                        <li>ارزش: ۳۰٪ کاهش هزینه + ردیابی زنده</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>تولیدکننده‌ها و توزیع‌کننده‌ها</h3>
+                    <ul>
+                        <li>۲۰–۲۰۰ محموله/ماه</li>
+                        <li>درد: عدم شفافیت، قراردادهای سخت</li>
+                        <li>ارزش: انعطاف، قیمت توافقی، SLA شفاف</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>شرکت‌های خدماتی/دفاتر</h3>
+                    <ul>
+                        <li>ارسال اسناد و نمونه‌ها</li>
+                        <li>درد: سرویس غیر B2B</li>
+                        <li>ارزش: حساب سازمانی + فاکتور رسمی</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card" style="margin-top:12px">
+                <h3>پیام کلیدی</h3>
+                <ul>
+                    <li>«تحویل قابل اعتماد و سریع با هزینه کمتر؛ شما روی فروش تمرکز کنید، ما روی رساندن.»</li>
+                    <li>Case-driven: هر پیام با مثال عددی و تصویر ردیابی پشتیبانی شود.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Lead Engine -->
+        <section class="section page">
+            <div class="title">۳) موتور لیدگیری (Lead Engine)</div>
+            <div class="grid g2">
+                <div class="card">
+                    <h3>Owned &amp; Earned</h3>
+                    <ul>
+                        <li>وب‌سایت با صفحات شهری (Toronto, Mississauga, ...)</li>
+                        <li>Google Business Profile + دریافت نظر مشتری</li>
+                        <li>LinkedIn شخصی/شرکتی: پست هفته‌ای ۲ عدد (کیس، آمار، پشت‌صحنه)</li>
+                        <li>وبینار ماهانه: «۵ روش کاهش هزینه‌ی لجستیک»</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Outbound هدفمند</h3>
+                    <ul>
+                        <li>۱۰–20 ایمیل سرد/روز به ICPهای منتخب</li>
+                        <li>تماس پیگیری ۳ روز بعد + ارسال کیس‌استادی</li>
+                        <li>شبکه‌سازی: اتحادیه‌ها، انجمن‌های صنفی، رویدادهای محلی</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid g2" style="margin-top:12px">
+                <div class="card">
+                    <h3>Partnership</h3>
+                    <ul>
+                        <li>توافق با انبارها/3PLهای کوچک برای ارجاع متقابل</li>
+                        <li>اینفلوئنسر B2B کوچک (۵–۱۰k) → معرفی کیس‌های واقعی</li>
+                        <li>همکاری با آژانس‌های eCommerce محلی</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Referral Program</h3>
+                    <ul>
+                        <li>معرفی موفق = ۲ ارسال رایگان</li>
+                        <li>هر دو طرف پاداش می‌گیرند</li>
+                        <li>رتبه‌بندی ماهانه (Top Referrer)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card" style="margin-top:12px">
+                <h3>پیام و قالب‌ها (نمونه کوتاه)</h3>
+<pre style="white-space:pre-wrap; color:#ffef9a; font-family:inherit; background:rgba(240,185,11,0.06); padding:10px; border-radius:8px; border:1px solid rgba(240,185,11,0.2)">
+موضوع: ۳۰٪ کاهش هزینه تحویل برای [نام برند]
+سلام [نام] عزیز،
+من از Topping Courier هستم. برای [صنعت/شهر] با چند برند مشابه کار کردیم و هزینه تحویل را از ۴۰ به ۲۶ هزار کاهش دادیم.
+اگر موافقید، یک تماس ۱۵ دقیقه‌ای برای محاسبه صرفه‌جویی اختصاصی تنظیم کنیم؟
+— تیم تاپینگ
+</pre>
+            </div>
+        </section>
+
+        <!-- 4. Funnel & KPIs -->
+        <section class="section page">
+            <div class="title">۴) فانل و KPIهای کلیدی</div>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>مرحله</th>
+                            <th>حجم نمونه</th>
+                            <th>نرخ تبدیل هدف</th>
+                            <th>اقدام کلیدی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>آگاهی</td><td>۱۰۰ لید</td><td>—</td><td>محتوای آموزشی + ایمیل سرد</td></tr>
+                        <tr><td>علاقه</td><td>۳۰</td><td>۳۰٪</td><td>پاسخ + ارسال کیس‌استادی</td></tr>
+                        <tr><td>ارزیابی</td><td>۱۰</td><td>۳۳٪</td><td>جلسه آنلاین + محاسبه صرفه‌جویی</td></tr>
+                        <tr><td>تصمیم</td><td>۵</td><td>۵۰٪</td><td>تست ۲ هفته‌ای + راه‌اندازی</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="grid g3" style="margin-top:12px">
+                <div class="card">
+                    <h3>KPIهای رشد</h3>
+                    <ul>
+                        <li>تعداد لید/هفته</li>
+                        <li>نرخ تبدیل هر مرحله</li>
+                        <li>CAC و LTV</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>کیفیت سرویس</h3>
+                    <ul>
+                        <li>درصد تحویل به‌موقع</li>
+                        <li>NPS مشتری</li>
+                        <li>نرخ شکایت/تحویل</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>پایداری</h3>
+                    <ul>
+                        <li>نگه‌داری مشتری (Churn &lt; ۱۵٪)</li>
+                        <li>فعالیت راننده‌ها</li>
+                        <li>سود عملیاتی هر مشتری</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 90-day plan -->
+        <section class="section page">
+            <div class="title">۵) پلن اجرایی ۹۰ روزه (ماهانه)</div>
+            <div class="grid g3">
+                <div class="card">
+                    <h3>ماه ۱: تحقیق + تست</h3>
+                    <ul>
+                        <li>۳۰ تماس با ۳ صنعت منتخب</li>
+                        <li>۵ تست ۲ هفته‌ای</li>
+                        <li>جذب ۳–۵ راننده</li>
+                        <li>ساخت ۱ کیس‌استادی</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>ماه ۲: رشد هوشمند</h3>
+                    <ul>
+                        <li>محتوای هدفمند از مشکلات واقعی</li>
+                        <li>۱۰ ایمیل سرد/روز + پیگیری</li>
+                        <li>برنامه معرفی فعال</li>
+                        <li>SEO محلی + GBP</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>ماه ۳: سیستم‌سازی</h3>
+                    <ul>
+                        <li>برنامه موفقیت مشتری (Onboarding → QBR)</li>
+                        <li>جامعه رانندگان + پاداش</li>
+                        <li>داشبورد داده‌ای (Data Studio)</li>
+                        <li>وبینار ماهانه + کیس جدید</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Ads & Messaging -->
+        <section class="section page">
+            <div class="title">۶) تبلیغات و پیام (بدون هزینه و کم‌هزینه)</div>
+            <div class="grid g2">
+                <div class="card">
+                    <h3>کمپین‌های کم‌هزینه</h3>
+                    <ul>
+                        <li>LinkedIn Outreach با ویدئوی ۳۰ ثانیه‌ای نتایج واقعی</li>
+                        <li>Google Business Posts هفتگی</li>
+                        <li>Guest Post در وبلاگ‌های eCommerce محلی</li>
+                        <li>قالب ایمیل شخصی‌سازی‌شده براساس صنعت</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>پیام‌های هسته‌ای</h3>
+                    <ul>
+                        <li>«۳۰٪ کاهش هزینه، بدون قرارداد بلندمدت»</li>
+                        <li>«۹۵٪ تحویل زیر ۹۰ دقیقه در GTA»</li>
+                        <li>«داشبورد ردیابی + پشتیبانی انسانی»</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card" style="margin-top:12px">
+                <h3>نمونه پیام کوتاه لینکتین</h3>
+<pre style="white-space:pre-wrap; color:#ffef9a; font-family:inherit; background:rgba(240,185,11,0.06); padding:10px; border-radius:8px; border:1px solid rgba(240,185,11,0.2)">
+سلام [نام]، فروشگاه [برند] رو دیدم. ما با فروشگاه‌های مشابه در GTA کار کردیم و هزینه تحویل رو ~۳۰٪ پایین آوردیم.
+اگر دوست دارید، یک تست ۲ هفته‌ای بدون تعهد راه بندازیم و صرفه‌جویی واقعی شما رو محاسبه کنیم؟
+</pre>
+            </div>
+        </section>
+
+        <!-- 7. CRM & Lead Scoring -->
+        <section class="section page">
+            <div class="title">۷) مدیریت لید و امتیازدهی (CRM)</div>
+            <div class="grid g2">
+                <div class="card">
+                    <h3>ستون‌های CRM (Sheets)</h3>
+                    <span class="pill">نام شرکت</span>
+                    <span class="pill">صنعت</span>
+                    <span class="pill">شهر</span>
+                    <span class="pill">شخص تماس</span>
+                    <span class="pill">ایمیل/تلفن</span>
+                    <span class="pill">حجم محموله</span>
+                    <span class="pill">مشکل اصلی</span>
+                    <span class="pill">مرحله</span>
+                    <span class="pill">امتیاز</span>
+                    <span class="pill">یادداشت</span>
+                </div>
+                <div class="card">
+                    <h3>Lead Scoring ساده</h3>
+                    <ul>
+                        <li>حجم ماهانه: کم=۱ / متوسط=۲ / زیاد=۳</li>
+                        <li>فوریت مشکل: کم=۱ / متوسط=۲ / زیاد=۳</li>
+                        <li>بودجه/تصمیم‌گیر: خیر=۰ / بله=۲</li>
+                        <li><strong>امتیاز ≥ ۶ ⇒ اولویت تماس</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Risks -->
+        <section class="section page">
+            <div class="title">۸) ریسک‌ها و راه‌حل‌ها</div>
+            <div class="grid g2">
+                <div class="card">
+                    <h3>لید کم</h3>
+                    <ul>
+                        <li>تمرکز بر LinkedIn + ایمیل سرد منظم</li>
+                        <li>بازتعریف ICP و پیام</li>
+                        <li>همکاری با انجمن‌های صنفی</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>تبدیل پایین</h3>
+                    <ul>
+                        <li>مصاحبه با ردکنندگان و بازنویسی پیشنهاد</li>
+                        <li>تست قیمت/سرویس و افزودن تضمین</li>
+                        <li>تاکید بر کیس‌استادی و نتایج</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid g2" style="margin-top:12px">
+                <div class="card">
+                    <h3>Churn مشتری</h3>
+                    <ul>
+                        <li>Onboarding استاندارد + چک‌های هفتگی</li>
+                        <li>تحلیل تأخیرها و رفع سریع</li>
+                        <li>پیشنهاد بازگشت با تخفیف محدود</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>پایداری راننده</h3>
+                    <ul>
+                        <li>پرداخت روزانه + کمیسیون رقابتی</li>
+                        <li>برنامه معرفی راننده</li>
+                        <li>جلسه ماهانه و امتیازدهی عملکرد</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Playbooks -->
+        <section class="section page">
+            <div class="title">۹) پلی‌بوک‌های اجرایی سریع</div>
+            <div class="grid g3">
+                <div class="card">
+                    <h3>Cold Email (۵ گام)</h3>
+                    <ul>
+                        <li>لیست ICP ۵۰تایی</li>
+                        <li>ایمیل شخصی‌سازی‌شده</li>
+                        <li>Follow-up در روز ۳ و ۷</li>
+                        <li>ارسال کیس‌استادی مرتبط</li>
+                        <li>دعوت به تست ۲ هفته‌ای</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>LinkedIn (هفتگی)</h3>
+                    <ul>
+                        <li>۲ پست: یک کیس + یک نکته</li>
+                        <li>۱۰ کانکشن هدفمند/روز</li>
+                        <li>۳ DM ارزش‌محور</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>وبینار (ماهانه)</h3>
+                    <ul>
+                        <li>موضوع: کاهش هزینه‌ی لجستیک</li>
+                        <li>فرم ثبت‌نام + پیگیری</li>
+                        <li>پیشنهاد اختصاصی حاضرین</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Closing -->
+        <section class="section page">
+            <div class="title">۱۰) جمع‌بندی و اقدام بعدی</div>
+            <div class="cta">
+                <div>قدم اول: امروز ۵ کسب‌وکار هدف را مشخص کن، فردا اولین تماس‌ها و ۲ ایمیل را بفرست.</div>
+                <div class="muted" style="margin-top:6px">این سند، نقشه است؛ هر هفته با داده‌ها تنظیمش کن.</div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Topping Courier © ۲۰۲۵ — سند استراتژیک طلایی-مشکی برای رشد پایدار B2B
+        </footer>
+    </div>
+</body>
+</html>
